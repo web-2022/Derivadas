@@ -3,9 +3,15 @@
 <title>Tangente: derivadas Mate 1</title>
 <meta name="claude:search" content="App para aprender derivadas de Cálculo Diferencial (Mate 1) de nivel universitario. Tiene una ruta de doce unidades dibujada sobre una curva guinda, teoría, ejemplos resueltos, ejercicios con alternativas y solución paso a paso, flashcards, simulacro cronometrado y juegos. Similar a Duolingo o Anki, para cálculo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#7a1230">
+<meta name="apple-mobile-web-app-title" content="Tangente">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="stylesheet" href="vendor/katex.min.css">
 <style>
+@font-face{font-family:Figtree;src:url(vendor/fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#160a0e);--ink:light-dark(#21101a,#f8edf0);--mut:light-dark(#6d5560,#c3a7b0);--soft:light-dark(#f8eef1,#28141b);--line:light-dark(#e6d3d9,#472833);--field:light-dark(#7a1230,#5a0c23);--deep:light-dark(#5f0c24,#3f0818);--sun:#ffd02e;--link:light-dark(#8c1537,#ff9db5);--ok:light-dark(#08704b,#58d8a4);--okbg:light-dark(#e2f6ec,#0f3325);--bad:light-dark(#b32d08,#ff9a72);--badbg:light-dark(#ffece3,#3f1a0d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -64,7 +70,8 @@ select,input[type=search]{font:inherit;color:inherit;background:var(--bg);border
 </style>
 <main id="app"><div class="hero"><div class="w" style="padding-block:40px"><h1>Derivadas para Mate 1</h1><p>Cargando ejercicios…</p></div></div></main>
 <nav id="nav" aria-label="Secciones"></nav>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script src="vendor/katex.min.js"></script>
 <script src="contenido.js"></script>
 <script src="app.js"></script>
+<script src="pwa.js"></script>
 </body></html>

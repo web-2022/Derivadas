@@ -8,7 +8,9 @@ App web para aprender derivadas a nivel de primer ciclo de ingeniería.
 
 ## Cómo usarla
 
-Es HTML, CSS y JavaScript sin compilación. Abre `index.html` en el navegador. Necesita internet para cargar KaTeX (fórmulas) y la tipografía.
+Es HTML, CSS y JavaScript sin compilación. Es una PWA: publicada con HTTPS (por ejemplo, GitHub Pages) se instala en el celular y funciona sin internet después de la primera visita. No carga nada de servidores externos; KaTeX y la tipografía Figtree están en `vendor/` con sus licencias.
+
+Para probarla en tu equipo: `python3 -m http.server` y abre `http://localhost:8000`.
 
 ## Archivos
 
@@ -17,6 +19,8 @@ Es HTML, CSS y JavaScript sin compilación. Abre `index.html` en el navegador. N
 | `index.html` | Estructura y estilos |
 | `app.js` | Lógica, vistas y avance |
 | `contenido.js` | Teoría, ejemplos, ejercicios y flashcards |
+| `pwa.js`, `sw.js`, `manifest.webmanifest` | Instalación y modo sin conexión |
+| `vendor/`, `icons/` | KaTeX, tipografía e íconos |
 
 Para agregar ejercicios edita `contenido.js`; el formato está explicado al inicio del archivo. En cada ejercicio, `A` es la alternativa correcta y `X` son las incorrectas, con la explicación del error después de `~`. La app las mezcla al mostrarlas.
 

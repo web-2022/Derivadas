@@ -137,7 +137,7 @@ ${md('lab', 'Laboratorio', 'Mueve el punto y mira la secante volverse tangente.'
     return `<div class="w n sec"><h1 style="margin-bottom:20px">Tu avance</h1><div class="day"><div><div class="big">${dom}/${Object.keys(P).length}</div><p class="mut">ejercicios dominados</p></div><div><div class="big">${all ? Math.round(100 * ok / all) + '%' : 'Sin datos'}</div><p class="mut">de aciertos en ${all} respuestas</p></div></div>
 <h2 style="margin:20px 0 12px">Respuestas en 14 días</h2><div class="wk" role="img" aria-label="Respuestas por día: ${D.join(', ')}">${D.map(x => `<i style="height:${100 * x / mx}%;${x ? '' : 'background:var(--line)'}"></i>`).join('')}</div><p class="mut sm" style="display:flex;justify-content:space-between;max-width:none"><span>hace 13 días</span><span>hoy: ${D[13]}</span></p>
 <h2 style="margin:24px 0 6px">Simulacros</h2>${S.sim.length ? S.sim.slice(-8).reverse().map(s => `<div class="li"><i>${s.n}</i><b>${s.t}</b><span class="mut sm">${new Date(s.ts).toLocaleDateString('es-PE', { day: 'numeric', month: 'short' })}</span></div>`).join('') : '<p class="mut">Tu primera nota aparecerá aquí.</p>' + btn('simset', 'Hacer un simulacro', 'p')}
-<h2 style="margin:28px 0 8px">Empezar de cero</h2><p class="mut">${ref ? 'Tu avance se guarda en tu cuenta y te sigue en otros equipos.' : 'Tu avance se guarda en este navegador.'}</p>${V.rs ? `<div class="row">${btn('reset', 'Sí, borrar todo mi avance', 'p')}${btn('tab:prog', 'Cancelar')}</div>` : btn('askreset', 'Borrar avance')}</div>`;
+<div id="inst"></div><h2 style="margin:28px 0 8px">Empezar de cero</h2><p class="mut">${ref ? 'Tu avance se guarda en tu cuenta y te sigue en otros equipos.' : 'Tu avance se guarda en este navegador.'}</p>${V.rs ? `<div class="row">${btn('reset', 'Sí, borrar todo mi avance', 'p')}${btn('tab:prog', 'Cancelar')}</div>` : btn('askreset', 'Borrar avance')}</div>`;
   },
   simset: () => `<div class="w n sec"><button class="b" data-a="tab:train">‹ Entrenar</button><h1 style="margin:18px 0 10px">Simulacro de práctica</h1><p>Resuelve en papel, como en la práctica calificada, y luego marca. Verás la nota y las soluciones al entregar.</p>${SC.map((s, i) => `<button class="li" data-a="sim:${i}"><i>${i + 1}</i><span><b>${s[0]}</b><br><span class="mut sm">Unidades ${s[1] + 1} a ${s[2]}</span></span><span class="b p">Empezar</span></button>`).join('')}</div>`
 };
@@ -265,6 +265,7 @@ const paint = topv => {
   if (m) { if (mx !== undefined) m.scrollLeft = mx; const W = m.firstChild.clientWidth, i = U.findIndex(u => u.id === V.u), x = 62 + i * (W - 124) / (U.length - 1) - m.clientWidth / 2; seen ? m.scrollTo({ left: x, behavior: 'smooth' }) : m.scrollLeft = x; seen = 1; }
   if (topv) scrollTo(0, 0);
   drawLab();
+  window.pintaInstalar?.();
 };
 const act = s => { const i = s.indexOf(':'); i < 0 ? A[s]() : A[s.slice(0, i)](s.slice(i + 1)); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) act(b.dataset.a); });
