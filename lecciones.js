@@ -29,6 +29,9 @@ window.LEC = String.raw`
 + Descubre el patrón :: Mira la columna de pendientes. Mientras más pequeño es $h$, más se acercan a un mismo número: el $2$. :: = h=2\ \to\ 4 ;; h=1\ \to\ 3 ;; h=0{,}5\ \to\ 2{,}5 ;; h=0{,}1\ \to\ 2{,}1 ;; h=0{,}01\ \to\ 2{,}01
 * La derivada $f'(a)$ es la pendiente de la recta tangente cuando $x$ vale $a$.
 + Eso es la derivada :: Cuando $Q$ se pega a $P$, la secante se convierte en la recta tangente: la que toca la curva en $P$ con su misma inclinación. Su pendiente es $2$. Escribimos $f'(1)=2$ y se lee "f prima de 1 es 2". :: tang
+* La comilla $'$ se lee "prima" y significa derivada: la pendiente de la curva.
++ Qué significa la comilla :: Mira bien la diferencia. $f(3)$ **sin** comilla es la altura de la curva en $x=3$. $f'(3)$ **con** comilla es su pendiente en $x=3$: cuánto sube ahí por cada paso. Se lee "f prima de 3". :: = f(x)=x^2 ;; f(3)=3\times3=9 ~ sin comilla: altura ;; f'(3)=6 ~ con comilla: pendiente
++ Otras formas de escribir lo mismo :: En los libros y en tu práctica verás varias escrituras. Todas dicen "derivada". Dos comillas, $f''$, significan derivar dos veces. :: = f'(x) ~ derivada de la función f ;; y' ~ derivada de y ;; (x^2)' ~ derivada de lo que está en el paréntesis ;; \frac{dy}{dx} ~ derivada de y respecto de x ;; f''(x) ~ derivada de la derivada
 * Pendiente: lo que sube entre lo que avanza. $h$: cuánto avanzas desde $a$.
 + Las mismas ideas con letras :: En vez de $1$ escribe $a$. El segundo punto está en $a+h$. Las alturas son $f(a)$ y $f(a+h)$. Lo que sube es la resta de alturas y lo que avanza es $h$. :: partes
 + Qué significa $\lim$ :: $\lim\limits_{h\to0}$ se lee "límite cuando h tiende a cero". Pregunta: ¿a qué número se acerca la cuenta cuando $h$ es casi cero? No ponemos $h=0$ desde el inicio porque saldría $0\div0$, que no tiene valor. :: = \frac{f(a+h)-f(a)}{h} ~ pendiente de la secante ;; f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h} ~ pendiente de la tangente
@@ -37,6 +40,7 @@ window.LEC = String.raw`
 + Para cualquier lugar :: Si dejas $x$ en vez de $1$, obtienes una fórmula que sirve para todos los puntos. Por ejemplo, en $x=3$ la pendiente es $2\times3=6$. :: = \frac{(x+h)^2-x^2}{h} ;; \frac{x^2+2xh+h^2-x^2}{h} ~ desarrolla el cuadrado ;; 2x+h ~ x² se va y divides entre h ;; f'(x)=2x ~ cuando h se hace 0
 ! $f'(a)=\lim\limits_{h\to0}\dfrac{f(a+h)-f(a)}{h}$ :: Apréndela diciendo: "altura nueva menos altura vieja, entre lo que avancé, cuando avanzo casi nada". La piden en casi toda primera práctica.
 ! $f'(a)=\lim\limits_{x\to a}\dfrac{f(x)-f(a)}{x-a}$ :: Es la misma idea, llamando $x$ al segundo punto. Úsala cuando te dan un punto fijo.
+! $f'(x)=y'=\dfrac{dy}{dx}$ :: Tres formas de escribir la derivada. La comilla se lee "prima". Sin comilla es la altura de la curva; con comilla, su pendiente.
 @G disf
 * $f'(a)=\lim\limits_{h\to0}\dfrac{f(a+h)-f(a)}{h}$
 + Una derivada con disfraz :: A veces te dan un límite que parece difícil, pero es la definición de derivada escrita de otra forma. La pista: arriba hay una resta de $f$ y abajo algo que se hace cero. :: = \lim_{h\to0}\frac{f(a+h)-f(a)}{h}=f'(a) ~ la forma original
@@ -67,6 +71,7 @@ window.LEC = String.raw`
 + Qué dice un exponente :: El número pequeño de arriba es el exponente: cuántas veces se multiplica la base. :: = x^3=x\cdot x\cdot x ;; x^2=x\cdot x ;; x^1=x ;; x^0=1 ~ por convenio, con x ≠ 0
 * $(x^n)'=n\,x^{n-1}$: el exponente baja a multiplicar y arriba se resta $1$.
 + La receta :: Hallar la derivada con el límite cada vez sería larguísimo. Esta receta da el mismo resultado: el exponente baja a multiplicar, y arriba le restas $1$. :: = x^3 ;; 3\,x^{3-1} ~ baja el 3 y resta 1 arriba ;; 3x^2
++ Cómo se escribe :: La comilla después del paréntesis significa "derivada de lo que está adentro". Se lee: "la derivada de equis al cubo es tres equis al cuadrado". :: = (x^3)'=3x^2 ~ con comilla: ya es la derivada ;; x^3 ~ sin comilla: la función original
 + Comprueba que coincide :: Con el límite hallamos que la derivada de $x^2$ es $2x$. La receta da lo mismo. :: = x^2\ \to\ 2x^{2-1}=2x^1=2x ~ igual que antes
 + Si hay un número adelante :: El número que multiplica se queda y al final se multiplica con el que bajó. :: = 5x^4 ;; 5\cdot4x^{4-1} ~ el 5 espera; baja el 4 ;; 20x^3 ~ 5 × 4 = 20
 + $x$ sola y números solos :: La recta $y=x$ sube $1$ por cada $1$: su derivada es $1$. Un número solo, como $7$, es una recta horizontal: su derivada es $0$. :: = (x)'=1 ;; (7)'=0 ;; (5x)'=5

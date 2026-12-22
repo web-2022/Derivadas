@@ -106,11 +106,11 @@ X $x^2+3x$ ~ Esa es $f(x)$, no su derivada.
 S Con $x=y=0$: $f(0)=2f(0)$, luego $f(0)=0$.
 S $\dfrac{f(x+h)-f(x)}{h}=\dfrac{f(h)+2xh}{h}=\dfrac{f(h)-f(0)}{h}+2x$.
 S Toma límite: $f'(x)=f'(0)+2x=2x+3$.
-@F Definición de $f'(a)$ con $h$ :: $\lim\limits_{h\to0}\dfrac{f(a+h)-f(a)}{h}$
-@F Definición de $f'(a)$ con $x\to a$ :: $\lim\limits_{x\to a}\dfrac{f(x)-f(a)}{x-a}$
-@F ¿Derivable implica continua? ¿Y al revés? :: Sí. Al revés no: $|x|$ en $0$
-@F $f$ es derivable en $a$ si y solo si... :: $f'_-(a)$ y $f'_+(a)$ existen, son finitas e iguales
-@F $\lim\limits_{h\to0}\dfrac{f(a+mh)-f(a+nh)}{h}$ :: $(m-n)f'(a)$
+@F ¿Con qué fórmula se calcula la derivada $f'(a)$? Usa un segundo punto que está a una distancia $h$ de $a$. :: $f'(a)=\lim\limits_{h\to0}\dfrac{f(a+h)-f(a)}{h}$ :: Arriba está lo que sube la curva: altura en $a+h$ menos altura en $a$. Abajo, lo que avanzas: $h$. El límite acerca los dos puntos hasta obtener la pendiente exacta en $a$. :: partes
+@F ¿Cómo se escribe $f'(a)$ si al segundo punto lo llamas $x$, en vez de $a+h$? :: $f'(a)=\lim\limits_{x\to a}\dfrac{f(x)-f(a)}{x-a}$ :: Es la misma idea: sube $f(x)-f(a)$ y avanza $x-a$. Como el segundo punto se llama $x$, acercarlo se escribe $x\to a$. :: tvm
+@F Si una función tiene derivada en un punto, ¿es continua ahí? ¿Y si es continua, tiene derivada? :: Derivada $\Rightarrow$ continua: **sí**. Continua $\Rightarrow$ derivada: **no siempre**. :: Ejemplo: $|x|$ se dibuja sin levantar el lápiz, así que es continua en $0$. Pero ahí tiene una esquina y no hay una sola pendiente. :: abs
+@F ¿Qué debe cumplirse por la izquierda y por la derecha para que exista $f'(a)$? :: $f'_-(a)=f'_+(a)$ :: El signo $-$ es la pendiente llegando por la izquierda y el $+$ por la derecha. Las dos deben existir y ser iguales. Si no, la gráfica tiene una esquina. :: abs
+@F Calcula en función de $f'(a)$: $\lim\limits_{h\to0}\dfrac{f(a+mh)-f(a+nh)}{h}$ :: $(m-n)\,f'(a)$ :: Entre los dos puntos hay una distancia $mh-nh=(m-n)h$, pero abajo solo dice $h$. Por eso sobra el factor $m-n$. Ejemplo: con $3h$ y $-h$ sale $4f'(a)$.
 
 @U reg :: Reglas de derivación :: Reglas
 @T pot :: Potencia, suma y constante
@@ -203,11 +203,11 @@ X $10$ ~ Cada factor aporta su coeficiente $k$, no $1$.
 S Al derivar un producto de diez factores se obtienen diez sumandos, cada uno con un solo factor derivado.
 S En $x=0$ los factores no derivados valen $1$ y el factor $k$ aporta $k$.
 S $f'(0)=1+2+\cdots+10=\dfrac{10\cdot11}{2}=55$.
-@F $(fg)'$ :: $f'g+fg'$
-@F $\left(\dfrac fg\right)'$ :: $\dfrac{f'g-fg'}{g^2}$
-@F $(\sqrt x)'$ :: $\dfrac{1}{2\sqrt x}$
-@F $\left(\dfrac1x\right)'$ :: $-\dfrac1{x^2}$
-@F $\left(\dfrac{ax+b}{cx+d}\right)'$ :: $\dfrac{ad-bc}{(cx+d)^2}$
+@F Dos funciones se multiplican. ¿Cuál es la derivada de $f\cdot g$? :: $(fg)'=f'g+fg'$ :: Derivas una y dejas la otra, por turnos, y sumas. En el rectángulo se ve por qué: al crecer los dos lados aparecen dos franjas. :: rect
+@F Una función divide a otra. ¿Cuál es la derivada de $\dfrac fg$? :: $\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$ :: Empieza siempre derivando el de arriba. El orden importa porque hay una resta: si lo inviertes, el signo sale al revés.
+@F ¿Cuál es la derivada de la raíz cuadrada, $\sqrt x$? :: $(\sqrt x)'=\dfrac{1}{2\sqrt x}$ :: Sale de la regla de la potencia con $\sqrt x=x^{1/2}$: baja $\frac12$ y el exponente queda en $-\frac12$. Ejemplo: en $x=4$ la pendiente es $\frac14$.
+@F ¿Cuál es la derivada de $\dfrac1x$? :: $\left(\dfrac1x\right)'=-\dfrac{1}{x^2}$ :: Es $x^{-1}$: baja el $-1$ y el exponente queda en $-2$. El signo menos dice que la curva siempre baja.
+@F Atajo: ¿cuál es la derivada de $\dfrac{ax+b}{cx+d}$, con $a,b,c,d$ números? :: $\dfrac{ad-bc}{(cx+d)^2}$ :: Es la regla del cociente ya simplificada: los términos con $x$ se cancelan. Ejemplo: en $\frac{2x+1}{x-3}$, arriba queda $2(-3)-1(1)=-7$.
 @R x^5 :: 5x^4
 @R \sqrt x :: \dfrac{1}{2\sqrt x}
 @R \dfrac1x :: -\dfrac{1}{x^2}
@@ -291,11 +291,11 @@ X No existe ~ Es una forma $0/0$ que corresponde a una derivada.
 S Como $\tan(\pi/4)=1$, el límite es $f'(\pi/4)$ con $f(x)=\tan x$.
 S $f'(x)=\sec^2x$.
 S $\sec^2(\pi/4)=(\sqrt2)^2=2$.
-@F $(\cos x)'$ :: $-\operatorname{sen}x$
-@F $(\tan x)'$ :: $\sec^2x$
-@F $(\cot x)'$ :: $-\csc^2x$
-@F $(\sec x)'$ :: $\sec x\tan x$
-@F $(\csc x)'$ :: $-\csc x\cot x$
+@F ¿Cuál es la derivada de $\cos x$? :: $(\cos x)'=-\operatorname{sen}x$ :: Lleva signo menos: justo después de $x=0$ el coseno empieza a bajar. Regla útil: las que empiezan con "co" tienen derivada negativa.
+@F ¿Cuál es la derivada de $\tan x$? :: $(\tan x)'=\sec^2x$ :: Un cuadrado nunca es negativo: por eso la tangente siempre sube. Sale de derivar $\frac{\operatorname{sen}x}{\cos x}$ como cociente.
+@F ¿Cuál es la derivada de $\cot x$? :: $(\cot x)'=-\csc^2x$ :: Es la pareja de la tangente: cambia secante por cosecante y agrega el menos, porque empieza con "co".
+@F ¿Cuál es la derivada de $\sec x$? :: $(\sec x)'=\sec x\tan x$ :: Se repite la secante y se multiplica por la tangente. Sale de derivar $\frac{1}{\cos x}$.
+@F ¿Cuál es la derivada de $\csc x$? :: $(\csc x)'=-\csc x\cot x$ :: Igual que la secante, con sus compañeras "co" y signo menos.
 @R \operatorname{sen}x :: \cos x
 @R \cos x :: -\operatorname{sen}x
 @R \tan x :: \sec^2x
@@ -389,10 +389,10 @@ X $\dfrac{2x^2}{3}$ ~ Al reemplazar $x=u/3$, el cuadrado da $u^2/9$.
 S Cadena: $3f'(3x)=6x^2$, luego $f'(3x)=2x^2$.
 S Haz $u=3x$, es decir $x=u/3$: $f'(u)=2\cdot\dfrac{u^2}{9}$.
 S $f'(x)=\dfrac{2x^2}{9}$.
-@F $\big(f(g(x))\big)'$ :: $f'(g(x))\cdot g'(x)$
-@F $(\sqrt u)'$ :: $\dfrac{u'}{2\sqrt u}$
-@F $(\operatorname{sen}^n u)'$ :: $n\operatorname{sen}^{n-1}u\cdot\cos u\cdot u'$
-@F $\big[f(3x)\big]'$ :: $3f'(3x)$
+@F Una función está dentro de otra. ¿Cuál es la derivada de $f(g(x))$? :: $f'(g(x))\cdot g'(x)$ :: Se llama regla de la cadena. Derivas la de afuera sin tocar lo de adentro, y multiplicas por la derivada de lo de adentro. :: flujo
+@F ¿Cuál es la derivada de $\sqrt u$, si $u$ es una expresión con $x$? :: $(\sqrt u)'=\dfrac{u'}{2\sqrt u}$ :: Es la derivada de la raíz por la derivada de lo de adentro. Ejemplo: $\sqrt{6x+1}$ da $\frac{6}{2\sqrt{6x+1}}$.
+@F ¿Cuál es la derivada de $\operatorname{sen}^nu$, que significa $(\operatorname{sen}u)^n$? :: $n\operatorname{sen}^{n-1}u\cdot\cos u\cdot u'$ :: Hay tres capas: la potencia, el seno y $u$. Se deriva cada una de afuera hacia adentro y se multiplica todo.
+@F ¿Cuál es la derivada de $f(3x)$ respecto de $x$? :: $[f(3x)]'=3f'(3x)$ :: El $3$ sale por la cadena, porque es la derivada de $3x$. No es lo mismo que $f'(3x)$, que no lleva ese factor.
 @R \operatorname{sen}5x :: 5\cos5x
 @R \cos x^2 :: -2x\operatorname{sen}x^2
 @R \operatorname{sen}^2x :: \operatorname{sen}2x
@@ -486,11 +486,11 @@ S $\ln y=2\ln x+\frac12\ln(x+3)-3\ln(x+1)$.
 S $\dfrac{y'}{y}=\dfrac2x+\dfrac{1}{2(x+3)}-\dfrac{3}{x+1}$. En $1$: $2+\frac18-\frac32=\frac58$.
 S $y(1)=\dfrac{1\cdot2}{8}=\dfrac14$.
 S $y'(1)=\dfrac14\cdot\dfrac58=\dfrac{5}{32}$.
-@F $(a^x)'$ :: $a^x\ln a$
-@F $(\log_ax)'$ :: $\dfrac{1}{x\ln a}$
-@F $(\ln u)'$ :: $\dfrac{u'}{u}$
-@F $(x^x)'$ :: $x^x(1+\ln x)$
-@F ¿Cuándo usar derivación logarítmica? :: Variable en base y exponente, o productos y cocientes largos
+@F La base es un número y la variable está arriba. ¿Cuál es la derivada de $a^x$? :: $(a^x)'=a^x\ln a$ :: La exponencial se copia y se multiplica por $\ln a$. No bajes la $x$: eso solo vale cuando el exponente es un número. Con $a=e$, $\ln e=1$ y queda $e^x$. :: expo
+@F ¿Cuál es la derivada de $\log_ax$, un logaritmo de base $a$? :: $(\log_ax)'=\dfrac{1}{x\ln a}$ :: Sale del cambio de base: $\log_ax=\frac{\ln x}{\ln a}$. Como $\ln a$ es un número, solo se deriva $\ln x$, que da $\frac1x$. :: ln
+@F ¿Cuál es la derivada de $\ln u$, si $u$ es una expresión con $x$? :: $(\ln u)'=\dfrac{u'}{u}$ :: Derivada de lo de adentro, sobre lo de adentro. Ejemplo: $\ln(x^2+1)$ da $\frac{2x}{x^2+1}$.
+@F La variable está abajo y arriba. ¿Cuál es la derivada de $x^x$? :: $(x^x)'=x^x(1+\ln x)$ :: Se aplica logaritmo para bajar el exponente: $\ln y=x\ln x$. Al derivar sale $\frac{y'}{y}=\ln x+1$, y luego se multiplica por $y=x^x$.
+@F ¿Cuándo conviene aplicar logaritmo antes de derivar? :: Cuando hay $x$ en la base **y** en el exponente, o muchos factores multiplicados y divididos :: El logaritmo baja exponentes y convierte productos en sumas, que son mucho más fáciles de derivar.
 @R e^{2x} :: 2e^{2x}
 @R 2^x :: 2^x\ln2
 @R \ln x :: \dfrac1x
@@ -576,10 +576,10 @@ X $-\dfrac38$ ~ El denominador es $[f'(1)]^3=64$, no $16$.
 S $f(1)=3$, $f'(1)=4$, $f''(x)=6x\Rightarrow f''(1)=6$.
 S $(f^{-1})''(3)=-\dfrac{f''(1)}{[f'(1)]^3}=-\dfrac{6}{64}$.
 S $=-\dfrac{3}{32}$.
-@F $(\arcsen x)'$ :: $\dfrac{1}{\sqrt{1-x^2}}$
-@F $(\arctan x)'$ :: $\dfrac{1}{1+x^2}$
-@F $(\operatorname{arcsec}x)'$ :: $\dfrac{1}{|x|\sqrt{x^2-1}}$
-@F $(f^{-1})'(b)$ con $f(a)=b$ :: $\dfrac{1}{f'(a)}$
+@F ¿Cuál es la derivada de $\arcsen x$, el ángulo cuyo seno es $x$? :: $(\arcsen x)'=\dfrac{1}{\sqrt{1-x^2}}$ :: Arcoseno: resta y con raíz. La raíz solo existe si $x$ está entre $-1$ y $1$, igual que los valores del seno.
+@F ¿Cuál es la derivada de $\arctan x$, el ángulo cuya tangente es $x$? :: $(\arctan x)'=\dfrac{1}{1+x^2}$ :: Arcotangente: suma y sin raíz. En $x=0$ la pendiente es $1$ y luego disminuye, porque el ángulo casi deja de crecer.
+@F ¿Cuál es la derivada de $\operatorname{arcsec}x$, el ángulo cuya secante es $x$? :: $(\operatorname{arcsec}x)'=\dfrac{1}{|x|\sqrt{x^2-1}}$ :: Se parece a la del arcoseno, con la resta al revés, porque la secante nunca está entre $-1$ y $1$. El $|x|$ hace que siempre sea positiva.
+@F $f$ lleva $a$ a $b$, es decir, $f(a)=b$. ¿Cuál es la derivada de la inversa en $b$? :: $(f^{-1})'(b)=\dfrac{1}{f'(a)}$ :: La inversa intercambia los ejes, así que la pendiente se voltea. Primero busca $a$, el número que entra en $f$ y da $b$. :: inversa
 @R \arcsen x :: \dfrac{1}{\sqrt{1-x^2}}
 @R \arccos x :: -\dfrac{1}{\sqrt{1-x^2}}
 @R \arctan x :: \dfrac{1}{1+x^2}
@@ -664,10 +664,10 @@ S Toma $\ln$: $y\ln x=x\ln y$.
 S Deriva: $y'\ln x+\dfrac yx=\ln y+\dfrac{x}{y}y'$.
 S En $(2,4)$: $y'\ln2+2=2\ln2+\dfrac12y'$.
 S $y'\left(\ln2-\frac12\right)=2\ln2-2$. Multiplica por $2$ arriba y abajo.
-@F $\dfrac{d}{dx}(xy)$ con $y=y(x)$ :: $y+xy'$
-@F $\dfrac{d}{dx}(y^2)$ :: $2yy'$
-@F $\dfrac{dy}{dx}$ en paramétricas :: $\dfrac{y'(t)}{x'(t)}$
-@F $\dfrac{d^2y}{dx^2}$ en paramétricas :: Derivada en $t$ de $\frac{dy}{dx}$, dividida entre $x'(t)$
+@F $y$ depende de $x$. ¿Cuál es la derivada del producto $x\cdot y$? :: $(xy)'=y+x\,y'$ :: Es la regla del producto: la derivada de $x$ es $1$ y la de $y$ es $y'$. El error común es escribir solo $y'$.
+@F $y$ depende de $x$. ¿Cuál es la derivada de $y^2$ respecto de $x$? :: $(y^2)'=2y\,y'$ :: $y$ es una función escondida, así que se usa la cadena: $2y$ por la derivada de $y$. En cambio, $(x^2)'$ es solo $2x$. :: circ
+@F $x$ y $y$ dependen del tiempo $t$. ¿Cuál es la pendiente de la curva? :: $\dfrac{dy}{dx}=\dfrac{y'(t)}{x'(t)}$ :: $y'(t)$ es qué tan rápido sube y $x'(t)$ qué tan rápido avanza. Subir entre avanzar: es la pendiente de siempre. :: param
+@F $x$ y $y$ dependen de $t$, y ya tienes $\dfrac{dy}{dx}$. ¿Cómo hallas la segunda derivada $\dfrac{d^2y}{dx^2}$? :: Deriva $\dfrac{dy}{dx}$ respecto de $t$ y divide entre $x'(t)$ :: La división final es necesaria porque piden el cambio respecto de $x$, no de $t$. No sirve dividir $y''(t)$ entre $x''(t)$.
 
 @U tan :: Recta tangente y recta normal :: Tangente
 @T rtan :: Recta tangente y normal
@@ -758,10 +758,10 @@ S Tangente a $y=x^2$ en $a$: $y=2ax-a^2$.
 S Con la segunda: $-(x-2)^2=2ax-a^2\Rightarrow x^2+(2a-4)x+4-a^2=0$.
 S Tangencia: discriminante cero. $(2a-4)^2-4(4-a^2)=8a^2-16a=0$.
 S $a=0$ o $a=2$: $y=0$ y $y=4x-4$.
-@F Ecuación de la recta tangente en $x=a$ :: $y-f(a)=f'(a)(x-a)$
-@F Pendiente de la recta normal :: $-\dfrac{1}{f'(a)}$
-@F $f$ y $g$ son tangentes en $a$ si... :: $f(a)=g(a)$ y $f'(a)=g'(a)$
-@F Tangente desde un punto exterior: ¿qué incógnita usas? :: La abscisa $a$ del punto de tangencia
+@F ¿Cuál es la ecuación de la recta tangente a la curva en $x=a$? :: $y-f(a)=f'(a)\,(x-a)$ :: Es la recta que pasa por el punto $(a;f(a))$ con pendiente $f'(a)$. La función da el punto; la derivada, la pendiente. :: normal
+@F La recta normal es perpendicular a la tangente. ¿Cuál es su pendiente? :: $m_N=-\dfrac{1}{f'(a)}$ :: Voltea la pendiente de la tangente y cámbiale el signo. Ejemplo: si la tangente tiene pendiente $2$, la normal tiene $-\frac12$. :: normal
+@F ¿Qué dos condiciones cumplen dos curvas $f$ y $g$ que son tangentes entre sí en $x=a$? :: $f(a)=g(a)$ y $f'(a)=g'(a)$ :: Primera: se tocan, tienen la misma altura. Segunda: van en la misma dirección, tienen la misma pendiente.
+@F Quieres la tangente desde un punto que **no** está en la curva. ¿Cuál es la incógnita? :: $a$, el valor de $x$ donde la recta toca la curva :: No sabes dónde toca, así que llámalo $a$. Escribe la tangente en $a$ y exige que pase por el punto dado: sale una ecuación para $a$. :: exter
 
 @U sup :: Derivadas de orden superior :: Orden superior
 @T dsup :: Derivadas sucesivas
@@ -842,10 +842,10 @@ S Leibniz: solo $k=0,1,2$ para $x^2$. En $x=0$ los sumandos con $x^2$ y $2x$ se 
 S Queda $\binom{11}{2}\cdot2\cdot(\operatorname{sen}x)^{(9)}\big|_0$.
 S $(\operatorname{sen}x)^{(9)}=\cos x$ porque $9=4\cdot2+1$.
 S $55\cdot2\cdot1=110$.
-@F $\left(\dfrac{1}{x+a}\right)^{(n)}$ :: $\dfrac{(-1)^nn!}{(x+a)^{n+1}}$
-@F $(\operatorname{sen}ax)^{(n)}$ :: $a^n\operatorname{sen}\left(ax+\frac{n\pi}{2}\right)$
-@F Fórmula de Leibniz para $(fg)^{(n)}$ :: $\sum\limits_{k=0}^n\binom nkf^{(k)}g^{(n-k)}$
-@F $(\ln x)^{(n)}$ :: $\dfrac{(-1)^{n-1}(n-1)!}{x^n}$
+@F ¿Cuál es la derivada número $n$ de $\dfrac{1}{x+a}$? :: $\dfrac{(-1)^n\,n!}{(x+a)^{n+1}}$ :: El signo se alterna, los números $1,2,6,24$ son factoriales y el exponente es uno más que el número de derivadas.
+@F ¿Cuál es la derivada número $n$ de $\operatorname{sen}(ax)$? :: $a^n\operatorname{sen}\!\left(ax+\frac{n\pi}{2}\right)$ :: Cada derivada saca un factor $a$ y adelanta la ola un cuarto de vuelta, $\frac\pi2$. Con $n=1$ da $a\cos(ax)$, como debe ser.
+@F ¿Con qué fórmula se deriva $n$ veces un producto $f\cdot g$? :: $\sum\limits_{k=0}^n\binom nkf^{(k)}g^{(n-k)}$ :: Se llama fórmula de Leibniz. $f^{(k)}$ es la derivada número $k$ de $f$. Conviene cuando $f$ es un polinomio, porque sus derivadas se acaban.
+@F ¿Cuál es la derivada número $n$ de $\ln x$? :: $\dfrac{(-1)^{n-1}(n-1)!}{x^n}$ :: La primera derivada es $\frac1x$. Desde ahí se repite el patrón de $\frac1x$, pero con una derivada menos: por eso aparece $n-1$.
 
 @U raz :: Razones de cambio relacionadas :: Razones
 @T rmet :: Método en cinco pasos
@@ -925,9 +925,9 @@ S $D^2=x^2+y^2=x^2+x$.
 S $2DD'=(2x+1)x'$.
 S En $(4,2)$: $D=\sqrt{20}=2\sqrt5$, así que $4\sqrt5\,D'=9\cdot4=36$.
 S $D'=\dfrac{9}{\sqrt5}=\dfrac{9\sqrt5}{5}$.
-@F ¿Cuándo reemplazas los valores numéricos en razones de cambio? :: Después de derivar respecto de $t$
-@F $\dfrac{dV}{dt}$ de una esfera :: $4\pi r^2\dfrac{dr}{dt}$
-@F Tanque cónico: ¿qué haces antes de derivar? :: Escribir $r$ en función de $h$ por semejanza
+@F En un problema de razones de cambio, ¿en qué momento reemplazas los números del instante? :: Al final, **después** de derivar respecto del tiempo :: Si los pones antes, las variables se vuelven números fijos y sus derivadas dan $0$. Primero ecuación, luego derivada, al final los datos. :: escalera
+@F El radio de una esfera cambia con el tiempo. ¿Cómo cambia su volumen, $\dfrac{dV}{dt}$? :: $\dfrac{dV}{dt}=4\pi r^2\,\dfrac{dr}{dt}$ :: Se deriva $V=\frac43\pi r^3$ con la cadena. $4\pi r^2$ es la superficie de la esfera: al crecer se le agrega una capa.
+@F En un tanque cónico cambian el radio $r$ y la altura $h$ del agua. ¿Qué haces antes de derivar? :: Escribir $r$ usando $h$, por semejanza de triángulos :: El volumen tiene dos variables y conviene dejar una. El agua tiene la misma forma que el tanque, así que $\frac rh$ es igual en los dos. :: cono
 
 @U teo :: Rolle, valor medio y L'Hospital :: Teoremas
 @T rol :: Teorema de Rolle
@@ -1023,10 +1023,10 @@ X $13$ ~ Restaste $f(0)$ con el signo cambiado.
 S Valor medio en $[0,2]$: $f(2)-f(0)=f'(c)\cdot2$.
 S $f(2)=-3+2f'(c)\le-3+10$.
 S Máximo: $7$ (se alcanza con $f(x)=5x-3$).
-@F Hipótesis de Rolle :: Continua en $[a,b]$, derivable en $(a,b)$ y $f(a)=f(b)$
-@F Conclusión del teorema del valor medio :: Existe $c\in(a,b)$ con $f'(c)=\dfrac{f(b)-f(a)}{b-a}$
-@F ¿A qué formas se aplica L'Hospital directamente? :: $\frac00$ y $\frac\infty\infty$
-@F Atajo para la forma $1^\infty$ :: $\lim f^g=e^{\lim g(f-1)}$
+@F ¿Qué tres condiciones pide el teorema de Rolle en el intervalo de $a$ a $b$? :: Continua en $[a,b]$, derivable en $(a,b)$ y $f(a)=f(b)$ :: Sin saltos, sin esquinas y con la misma altura al inicio y al final. Entonces en algún lugar la tangente es horizontal. :: rolle
+@F ¿Qué asegura el teorema del valor medio? :: Existe $c$ entre $a$ y $b$ con $f'(c)=\dfrac{f(b)-f(a)}{b-a}$ :: En algún lugar la pendiente exacta es igual a la pendiente promedio. En la gráfica, la tangente es paralela a la recta que une el inicio y el final. :: tvm
+@F ¿Con qué formas puedes usar directamente la regla de L'Hospital? :: Solo con $\dfrac00$ y $\dfrac\infty\infty$ :: Son formas indeterminadas: no dicen cuánto vale el límite. Si sale otra, como $0\cdot\infty$, primero conviértela en fracción.
+@F Sale la forma $1^\infty$. ¿Cuál es el atajo para $\lim f^g$? :: $\lim f^g=e^{\lim g\,(f-1)}$ :: $1^\infty$ no es $1$: la base solo se acerca a $1$. El atajo cambia el problema por un límite más fácil, en el exponente de $e$.
 
 @U ext :: Extremos, concavidad y optimización :: Extremos
 @T cre :: Crecimiento y puntos críticos
@@ -1115,10 +1115,10 @@ X $6$ ~ La suma de raíces es $-\frac{2a}{3}=2$.
 S $f'(x)=3x^2+2ax+b$ tiene raíces $-1$ y $3$.
 S $f'(x)=3(x+1)(x-3)=3x^2-6x-9$.
 S $2a=-6\Rightarrow a=-3$ y $b=-9$. Suma: $-12$.
-@F Punto crítico de $f$ :: $c$ en el dominio con $f'(c)=0$ o $f'(c)$ inexistente
-@F $f'$ cambia de $+$ a $-$ en $c$ :: Máximo relativo en $c$
-@F $f'(c)=0$ y $f''(c)>0$ :: Mínimo relativo en $c$
-@F Extremos absolutos en $[a,b]$: ¿dónde evalúas? :: Críticos interiores y los extremos $a$, $b$
+@F ¿Qué es un punto crítico de $f$? :: Un $c$ del dominio donde $f'(c)=0$ o $f'(c)$ no existe :: Son los únicos lugares donde la curva puede pasar de subir a bajar o al revés. Por eso ahí se buscan los máximos y mínimos. :: extre
+@F $f'$ pasa de positiva a negativa en $c$. ¿Qué hay en $c$? :: Un **máximo** relativo :: Positiva significa que sube y negativa que baja. Subir y luego bajar deja una cima. :: extre
+@F En $c$ la pendiente es cero, $f'(c)=0$, y además $f''(c)>0$. ¿Qué hay en $c$? :: Un **mínimo** relativo :: $f''$ positiva dice que la curva se dobla como una taza. Con pendiente cero, estás en el fondo de la taza. :: conca
+@F Buscas el punto más alto y el más bajo en el tramo de $a$ a $b$. ¿Dónde evalúas $f$? :: En los puntos críticos de adentro, en $a$ y en $b$ :: Solo ahí puede estar el más alto o el más bajo. Calcula la altura en cada uno y compara. :: absol
 
 @C Deriva $f(x)=\operatorname{sen}(x^2)$
 - Exterior: $\operatorname{sen}u$. Interior: $u=x^2$.

@@ -10,7 +10,7 @@ const U = [], T = {}, P = {}, F = {}, RP = [], C = [];
     else if (k === '@T') { o = T[f[0]] = { id: f[0], t: f[1], u, b: [], k: 'T' }; u.T.push(f[0]); }
     else if (k === '@E') { o = { q: f[0], s: [], k: 'E' }; u.E.push(o); }
     else if (k === '@P') { o = P[f[0]] = { id: f[0], n: +f[1], t: f[2].split(','), u, o: [], s: [], k: 'P' }; u.P.push(f[0]); }
-    else if (k === '@F') { const id = u.id + '-' + u.F.length; u.F.push(id); F[id] = { a: f[0], b: f[1], u }; }
+    else if (k === '@F') { const id = u.id + '-' + u.F.length; u.F.push(id); F[id] = { a: f[0], b: f[1], c: f[2], g: f[3], u }; }
     else if (k === '@R') RP.push(f);
     else if (k === '@C') { o = { q: l.slice(3), s: [], k: 'C' }; C.push(o); }
     else if (o.k === 'T') o.b.push(l);
@@ -49,7 +49,9 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const K = (s, d) => memo[(d ? 1 : 0) + s] ??= window.katex
   ? katex.renderToString(s, { displayMode: !!d, throwOnError: false, strict: false, macros: { '\\arcsen': '\\operatorname{arcsen}' } })
   : '<code>' + esc(s) + '</code>';
-const M = s => s.split('$').map((x, i) => i % 2 ? K(x) : esc(x)).join('');
+const M = s => s.split('$').map((x, i) => i % 2 ? K(x) : esc(x)).join('').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+/* recuerda qué es la comilla cuando aparece en la pantalla */
+const prima = (...s) => { const m = s.filter(Boolean).join(' '); return /'/.test(m.split('$').filter((_, i) => i % 2).join(' ')) || /&#39;|f'|\)'|y'|u'/.test(m) ? `<p class="leg">${K("'")} se lee "prima": significa derivada (pendiente).${/''/.test(m) ? ` ${K("''")}: derivada dos veces.` : ''}</p>` : ''; };
 
 /* ---------- avance ---------- */
 const KEY = 'tangente-v1';
@@ -145,15 +147,17 @@ const slides = (uid, k) => SL[uid + k] ??= (() => {
   if (k === 'T') return [...u.T.flatMap((t, i) => topic(t, (i + 1) + '. ')),
     ...u.T.map((t, i) => ({ g: 'Resumen final', tag: `Resumen ${i + 1} de ${u.T.length}`, h: T[t].t, ps: T[t].b.filter(x => !/^[=!]/.test(x)), v: '= ' + T[t].b.filter(x => x[0] === '=').map(x => x.slice(2)).join(' ;; ') })).map(s => s.v === '= ' ? { ...s, v: '' } : s), { end: 1 }];
   const N = k === 'E' ? 'Ejemplo' : 'Ejercicio';
-  return [...EJ[uid + k].flatMap((e, i) => { const g = `${N} ${i + 1}: ${LVN[i].toLowerCase()}`, c = { g, q: e.q }; return [
-    { ...c, tag: `${N} ${i + 1} de 5. ${LVN[i]}`, h: 'Qué buscamos y cómo', t: e.o, v: '' },
-    ...e.s.map((s, j) => ({ ...c, tag: `Paso ${j + 1} de ${e.s.length}`, h: s[0], t: s[2], pz: e.s.slice(0, j + 1).map(x => x[1]) })),
-    { ...c, tag: 'Respuesta', h: 'Llegamos', ans: e.a, pz: e.s.map(x => x[1]) }]; }), { end: 1 }];
+  return [...EJ[uid + k].flatMap((e, i) => { const g = `${N} ${i + 1}: ${LVN[i].toLowerCase()}`, c = { g, q: e.q }, gx = GX[uid + k + (i + 1)], fk = FP[uid + k].split('|')[i].split(' '); return [
+    { ...c, tag: `${N} ${i + 1} de 5. ${LVN[i]}`, h: 'Qué buscamos y cómo', t: e.o, gr: gx?.p },
+    ...e.s.map((s, j) => ({ ...c, tag: `Paso ${j + 1} de ${e.s.length}`, h: s[0], t: s[2], fo: FO[fk[j]], pz: e.s.slice(0, j + 1).map(x => x[1]) })),
+    { ...c, tag: 'Respuesta', h: 'Respuesta y qué significa', ans: e.a, sig: gx?.c, gr: gx?.g && { g: gx.g }, pz: gx?.g ? null : e.s.map(x => x[1]) }]; }), { end: 1 }];
 })();
+const grafico = o => `<figure>${graf(o.g, 340, o.g.h ? 220 : 300)}${o.c ? `<figcaption>${M(o.c)}</figcaption>` : ''}</figure>`;
+const formula = f => f ? `<div class="enu rg x"><b>Fórmula. ${M(f[0])}</b>${M(f[1])}</div>` : '';
 const slide = s => {
   if (s.lab) return `<div class="sl"><div class="tx"><span class="tag">${s.tag}</span><h2>${s.h}</h2></div>${lab()}</div>`;
-  const v = s.pz ? `<div class="brd pz">${s.pz.map((x, i) => row(x, '', i === s.pz.length - 1 && !s.ans ? 'now' : '')).join('')}</div>` : s.mem ? `<button class="memo ${V.tap ? 'tap' : ''}" aria-pressed="${!!V.tap}" data-a="tapar"><span class="x">${M(s.mem)}</span><small>${V.tap ? 'Dilo de memoria y toca para comprobar' : 'Toca para taparlo y probarte'}</small></button>${vozHTML(s.voz)}` : vis(s.v);
-  return `<div class="sl ${s.c || ''} ${v ? 'dos' : 'uno'}">${s.q ? `<div class="enu x">${M(s.q)}</div>` : ''}${s.rg ? `<div class="enu rg x"><b>Regla</b>${M(s.rg)}</div>` : ''}<div class="tx"><span class="tag">${s.tag}</span><h2>${M(s.h)}</h2>${s.t ? `<p>${s.mem ? '<b>Cómo recordarlo. </b>' : ''}${M(s.t)}</p>` : ''}${(s.ps || []).map(p => `<p>${M(p)}</p>`).join('')}${s.ans ? `<div class="ans">${M(s.ans)}</div>` : ''}</div>${v ? `<div class="vs">${v}</div>` : ''}</div>`;
+  const v = s.gr ? grafico(s.gr) : s.pz ? `<div class="brd pz">${s.pz.map((x, i) => row(x, '', i === s.pz.length - 1 && !s.ans ? 'now' : '')).join('')}</div>` : s.mem ? `<button class="memo ${V.tap ? 'tap' : ''}" aria-pressed="${!!V.tap}" data-a="tapar"><span class="x">${M(s.mem)}</span><small>${V.tap ? 'Dilo de memoria y toca para comprobar' : 'Toca para taparlo y probarte'}</small></button>${vozHTML(s.voz)}` : vis(s.v);
+  return `<div class="sl ${s.c || ''} ${v ? 'dos' : 'uno'}">${s.q ? `<div class="enu x">${M(s.q)}</div>` : ''}${s.rg ? `<div class="enu rg x"><b>Regla</b>${M(s.rg)}</div>` : ''}${formula(s.fo)}<div class="tx"><span class="tag">${s.tag}</span><h2>${M(s.h)}</h2>${s.t ? `<p>${s.mem ? '<b>Cómo recordarlo. </b>' : ''}${M(s.t)}</p>` : ''}${(s.ps || []).map(p => `<p>${M(p)}</p>`).join('')}${s.ans ? `<div class="ans">${M(s.ans)}</div>` : ''}${s.sig ? `<p class="sig">${M(s.sig)}</p>` : ''}${prima(s.q, s.t, s.mem, s.ans, s.sig, s.fo?.[1], s.rg, s.h, s.v?.[0] === '=' ? s.v : '', ...(s.pz || []), ...(s.ps || []))}</div>${v ? `<div class="vs">${v}</div>` : ''}</div>`;
 };
 const frame = (hd, p, body, foot) => `<div class="pl"><div class="ph">${hd}</div><div class="bar"><i style="width:${p}%"></i></div><div class="ps">${body}</div><div class="pf">${foot}</div></div>`;
 const NX = { T: ['play:', ':E', 'Ver los ejemplos'], E: ['play:', ':R', 'Ver ejercicios resueltos'], R: ['go:', '', 'Practiquemos'], M: ['flash:', '', 'Probarme con flashcards'] };
@@ -245,15 +249,17 @@ const opts = (id, sel, rev) => G.o[id].map((j, k) => { const c = rev ? (j === 0 
 const LV = ['', 'Básico', 'Intermedio', 'Nivel práctica'];
 const clock = s => (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0');
 const porque = id => `<p><b>Objetivo.</b> ${M(PI[id][0])}</p><p><b>Por qué este camino.</b> ${M(PI[id][1])}</p>`;
+const usa = (p, n = 2) => `<div class="enu rg x"><b>${Math.min(n, p.t.length) > 1 ? 'Fórmulas que usa' : 'Fórmula que usa'}</b>${p.t.slice(0, n).map(t => M(T[t].m[0][0])).join('<br>')}</div>`;
 /* pregunta ya respondida: resultado, solución o teoría, cada uno en su pantalla */
 const TL = {};
 const tsl = p => TL[p.id] ??= p.t.flatMap(t => topic(t)).filter(s => !s.lab);
 const answered = (id, a) => {
   const p = P[id], ok = a === 0, tb = G.tb || 0, ask = `<div class="ask">${M(p.q)}</div>`;
-  const tabs = `<div class="tabs" role="tablist">${['Resultado', 'Solución paso a paso', 'Teoría que necesitas'].map((t, i) => `<button role="tab" aria-selected="${i === tb}" class="${i === tb ? 'on' : ''}" data-a="tb:${i}">${t}</button>`).join('')}</div>`;
-  if (tb === 1) { const n = G.st || 1, z = n >= p.s.length; return tabs + `<div class="sl dos"><div class="tx">${ask}${porque(id)}</div><div class="vs"><div class="brd sol">${steps(p.s, n)}${z ? `<div class="ans">Respuesta: ${M(p.o[0][0])}</div>` : `<div class="row">${btn('step', 'Siguiente paso', 'p')}${btn('stepall', 'Ver todo')}</div>`}</div></div></div>`; }
+  const tabs = `<div class="tabs" role="tablist">${['Resultado', 'Solución', 'Teoría', ...(GX[id]?.g ? ['Gráfico'] : [])].map((t, i) => `<button role="tab" aria-selected="${i === tb}" class="${i === tb ? 'on' : ''}" data-a="tb:${i}">${t}</button>`).join('')}</div>`;
+  if (tb === 1) { const n = G.st || 1, z = n >= p.s.length; return tabs + `<div class="sl dos"><div class="tx">${ask}${porque(id)}${usa(p, innerWidth < 600 ? 1 : 2)}</div><div class="vs"><div class="brd sol">${steps(p.s, n)}${z ? `<div class="ans">Respuesta: ${M(p.o[0][0])}</div>` : `<div class="row">${btn('step', 'Siguiente paso', 'p')}${btn('stepall', 'Ver todo')}</div>`}</div></div></div>`; }
   if (tb === 2) { const l = tsl(p), i = G.ti || 0; return tabs + slide(l[i]) + `<div class="row mini">${btn('ti:-1', '‹ Atrás', '', i ? '' : 'disabled')}<span class="mut sm">${T[l[i].tp].t}, ${i + 1} de ${l.length}</span>${btn('ti:1', 'Avanzar ›', '', i < l.length - 1 ? '' : 'disabled')}</div>`; }
-  return tabs + `<div class="sl dos"><div class="tx">${ask}<div class="fb ${ok ? 'g' : 'r'}"><h2>${ok ? 'Correcto' : 'Todavía no'}</h2><p>${ok ? 'Revisa la solución para comparar tu camino.' : a > 0 ? M(p.o[a][1]) : 'Está bien no saberlo aún. Mira la solución y la teoría.'}</p>${ok ? '' : `<div class="row">${btn('tb:1', 'Ver solución', 'p')}${btn('tb:2', 'Ver teoría')}</div>`}</div></div><div class="vs">${opts(id, a, 1)}</div></div>`;
+  if (tb === 3) return tabs + `<div class="sl dos"><div class="tx">${ask}<div class="ans">Respuesta: ${M(p.o[0][0])}</div><p class="sig">${M(GX[id].c)}</p>${prima(p.q, p.o[0][0], GX[id].c)}</div><div class="vs">${grafico({ g: GX[id].g })}</div></div>`;
+  return tabs + `<div class="sl dos"><div class="tx">${ask}<div class="fb ${ok ? 'g' : 'r'}"><h2>${ok ? 'Correcto' : 'Todavía no'}</h2><p>${ok ? 'Por qué funciona: ' + M(PI[id][1]) : a > 0 ? M(p.o[a][1]) : 'Está bien no saberlo aún. Mira la solución y la teoría.'}</p>${ok ? '' : `<div class="row">${btn('tb:1', 'Ver solución', 'p')}${btn('tb:2', 'Ver teoría')}</div>`}</div>${GX[id] && !GX[id].g ? `<p class="sig">${M(GX[id].c)}</p>` : ''}</div><div class="vs">${opts(id, a, 1)}</div></div>`;
 };
 const end = (t, sub, extra = '', b = '') => frame(hdr('Resultado', G.t || ''), 100, `<div class="sl uno"><div class="tx"><h1>${t}</h1><p>${sub}</p>${extra}</div></div>`, `${b}${btn('quit', 'Terminar', 'p')}`);
 const ses = {
@@ -264,7 +270,7 @@ const ses = {
     }
     const id = G.q[G.i], p = P[id], h = hdr(p.u.t, `Practiquemos. ${LV[p.n]}${G.re?.includes(G.i) ? '. Segundo intento' : ''}`, `<span class="mut sm cnt">${G.i + 1} de ${G.q.length}</span>`), pc = 100 * G.i / G.q.length;
     if (G.rev) return frame(h, pc, answered(id, G.a), btn('next', 'Continuar', 'p'));
-    return frame(h, pc, `<div class="sl dos"><div class="tx"><div class="ask">${M(p.q)}</div>${G.hint ? `<div class="hint">${porque(id)}<p><b>Primer paso.</b> ${M(p.s[0])}</p></div>` : ''}</div><div class="vs">${opts(id, G.a)}</div></div>`, `${G.hint ? '' : btn('hint', 'Pista')}${G.a === undefined ? btn('dunno', 'No lo sé') : ''}${btn('check', 'Comprobar', 'p', G.a === undefined ? 'disabled' : '')}`);
+    return frame(h, pc, `<div class="sl dos"><div class="tx"><div class="ask">${M(p.q)}</div>${G.hint ? `<div class="hint">${porque(id)}<p><b>Primer paso.</b> ${M(p.s[0])}</p></div>${usa(p, innerWidth < 600 ? 1 : 2)}` : ''}</div><div class="vs">${opts(id, G.a)}</div></div>`, `${G.hint ? '' : btn('hint', 'Pista')}${G.a === undefined ? btn('dunno', 'No lo sé') : ''}${btn('check', 'Comprobar', 'p', G.a === undefined ? 'disabled' : '')}`);
   },
   sim() {
     if (G.fin) {
@@ -277,7 +283,7 @@ const ses = {
   flash() {
     if (G.i >= G.q.length) return end('Mazo al día', G.q.length ? `Repasaste ${G.q.length} ${G.q.length > 1 ? 'tarjetas' : 'tarjeta'}. Las que no sabías vuelven hoy; las demás, en unos días.` : 'No hay tarjetas pendientes por ahora.', '', G.q.length ? '' : btn('flashall:' + (G.u || ''), 'Repasar igual'));
     const c = F[G.q[G.i]];
-    return frame(hdr('Flashcards', c.u.t, `<span class="mut sm cnt">${G.i + 1} de ${G.q.length}</span>`), 100 * G.i / G.q.length, `<div class="sl cen"><button class="card ${G.v ? 'v' : ''}" data-a="flip"><span class="x">${M(G.v ? c.b : c.a)}</span><small>${G.v ? 'Respuesta' : 'Dilo en voz alta y toca para comprobar'}</small></button></div>`, G.v ? btn('fc:0', 'No la sabía') + btn('fc:1', 'La sabía', 'p') : btn('flip', 'Mostrar respuesta', 'p'));
+    return frame(hdr('Flashcards', c.u.t, `<span class="mut sm cnt">${G.i + 1} de ${G.q.length}</span>`), 100 * G.i / G.q.length, `<div class="sl cen"><button class="card ${G.v ? 'v' : ''}" data-a="flip"><span class="x">${M(G.v ? c.b : c.a)}</span><small>${G.v ? 'Toca para ver otra vez la pregunta' : 'Piensa la respuesta, dila en voz alta y toca para comprobar'}</small></button>${G.v ? `<div class="exp"><div><h2>Qué significa</h2><p>${M(c.c)}</p>${prima(c.a, c.b, c.c)}</div>${c.g ? fig(c.g) : ''}</div>` : prima(c.a)}</div>`, G.v ? btn('fc:0', 'No la sabía') + btn('fc:1', 'La sabía', 'p') : btn('flip', 'Mostrar respuesta', 'p'));
   },
   bolt() {
     if (left() <= 0) return end(G.ok + ' aciertos', G.ok && G.ok >= (S.best.bolt || 0) ? 'Es tu mejor marca.' : 'Tu récord es ' + (S.best.bolt || 0) + '.', G.w?.length ? '<p><b>Para memorizar:</b></p><div class="brd">' + G.w.slice(0, 5).map(i => row('\\left(' + RP[i][0] + '\\right)\'=' + RP[i][1])).join('') + '</div>' : '', btn('bolt', 'Otra vez'));
@@ -352,7 +358,7 @@ const fit = () => {
   let f = parseFloat(getComputedStyle(s).getPropertyValue('--fs')), k = 1;
   const over = () => s.scrollHeight > s.clientHeight + 1, wide = () => [...s.querySelectorAll('.x')].some(e => e.scrollWidth > e.clientWidth + 1), top = f * (innerWidth > 899 ? 1.35 : 1.15), set = v => s.style.setProperty('--fs', v + 'px');
   if (!over() && !s.querySelector('.lab')) { while (f < top) { set(f + 1); if (over() || wide()) { set(f); break; } f++; } return; }
-  while (s.scrollHeight > s.clientHeight + 1 && f > 13) { f -= .5; k = Math.max(.5, k - .05); s.style.setProperty('--fs', f + 'px'); s.style.setProperty('--fk', k); }
+  while (s.scrollHeight > s.clientHeight + 1 && f > 12.5) { f -= .5; k = Math.max(.45, k - .07); s.style.setProperty('--fs', f + 'px'); s.style.setProperty('--fk', k); }
 };
 let seen;
 const paint = topv => {

@@ -14,7 +14,7 @@ window.graf = (o, W = 340, H = 300, id = '') => {
   if (!o.libre) {
     const px = o.px || 1, py = o.py || 1, usx = (o.b || []).map(b => b[0]), usy = (o.b || []).filter(b => b[3]).map(b => b[1]);
     for (let v = Math.ceil(x0 / px) * px; v < x1; v += px) { g += `<path d="M${X(v)} 0V${H}" stroke="var(--line)"/>`; if (Math.abs(v) > 1e-9 && !usx.some(u => Math.abs(X(u) - X(v)) < 34)) t += tx(X(v), oy + 17, o.nx ? o.nx(v) : num(v), M, 'middle', 500); }
-    for (let v = Math.ceil(y0 / py) * py; v < y1; v += py) { g += `<path d="M0 ${Y(v)}H${W}" stroke="var(--line)"/>`; if (Math.abs(v) > 1e-9 && !usy.some(u => Math.abs(Y(u) - Y(v)) < 16)) t += tx(ox - 6, Y(v) + 5, num(v), M, 'end', 500); }
+    for (let v = Math.ceil(y0 / py) * py; v < y1; v += py) { g += `<path d="M0 ${Y(v)}H${W}" stroke="var(--line)"/>`; if (Math.abs(v) > 1e-9 && !usy.some(u => Math.abs(Y(u) - Y(v)) < 16)) t += ox < 40 ? tx(ox + 6, Y(v) + 5, num(v), M, 'start', 500) : tx(ox - 6, Y(v) + 5, num(v), M, 'end', 500); }
     g += `<path d="M0 ${oy}H${W}M${ox} 0V${H}" stroke="${M}" stroke-width="2"/>`;
     t += tx(W - 6, oy - 7, 'eje x', M, 'end', 500) + tx(ox + 6, 14, 'eje y', M, 'start', 500);
   }

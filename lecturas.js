@@ -4,6 +4,7 @@ window.VOZ = String.raw`
 base.1 pendiente es igual a | ye dos menos ye uno | entre | equis dos menos equis uno
 def.1 efe prima de a | es igual al límite | cuando hache tiende a cero | de efe de a más hache | menos efe de a | todo entre hache
 def.2 efe prima de a | es igual al límite | cuando equis tiende a a | de efe de equis | menos efe de a | todo entre equis menos a
+def.3 efe prima de equis | es igual a ye prima | es igual a la derivada de ye | respecto de equis
 disf.1 el límite | cuando hache tiende a cero | de efe de a más eme hache | menos efe de a más ene hache | todo entre hache | es igual a | eme menos ene | por efe prima de a
 lat.1 efe prima de a existe | solo si | la derivada por la izquierda en a | es igual a | la derivada por la derecha en a
 cont.1 si una función es derivable | entonces es continua | al revés | no siempre se cumple
