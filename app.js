@@ -103,7 +103,7 @@ ${U.map((u, i) => { const p = pct(u), on = i === si, c = 2 * Math.PI * 21; retur
 };
 
 /* ---------- vistas ---------- */
-const top = () => `<div class="w top"><span>${logo}</span><span>Farrel Mate1</span><span>Racha <b>${streak()}</b></span><span>Puntos <b>${S.xp}</b></span></div>`;
+const top = () => `<div class="w top"><span>${logo}</span><span>Tangente</span><span>Racha <b>${streak()}</b></span><span>Puntos <b>${S.xp}</b></span></div>`;
 const views = {
   home() {
     const u = $u(V.u), k = weak(), n = S.d[day()] || 0, e = missed().length, rec = next();

@@ -1,4 +1,4 @@
-# Farrel Mate1
+# Tangente: derivadas para Mate 1
 
 App web para aprender derivadas a nivel de primer ciclo de ingeniería.
 
