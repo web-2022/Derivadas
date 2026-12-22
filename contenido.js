@@ -8,6 +8,10 @@
    @C enunciado                    caza del error (- paso, * paso con error, ! explicación, t teoría) */
 window.RAW = String.raw`
 @U def :: Definición y derivabilidad :: Definición
+@T base :: Antes de empezar: función, punto y pendiente
+= \text{pendiente}=\frac{\text{lo que sube}}{\text{lo que avanza}}=\frac{y_2-y_1}{x_2-x_1}
+$a$ es el número del eje $x$ donde miras. $f(a)$ es la altura de la curva en ese lugar. El punto se escribe $(a,\,f(a))$.
+! No confundas $a$ (dónde miras) con $f(a)$ (qué tan alto está).
 @T def :: La derivada es un límite
 La derivada mide qué tan rápido cambia $f$ en un punto. Geométricamente es la pendiente de la recta tangente: el valor al que tienden las pendientes de las secantes.
 = f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}
@@ -20,7 +24,8 @@ Truco: suma y resta $f(a)$ en el numerador, separa en dos cocientes y ajusta cad
 ! El incremento de arriba y el de abajo deben ser iguales. Si arriba hay $3h$, abajo necesitas $3h$: multiplica y divide por 3.
 @T lat :: Derivadas laterales
 En los puntos donde la función cambia de regla (valor absoluto, función por tramos) se calculan por separado:
-= f'_-(a)=\lim_{h\to0^-}\frac{f(a+h)-f(a)}{h},\qquad f'_+(a)=\lim_{h\to0^+}\frac{f(a+h)-f(a)}{h}
+= f'_-(a)=\lim_{h\to0^-}\frac{f(a+h)-f(a)}{h}
+= f'_+(a)=\lim_{h\to0^+}\frac{f(a+h)-f(a)}{h}
 $f$ es derivable en $a$ si y solo si ambas existen, son finitas e iguales. Si son distintas, la gráfica tiene un punto anguloso.
 ! No basta derivar cada tramo e igualar: primero comprueba que $f$ sea continua en $a$.
 @T cont :: Derivable implica continua

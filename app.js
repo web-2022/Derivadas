@@ -26,6 +26,8 @@ const U = [], T = {}, P = {}, F = {}, RP = [], C = [];
   }
 }
 
+for (const b of window.LEC.split('\n@G ').slice(1)) { const [id, ...l] = b.split('\n'); T[id].g = l.filter(x => x[0] === '+').map(x => x.slice(2).split(' :: ')); }
+
 /* ---------- fórmulas ---------- */
 const memo = {};
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -78,7 +80,9 @@ const app = document.getElementById('app'), nav = document.getElementById('nav')
 let V = { v: 'home', u: next().id }, G = ls(KEY + '-ses');
 const $u = id => U.find(u => u.id === id);
 const btn = (a, t, c = '', x = '') => `<button class="b ${c}" data-a="${a}" ${x}>${t}</button>`;
-const theory = (id, h = 'h3') => { const t = T[id]; return `<${h}>${esc(t.t)}</${h}>` + t.b.map(l => l[0] === '=' ? `<div class="fx x">${K(l.slice(2), 1)}</div>` : l[0] === '!' ? `<div class="trap x"><b>Cuidado:</b> ${M(l.slice(2))}</div>` : `<p class="x">${M(l)}</p>`).join(''); };
+const LN = {};
+const lesson = id => { const g = T[id].g; if (!g) return ''; const n = Math.min(LN[id] || 0, g.length - 1), [h, x, f] = g[n]; return `<div class="les" data-l="${id}"><div class="pt" aria-hidden="true">${g.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div><span class="mut sm">Paso ${n + 1} de ${g.length}</span><h4>${M(h)}</h4><p class="x">${M(x)}</p>${f ? fig(f) : ''}<div class="row">${n ? btn('les:' + id + ':' + (n - 1), 'Anterior') : ''}${n < g.length - 1 ? btn('les:' + id + ':' + (n + 1), 'Siguiente paso', 'p') : btn('les:' + id + ':0', 'Ver de nuevo')}</div></div>`; };
+const theory = (id, h = 'h3') => { const t = T[id]; return `<${h}>${esc(t.t)}</${h}>` + lesson(id) + (t.g ? '<p><b>En resumen</b></p>' : '') + t.b.map(l => l[0] === '=' ? `<div class="fx x">${K(l.slice(2), 1)}</div>` : l[0] === '!' ? `<div class="trap x"><b>Cuidado:</b> ${M(l.slice(2))}</div>` : `<p class="x">${M(l)}</p>`).join(''); };
 const steps = (s, n) => `<ol class="steps">${s.slice(0, n).map((x, i) => `<li><i>${i + 1}</i><div class="x">${M(x)}</div></li>`).join('')}</ol>`;
 const logo = `<svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-width="3" aria-hidden="true"><path d="M3 27C14 27 11 7 29 6" stroke="#fff"/><path d="M5 28 22 3" stroke="#ffd02e"/><circle cx="13" cy="16.300" r="3" fill="#ffd02e"/></svg>`;
 const fy = t => 118 - 46 * Math.sin(t * 9.2 + .4) - 34 * t + 16 * Math.sin(t * 21);
@@ -112,7 +116,7 @@ const views = {
   unit() {
     const u = $u(V.u), i = U.indexOf(u);
     return `<div class="w n sec"><button class="b" data-a="tab:home">‹ Ruta</button><h1 style="margin:18px 0 10px">${u.t}</h1><div class="row" style="margin-bottom:22px">${btn('go:' + u.id, 'Practicar', 'p')}${btn('flash:' + u.id, 'Flashcards')}</div>
-<h2>Teoría</h2>${u.id === 'def' ? lab() : ''}${u.T.map(t => `<div class="th">${theory(t)}</div>`).join('')}
+<h2>Teoría</h2>${u.T.map(t => `<div class="th">${theory(t)}</div>${t === 'def' ? lab() : ''}`).join('')}
 <h2 style="margin:26px 0 6px">Ejemplos resueltos</h2><p class="mut">Intenta cada paso en papel antes de mostrarlo.</p>${u.E.map((e, j) => ex(e, u.id, j)).join('')}
 <div class="row" style="margin-top:24px">${btn('go:' + u.id, 'Practicar esta unidad', 'p')}${U[i + 1] ? btn('unit:' + U[i + 1].id, 'Siguiente unidad') : ''}</div></div>`;
   },
@@ -128,7 +132,7 @@ ${md('hunt', 'Caza el error', 'Una solución tiene un paso malo. Encuéntralo.',
 ${md('pair', 'Parejas', 'Une cada función con su derivada.', b.pair ? 'Récord: ' + (1000 - b.pair) + ' s' : 'Sin récord')}
 ${md('lab', 'Laboratorio', 'Mueve el punto y mira la secante volverse tangente.', 'Gráfico interactivo')}</div></div>`;
   },
-  lab: () => `<div class="w n sec"><button class="b" data-a="tab:train">‹ Entrenar</button><h1 style="margin:18px 0 10px">De la secante a la tangente</h1><p>Lleva $h$ hacia cero: la pendiente de la secante se acerca a $f'(a)$. Prueba $|x|$ en $a=0$ por ambos lados.</p>`.split('$').map((x, i) => i % 2 ? K(x) : x).join('') + lab() + '</div>',
+  lab: () => `<div class="w n sec"><button class="b" data-a="tab:train">‹ Entrenar</button><h1 style="margin:18px 0 10px">De la secante a la tangente</h1><p>$P$ es el punto que miras y $Q$ es un segundo punto. Acerca $Q$ a $P$ y verás que la secante se convierte en la tangente. Luego prueba la curva $|x|$ con $a=0$.</p>`.split('$').map((x, i) => i % 2 ? K(x) : x).join('') + lab() + '</div>',
   theory() {
     return `<div class="w n sec"><h1 style="margin-bottom:16px">Teoría</h1><input type="search" id="find" placeholder="Buscar: cadena, Leibniz, inversa…" aria-label="Buscar teoría" value="${esc(V.s || '').replace(/"/g, '&quot;')}"><div id="tl" style="margin-top:14px">${tlist()}</div></div>`;
   },
@@ -147,18 +151,21 @@ const tlist = () => { const s = norm(V.s || ''); return U.map(u => { const l = u
 const ex = (e, u, j) => { const n = V.ex?.[j] || 0; return `<div class="th" id="ex${j}"><h3>Ejemplo ${j + 1}</h3><p class="x">${M(e.q)}</p>${steps(e.s, n)}${n > e.s.length ? `<div class="ans x">${M(e.a)}</div>` : `<div class="row">${btn('ex:' + j, n === e.s.length ? 'Ver respuesta' : n ? 'Siguiente paso' : 'Ver primer paso', 'p')}${btn('exall:' + j, 'Ver todo')}</div>`}</div>`; };
 
 /* ---------- laboratorio ---------- */
-const FN = [['x²', x => x * x], ['x³ − 3x', x => x ** 3 - 3 * x], ['sen x', Math.sin], ['eˣ', Math.exp], ['|x|', Math.abs], ['x·|x|', x => x * Math.abs(x)]];
-let L = { f: 1, a: .5, h: 1.2 };
-const lab = () => `<div class="lab"><svg id="lsvg" role="img" aria-label="Gráfica con secante y tangente"></svg><p id="lout" style="margin:10px 0 4px"></p><label for="lf">Función<select id="lf">${FN.map((f, i) => `<option value="${i}" ${i === L.f ? 'selected' : ''}>${f[0]}</option>`).join('')}</select></label><label for="la">Punto a<input type="range" id="la" min="-2.500" max="2.500" step="0.050" value="${L.a}"></label><label for="lh">Incremento h<input type="range" id="lh" min="-2" max="2" step="0.050" value="${L.h}"></label></div>`;
+const FN = [['x²', x => x * x, [-3, 3.4], [-2, 10], 2], ['x³ − 3x', x => x ** 3 - 3 * x, [-3, 3], [-6, 6], 2], ['sen x', Math.sin, [-3.5, 3.5], [-2, 2], 1], ['eˣ', Math.exp, [-3, 3], [-2, 9], 2], ['|x|', Math.abs, [-3, 3], [-1.5, 4], 1], ['x·|x|', x => x * Math.abs(x), [-3, 3], [-6, 6], 2]];
+let L = { f: 0, a: 1, h: 1 };
+const lab = () => `<div class="lab"><h3 style="margin-bottom:6px">Muévelo tú</h3><p>Elige una curva y mueve los dos controles. Mira cómo cambia la cuenta.</p><label for="lf">Curva f(x)<select id="lf">${FN.map((f, i) => `<option value="${i}" ${i === L.f ? 'selected' : ''}>${f[0]}</option>`).join('')}</select></label><div id="lsvg" style="margin-top:8px"></div>
+<label for="la"><span><b class="k1">a</b>: dónde miras</span><input type="range" id="la" min="-2" max="2" step="0.1" value="${L.a}"></label><label for="lh"><span><b class="k2">h</b>: cuánto avanzas</span><input type="range" id="lh" min="-2" max="2" step="0.05" value="${L.h}"></label><div class="row" style="margin-top:8px">${btn('acerca', 'Acercar Q a P', 'p')}</div><div id="lout" aria-live="off"></div></div>`;
 const drawLab = () => {
   const s = document.getElementById('lsvg'); if (!s) return;
-  const W = s.clientWidth || 600, H = 270, f = FN[L.f][1], X = x => W / 2 + x * W / 7, Y = y => H * .56 - y * 34, e = 1e-5, a = Math.abs(L.a) < 1e-9 ? 0 : L.a, h = Math.abs(L.h) < 1e-9 ? 0 : L.h;
-  const l = (f(a) - f(a - e)) / e, r = (f(a + e) - f(a)) / e, der = Math.abs(l - r) < .01 ? (l + r) / 2 : null, sec = h ? (f(a + h) - f(a)) / h : null;
-  const line = (m, c, w, d = '') => { const y = x => f(a) + m * (x - a); return `<path d="M${X(-3.5)} ${Y(y(-3.5))}L${X(3.5)} ${Y(y(3.5))}" stroke="${c}" stroke-width="${w}" ${d}/>`; };
-  let p = ''; for (let x = -3.5; x <= 3.5; x += .03) p += (p ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Math.max(-900, Math.min(900, Y(f(x)))).toFixed(1);
-  s.innerHTML = `<path d="M0 ${Y(0)}H${W}M${X(0)} 0V${H}" stroke="var(--line)" stroke-width="2"/><path d="${p}" fill="none" stroke="var(--ink)" stroke-width="3"/>${sec !== null ? line(sec, 'var(--mut)', 2, 'stroke-dasharray="7 6"') : ''}${der !== null ? line(der, 'var(--link)', 3) : ''}<circle cx="${X(a)}" cy="${Y(f(a))}" r="7" fill="var(--link)"/>${h ? `<circle cx="${X(a + h)}" cy="${Y(f(a + h))}" r="6" fill="var(--mut)"/>` : ''}`;
-  const n = v => v.toFixed(2).replace('-', '−').replace('.', ',');
-  document.getElementById('lout').innerHTML = `a = ${n(a)}, h = ${n(h)}. Pendiente de la secante (punteada): <b>${sec === null ? 'forma 0/0' : n(sec)}</b>. ${der !== null ? `Pendiente de la tangente: <b>${n(der)}</b>.` : `No hay tangente: laterales <b>${n(l)}</b> y <b>${n(r)}</b>.`}`;
+  const [name, f, xr, yr, py] = FN[L.f], n = numero, z = v => Math.abs(v) < 1e-9 ? 0 : v, a = z(L.a), h = z(L.h), e = 1e-5;
+  const l = (f(a) - f(a - e)) / e, r = (f(a + e) - f(a)) / e, der = Math.abs(l - r) < .01 ? z(Math.round((l + r) * 5e3) / 1e4) : null, b = a + h, A0 = f(a), B = f(b), sec = h ? (B - A0) / h : null, far = Math.abs(h) >= .5;
+  const R = [], P2 = [[a, A0, 'P', b >= a ? -10 : 10, -10]], S2 = [], D = [[a, A0, 'a = ' + n(a)]];
+  if (der !== null) R.push([der, a, A0, 'var(--link)']);
+  if (h) { R.push([sec, a, A0, 'var(--bad)', '', 0, 0, 1]); S2.push([a, A0, b, A0, 'var(--ok)'], [b, A0, b, B, 'var(--az)']); P2.push([b, B, 'Q', b >= a ? 10 : -10, -10, 'var(--bad)']); D.push([b, A0, far ? 'a+h' : '']); }
+  s.innerHTML = graf({ x: xr, y: yr, py, f: [[f]], r: R, s: S2, b: D, p: P2, d: `Curva ${name} con P en a = ${n(a)}` });
+  const ap = v => Math.abs(v * 100 - Math.round(v * 100)) > 1e-6 ? '≈ ' : '= ';
+  const q = v => v < 0 ? '(' + n(v) + ')' : n(v);
+  document.getElementById('lout').innerHTML = `<ul class="cal"><li><b class="k1">P</b> está en a = ${n(a)}. Su altura es f(${n(a)}) ${ap(A0)}<b>${n(A0)}</b></li>` + (h ? `<li><b class="k4">Q</b> está en a + h = ${n(a)} + ${q(h)} = ${n(b)}. Su altura es f(${n(b)}) ${ap(B)}<b>${n(B)}</b></li><li><b class="k3">Cambio de altura</b>: ${n(B)} − ${q(A0)} ${ap(B - A0)}<b>${n(B - A0)}</b></li><li><b class="k4">Pendiente de la secante</b> (línea punteada): cambio de altura ÷ h ${ap(sec)}<b>${n(sec)}</b></li>` : '<li><b class="k4">Q</b> llegó a P. Ya no hay secante: la cuenta daría 0 ÷ 0, por eso se usa el límite.</li>') + `<li>${der !== null ? `<b class="k1">Pendiente de la tangente</b> (línea continua), es decir f′(${n(a)}) ${ap(der)}<b>${n(der)}</b>` : `<b class="k1">No hay tangente en este punto</b>: por la izquierda la pendiente es ${n(l)} y por la derecha ${n(r)}.`}</li></ul>`;
 };
 
 /* ---------- sesiones ---------- */
@@ -234,6 +241,8 @@ const A = {
   go: u => practice($u(u)), mix: () => { const l = shuf(U).slice(0, 8).map(u => shuf(u.P).sort((a, b) => (S.q[a]?.[2] || 0) - (S.q[b]?.[2] || 0))[0]); start({ k: 'prac', t: 'Mezcla', q: l }); },
   miss: () => { const m = missed(); if (m.length) start({ k: 'prac', t: 'Mis errores', q: shuf(m).slice(0, 8) }); else sheet('<h2>Sin errores pendientes</h2><p style="margin-top:8px">Cuando falles un ejercicio quedará guardado aquí hasta que lo resuelvas bien.</p>'); },
   ex: j => { V.ex = { ...V.ex, [j]: (V.ex?.[j] || 0) + 1 }; paint(); }, exall: j => { V.ex = { ...V.ex, [j]: 99 }; paint(); },
+  les: v => { const [id, n] = v.split(':'); LN[id] = +n; document.querySelectorAll(`[data-l="${id}"]`).forEach(e => { e.outerHTML = lesson(id); }); const e = (dlg.open ? dlg : document).querySelector(`[data-l="${id}"]`); if (e && e.getBoundingClientRect().top < 0) e.scrollIntoView({ block: 'start' }); },
+  acerca: () => { clearInterval(L.t); L.t = setInterval(() => { L.h = Math.abs(L.h) < .06 ? 0 : Math.round(L.h * .8 * 100) / 100; const e = document.getElementById('lh'); if (e) e.value = L.h; drawLab(); if (!L.h || !e) clearInterval(L.t); }, 260); },
   lab: () => A.tab('lab'), simset: () => A.tab('simset'),
   sim: i => { const s = SC[i], us = U.slice(s[1], s[2]); let l = [], r = 0; const pool = us.map(u => shuf(u.P).sort((a, b) => (P[b].n > 1) - (P[a].n > 1))); while (l.length < 10) { for (const p of shuf(pool)) if (p[r] && l.length < 10) l.push(p[r]); r++; } start({ k: 'sim', t: s[0], q: l.sort((a, b) => P[a].n - P[b].n), r: {}, end: Date.now() + 36e5 }); },
   jump: i => { G.i = +i; G.sure = 0; paint(1); }, nosure: () => { G.sure = 0; paint(); }, deliver: () => { if (Object.keys(G.r).length < 10 && !G.sure) { G.sure = 1; return paint(); } finish(); paint(1); },
@@ -281,9 +290,9 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'find') { V.s = t.value; document.getElementById('tl').innerHTML = tlist(); }
   if (t.id === 'lf') L.f = +t.value; if (t.id === 'la') L.a = +t.value; if (t.id === 'lh') L.h = +t.value;
-  if (/^l[fah]$/.test(t.id)) drawLab();
+  if (/^l[fah]$/.test(t.id)) { clearInterval(L.t); drawLab(); }
 });
-let rw = innerWidth; addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; if (!G && V.v === 'home') paint(); drawLab(); });
+let rw = innerWidth; addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; if (!G && V.v === 'home') paint(); });
 if (G && (!ses[G.k] || (G.k !== 'pair' && G.k !== 'bolt' && !G.q) || G.k === 'bolt')) G = null;
 paint();
 

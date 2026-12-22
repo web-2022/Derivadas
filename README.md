@@ -19,6 +19,8 @@ Para probarla en tu equipo: `python3 -m http.server` y abre `http://localhost:80
 | `index.html` | Estructura y estilos |
 | `app.js` | Lógica, vistas y avance |
 | `contenido.js` | Teoría, ejemplos, ejercicios y flashcards |
+| `lecciones.js` | Explicación desde cero de cada tema, paso a paso |
+| `figuras.js` | Gráficos con ejes y puntos rotulados |
 | `pwa.js`, `sw.js`, `manifest.webmanifest` | Instalación y modo sin conexión |
 | `vendor/`, `icons/` | KaTeX, tipografía e íconos |
 

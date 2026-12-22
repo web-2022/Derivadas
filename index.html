@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="vendor/katex.min.css">
 <style>
 @font-face{font-family:Figtree;src:url(vendor/fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#160a0e);--ink:light-dark(#21101a,#f8edf0);--mut:light-dark(#6d5560,#c3a7b0);--soft:light-dark(#f8eef1,#28141b);--line:light-dark(#e6d3d9,#472833);--field:light-dark(#7a1230,#5a0c23);--deep:light-dark(#5f0c24,#3f0818);--sun:#ffd02e;--link:light-dark(#8c1537,#ff9db5);--ok:light-dark(#08704b,#58d8a4);--okbg:light-dark(#e2f6ec,#0f3325);--bad:light-dark(#b32d08,#ff9a72);--badbg:light-dark(#ffece3,#3f1a0d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160a0e);--ink:light-dark(#21101a,#f8edf0);--mut:light-dark(#6d5560,#c3a7b0);--soft:light-dark(#f8eef1,#28141b);--line:light-dark(#e6d3d9,#472833);--field:light-dark(#7a1230,#5a0c23);--deep:light-dark(#5f0c24,#3f0818);--sun:#ffd02e;--link:light-dark(#8c1537,#ff9db5);--ok:light-dark(#08704b,#58d8a4);--okbg:light-dark(#e2f6ec,#0f3325);--bad:light-dark(#b32d08,#ff9a72);--az:light-dark(#0b5cab,#7fbcff);--badbg:light-dark(#ffece3,#3f1a0d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
@@ -64,14 +64,19 @@ summary{cursor:pointer;font-weight:800;padding:12px 0;min-height:44px}details{bo
 .card{width:100%;min-height:300px;border-radius:24px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;background:var(--field);color:#fff;font-size:22px;font-weight:600}.card.v{background:var(--sun);color:#2b0713}.card small{font-size:14px;opacity:.85}.card .x{max-width:100%}
 .par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.par .op{display:flex;justify-content:center;margin:0;padding:8px}
 .dots{display:flex;flex-wrap:wrap;gap:6px}.dots button{width:44px;height:44px;border-radius:10px;background:var(--soft);text-align:center;font-weight:800}.dots .d{background:var(--field);color:#fff}.dots .on{box-shadow:0 0 0 3px var(--sun),0 0 0 5px var(--ink)}
-.lab{background:var(--soft);border-radius:18px;padding:16px;margin-block:8px 20px}.lab svg{width:100%;height:270px;display:block;background:var(--bg);border-radius:12px}.lab label{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:10px;min-height:44px}input[type=range]{accent-color:var(--link);width:100%;height:32px}
+.lab{background:var(--soft);border-radius:18px;padding:16px;margin-block:8px 20px}.lab label{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:10px;min-height:44px}input[type=range]{accent-color:var(--link);width:100%;height:32px}
 select,input[type=search]{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:48px;padding:8px 12px;width:100%}
 .wk{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:90px}.wk i{background:var(--field);border-radius:4px 4px 0 0;min-height:3px}
+.les{border:2px solid var(--line);border-radius:18px;padding:16px;margin:4px 0 16px}.les h4{font-size:19px;line-height:1.25;margin:6px 0 8px}.les p{font-size:17px;line-height:1.65}.les .pt{display:flex;gap:4px;margin-bottom:10px}.les .pt i{flex:1;height:5px;border-radius:5px;background:var(--line)}.les .pt .on{background:var(--field)}.les .row{margin-top:14px}.les .row .p{flex:1}
+figure{margin:12px 0 0}.gr{display:block;width:100%;max-width:470px;height:auto;margin:auto;background:var(--bg);border-radius:12px}.gr .gt{font:14px Figtree,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.lab .gr{height:auto}.cal{list-style:none;margin:10px 0;padding:0}.cal li{padding:7px 0;border-top:1px solid var(--line)}.cal b{white-space:nowrap}.k1{color:var(--link)}.k2{color:var(--ok)}.k3{color:var(--az)}.k4{color:var(--bad)}
 </style>
 <main id="app"><div class="hero"><div class="w" style="padding-block:40px"><h1>Derivadas para Mate 1</h1><p>Cargando ejercicios…</p></div></div></main>
 <nav id="nav" aria-label="Secciones"></nav>
 <script src="vendor/katex.min.js"></script>
 <script src="contenido.js"></script>
+<script src="lecciones.js"></script>
+<script src="figuras.js"></script>
 <script src="app.js"></script>
 <script src="pwa.js"></script>
 </body></html>
