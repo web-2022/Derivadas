@@ -1,7 +1,6 @@
 /* Contenido de Tangente. Formato por líneas:
    @U id :: título :: corto        unidad
    @T id :: título                 ficha de teoría (= fórmula, ! trampa, texto)
-   @E enunciado                    ejemplo resuelto (- paso, > respuesta)
    @P id :: nivel :: teorías       ejercicio (Q enunciado, A correcta, X distractor ~ por qué falla, S paso)
    @F frente :: reverso            flashcard
    @R f :: f'                      par para relámpago y parejas
@@ -32,18 +31,6 @@ $f$ es derivable en $a$ si y solo si ambas existen, son finitas e iguales. Si so
 = f\text{ derivable en }a\ \Rightarrow\ f\text{ continua en }a
 El recíproco es falso: $|x|$ es continua en $0$ pero no derivable. Para hallar parámetros $a,b$ en una función por tramos planteas dos ecuaciones: continuidad y derivadas laterales iguales.
 ! Que $f'(a)$ exista no garantiza que $f'$ sea continua en $a$. El ejemplo clásico es $x^2\operatorname{sen}(1/x)$.
-@E Calcula por definición $f'(x)$ si $f(x)=\dfrac{1}{x}$.
-- Plantea el cociente incremental: $\dfrac{f(x+h)-f(x)}{h}=\dfrac{\frac{1}{x+h}-\frac1x}{h}$.
-- Suma las fracciones del numerador: $\dfrac{1}{x+h}-\dfrac1x=\dfrac{x-(x+h)}{x(x+h)}=\dfrac{-h}{x(x+h)}$.
-- Divide entre $h$ y cancela: $\dfrac{-1}{x(x+h)}$.
-- Ahora sí toma el límite cuando $h\to0$.
-> $f'(x)=-\dfrac{1}{x^2}$
-@E Halla $a$ y $b$ para que $f(x)=\begin{cases}ax^2+b, & x\le 2\\ x^3, & x>2\end{cases}$ sea derivable en $x=2$.
-- Continuidad en $2$: $4a+b=8$.
-- Derivada por la izquierda: $2ax\big|_{x=2}=4a$.
-- Derivada por la derecha: $3x^2\big|_{x=2}=12$.
-- Iguala laterales: $4a=12\Rightarrow a=3$. Reemplaza: $b=8-12=-4$.
-> $a=3,\ b=-4$
 @P d1 :: 1 :: def
 Q Usando la definición, calcula $f'(2)$ si $f(x)=x^2+3x$.
 A $7$
@@ -144,16 +131,6 @@ El orden importa: primero derivada de arriba por el de abajo, menos lo contrario
 Factoriza, divide polinomios o usa identidades antes de aplicar reglas. En ejercicios de práctica calificada muchas veces la expresión se reduce a algo inmediato.
 = x^4+x^2+1=(x^2+x+1)(x^2-x+1)
 ! Diferencia de cubos, trinomio cuadrado y racionalización son las tres primeras cosas que debes probar.
-@E Deriva $f(x)=\dfrac{x^2+3x-2}{\sqrt x}$.
-- Reparte la división: $f(x)=x^{3/2}+3x^{1/2}-2x^{-1/2}$.
-- Deriva término a término: $\frac32x^{1/2}+\frac32x^{-1/2}+x^{-3/2}$.
-- Factoriza $\dfrac{1}{2x^{3/2}}$ para presentar una sola fracción.
-> $f'(x)=\dfrac{3x^2+3x+2}{2x\sqrt x}$
-@E Si $f(x)=(x^2+1)(x^3-2x)$, halla $f'(1)$.
-- Producto: $f'(x)=2x(x^3-2x)+(x^2+1)(3x^2-2)$.
-- No hace falta expandir. Evalúa en $1$: $2(1-2)+(2)(3-2)$.
-- $-2+2=0$: en $x=1$ la tangente es horizontal.
-> $f'(1)=0$
 @P r1 :: 1 :: pot
 Q Deriva $f(x)=4x^3-5x+\dfrac2x$.
 A $12x^2-5-\dfrac{2}{x^2}$
@@ -250,16 +227,6 @@ Para memorizar: todas las que empiezan con "co" llevan signo menos.
 = \operatorname{sen}2x=2\operatorname{sen}x\cos x,\quad \cos2x=\cos^2x-\operatorname{sen}^2x
 Úsalas dos veces: antes de derivar, para simplificar, y al final, para reconocer tu respuesta entre las alternativas.
 ! Si tu resultado no está en las alternativas, casi siempre falta aplicar una identidad.
-@E Demuestra que $(\tan x)'=\sec^2x$.
-- Escribe $\tan x=\dfrac{\operatorname{sen}x}{\cos x}$ y aplica el cociente.
-- $\dfrac{\cos x\cdot\cos x-\operatorname{sen}x(-\operatorname{sen}x)}{\cos^2x}=\dfrac{\cos^2x+\operatorname{sen}^2x}{\cos^2x}$.
-- El numerador vale $1$.
-> $(\tan x)'=\dfrac{1}{\cos^2x}=\sec^2x$
-@E Deriva $f(x)=\dfrac{1-\cos x}{\operatorname{sen}x}$.
-- Cociente: $\dfrac{\operatorname{sen}^2x-(1-\cos x)\cos x}{\operatorname{sen}^2x}$.
-- Numerador: $\operatorname{sen}^2x+\cos^2x-\cos x=1-\cos x$.
-- Denominador: $\operatorname{sen}^2x=(1-\cos x)(1+\cos x)$. Cancela.
-> $f'(x)=\dfrac{1}{1+\cos x}$
 @P t1 :: 1 :: tri,prod
 Q Deriva $f(x)=x^2\operatorname{sen}x$.
 A $2x\operatorname{sen}x+x^2\cos x$
@@ -350,16 +317,6 @@ Identifica las capas en orden. En $\operatorname{sen}^3(2x)$ son: cubo, seno, $2
 Si $h(x)=f(g(x))$ y solo conoces valores en tablas o datos: $h'(a)=f'(g(a))\cdot g'(a)$.
 Distingue dos notaciones: $\big[f(3x)\big]'=3f'(3x)$, mientras que $f'(3x)$ es $f'$ evaluada en $3x$.
 ! $f'$ se evalúa en $g(a)$, no en $a$.
-@E Deriva $f(x)=\operatorname{sen}^2(3x^2+1)$.
-- Capa 1, cuadrado: $2\operatorname{sen}(3x^2+1)$.
-- Capa 2, seno: $\cos(3x^2+1)$.
-- Capa 3, interior: $6x$.
-- Multiplica: $12x\operatorname{sen}(3x^2+1)\cos(3x^2+1)$ y usa $2\operatorname{sen}\theta\cos\theta=\operatorname{sen}2\theta$.
-> $f'(x)=6x\operatorname{sen}(6x^2+2)$
-@E Deriva $f(x)=x\sqrt{4-x^2}$ y factoriza.
-- Producto: $\sqrt{4-x^2}+x\cdot\dfrac{-2x}{2\sqrt{4-x^2}}$.
-- Común denominador: $\dfrac{(4-x^2)-x^2}{\sqrt{4-x^2}}$.
-> $f'(x)=\dfrac{4-2x^2}{\sqrt{4-x^2}}$
 @P c1 :: 1 :: cad
 Q Deriva $f(x)=(3x^2-1)^5$.
 A $30x(3x^2-1)^4$
@@ -456,15 +413,6 @@ También $(\ln|u|)'=\dfrac{u'}{u}$. Antes de derivar, expande con propiedades:
 = y=f^g\ \Rightarrow\ \ln y=g\ln f\ \Rightarrow\ y'=f^g\left(g'\ln f+g\,\frac{f'}{f}\right)
 Pasos: toma $\ln$, expande, deriva ambos lados ($\frac{y'}{y}$ a la izquierda) y despeja $y'$.
 ! Al final multiplica por $y$. Es el paso que más se olvida.
-@E Deriva $y=x^{\operatorname{sen}x}$, $x>0$.
-- Toma logaritmo: $\ln y=\operatorname{sen}x\cdot\ln x$.
-- Deriva: $\dfrac{y'}{y}=\cos x\ln x+\dfrac{\operatorname{sen}x}{x}$.
-- Despeja multiplicando por $y$.
-> $y'=x^{\operatorname{sen}x}\left(\cos x\ln x+\dfrac{\operatorname{sen}x}{x}\right)$
-@E Deriva $f(x)=\ln\dfrac{x^2\sqrt{x+1}}{(x-2)^3}$.
-- Expande: $2\ln x+\frac12\ln(x+1)-3\ln(x-2)$.
-- Deriva cada logaritmo por separado.
-> $f'(x)=\dfrac2x+\dfrac{1}{2(x+1)}-\dfrac{3}{x-2}$
 @P e1 :: 1 :: expo,prod
 Q Deriva $f(x)=x^2e^{3x}$.
 A $xe^{3x}(3x+2)$
@@ -565,16 +513,6 @@ Pasos: resuelve $f(a)=b$ (casi siempre a ojo), calcula $f'(a)$ e invierte.
 @T finv2 :: Segunda derivada de la inversa
 Derivando de nuevo $(f^{-1})'(y)=\dfrac{1}{f'(x)}$ con $x=f^{-1}(y)$:
 = (f^{-1})''(b)=-\frac{f''(a)}{[f'(a)]^3}
-@E Deriva $f(x)=\arctan\dfrac{1}{x}$, $x\ne0$.
-- $u=\dfrac1x$, $u'=-\dfrac{1}{x^2}$.
-- $f'(x)=\dfrac{-1/x^2}{1+1/x^2}$.
-- Multiplica arriba y abajo por $x^2$.
-> $f'(x)=-\dfrac{1}{x^2+1}$
-@E Si $f(x)=x^5+2x$, halla $(f^{-1})'(3)$.
-- Busca $a$ con $a^5+2a=3$: $a=1$.
-- $f'(x)=5x^4+2$, entonces $f'(1)=7$.
-- Invierte.
-> $(f^{-1})'(3)=\dfrac17$
 @P i1 :: 1 :: arc
 Q Deriva $f(x)=\arctan(3x)$.
 A $\dfrac{3}{1+9x^2}$
@@ -660,15 +598,6 @@ Deriva otra vez la ecuación ya derivada (sin despejar) y reemplaza $x$, $y$, $y
 Con $x=x(t)$, $y=y(t)$ y $x'(t)\ne0$:
 = \frac{dy}{dx}=\frac{y'(t)}{x'(t)},\qquad\frac{d^2y}{dx^2}=\frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{x'(t)}
 ! La segunda derivada no es $\dfrac{y''(t)}{x''(t)}$.
-@E Halla $y'$ si $x^2y+\operatorname{sen}y=x$.
-- Deriva: $2xy+x^2y'+\cos y\cdot y'=1$.
-- Agrupa: $y'(x^2+\cos y)=1-2xy$.
-> $y'=\dfrac{1-2xy}{x^2+\cos y}$
-@E Si $x=\cos^3t$, $y=\operatorname{sen}^3t$ (astroide), halla $\dfrac{dy}{dx}$.
-- $x'(t)=-3\cos^2t\operatorname{sen}t$.
-- $y'(t)=3\operatorname{sen}^2t\cos t$.
-- Divide y simplifica.
-> $\dfrac{dy}{dx}=-\tan t$
 @P m1 :: 1 :: impl
 Q Halla $y'$ en el punto $(3,4)$ de $x^2+y^2=25$.
 A $-\dfrac34$
@@ -754,16 +683,6 @@ Cada solución $a$ da una tangente.
 @T rang :: Curvas tangentes y ángulo entre curvas
 Dos curvas son tangentes en $x=a$ si $f(a)=g(a)$ y $f'(a)=g'(a)$. El ángulo entre curvas que se cortan es el ángulo entre sus tangentes:
 = \tan\theta=\left|\frac{m_1-m_2}{1+m_1m_2}\right|
-@E Halla las tangentes a $y=x^2+1$ que pasan por el origen.
-- El origen no está en la curva. Tangencia en $a$: $y-(a^2+1)=2a(x-a)$.
-- Pasa por $(0,0)$: $-(a^2+1)=-2a^2\Rightarrow a^2=1$.
-- $a=1$ y $a=-1$, con pendientes $2$ y $-2$.
-> $y=2x$ y $y=-2x$
-@E Halla la recta normal a $x^2+xy+y^2=7$ en $(1,2)$.
-- Implícita: $2x+y+xy'+2yy'=0\Rightarrow y'=-\dfrac{2x+y}{x+2y}$.
-- En $(1,2)$: $y'=-\dfrac45$. La normal tiene pendiente $\dfrac54$.
-- $y-2=\dfrac54(x-1)$.
-> $5x-4y+3=0$
 @P g1 :: 1 :: rtan,pot
 Q Halla la recta tangente a $y=x^3-2x$ en $x=1$.
 A $y=x-2$
@@ -858,15 +777,6 @@ Una fracción como $\dfrac{1}{x^2-1}$ no muestra patrón directamente. Sepárala
 = (fg)^{(n)}=\sum_{k=0}^{n}\binom nk f^{(k)}g^{(n-k)}
 Es muy corta cuando un factor es un polinomio de grado bajo: sus derivadas se anulan y quedan pocos sumandos.
 ! No olvides los coeficientes binomiales.
-@E Halla $f^{(n)}(x)$ si $f(x)=\ln(1+x)$.
-- $f'=(1+x)^{-1}$, $f''=-(1+x)^{-2}$, $f'''=2(1+x)^{-3}$, $f^{(4)}=-6(1+x)^{-4}$.
-- Patrón: signo $(-1)^{n-1}$, coeficiente $(n-1)!$, exponente $-n$.
-> $f^{(n)}(x)=\dfrac{(-1)^{n-1}(n-1)!}{(1+x)^n}$
-@E Calcula la derivada de orden 20 de $f(x)=x^2e^x$.
-- Leibniz con $x^2$: solo sobreviven $k=0,1,2$.
-- $\binom{20}{0}x^2e^x+\binom{20}{1}2xe^x+\binom{20}{2}2e^x$.
-- $=x^2e^x+40xe^x+380e^x$.
-> $f^{(20)}(x)=e^x(x^2+40x+380)$
 @P s1 :: 1 :: dsup
 Q Si $f(x)=x^4-3x^2$, halla $f''(1)$.
 A $6$
@@ -946,16 +856,6 @@ Dibuja y nombra las variables. Escribe qué razón conoces y cuál buscas. Halla
 = V_{esfera}=\tfrac43\pi r^3,\quad V_{cono}=\tfrac13\pi r^2h,\quad x^2+y^2=L^2
 En un cono, usa semejanza para escribir $r$ en función de $h$ antes de derivar. Con sombras, plantea triángulos semejantes. Con ángulos de elevación, usa $\tan\theta$.
 ! Una razón negativa indica que la cantidad disminuye.
-@E Un globo esférico recibe aire a $100\text{ cm}^3/\text{s}$. ¿Qué tan rápido crece el radio cuando $r=5$ cm?
-- Dato: $\frac{dV}{dt}=100$. Busco $\frac{dr}{dt}$ cuando $r=5$.
-- Relación: $V=\frac43\pi r^3$. Deriva: $\frac{dV}{dt}=4\pi r^2\frac{dr}{dt}$.
-- Reemplaza: $100=100\pi\frac{dr}{dt}$.
-> $\dfrac{dr}{dt}=\dfrac1\pi$ cm/s
-@E Una faja transportadora descarga mineral a $3\text{ m}^3/\text{min}$ y forma una pila cónica cuya altura es igual al radio. ¿Con qué rapidez sube la altura cuando $h=3$ m?
-- Con $r=h$: $V=\frac13\pi h^3$.
-- Deriva: $\frac{dV}{dt}=\pi h^2\frac{dh}{dt}$.
-- Reemplaza: $3=9\pi\frac{dh}{dt}$.
-> $\dfrac{dh}{dt}=\dfrac{1}{3\pi}$ m/min
 @P z1 :: 1 :: rmet,rgeo
 Q El radio de una esfera crece a $2$ cm/s. ¿A qué razón crece su volumen cuando $r=5$ cm?
 A $200\pi\text{ cm}^3/\text{s}$
@@ -1050,16 +950,6 @@ $0\cdot\infty$: pasa un factor al denominador. $\infty-\infty$: común denominad
 = \lim f^g=e^{\lim g\ln f}
 En el caso $1^\infty$ hay un atajo: $\lim f^g=e^{\lim g(f-1)}$.
 ! No olvides regresar a la exponencial al final.
-@E Prueba que $|\operatorname{sen}a-\operatorname{sen}b|\le|a-b|$.
-- Aplica el valor medio a $f(x)=\operatorname{sen}x$ entre $a$ y $b$: es continua y derivable en todo $\mathbb R$.
-- Existe $c$ con $\operatorname{sen}a-\operatorname{sen}b=\cos c\,(a-b)$.
-- Toma valor absoluto y usa $|\cos c|\le1$.
-> $|\operatorname{sen}a-\operatorname{sen}b|\le|a-b|$
-@E Calcula $\displaystyle\lim_{x\to0^+}x^x$.
-- Forma $0^0$. Escribe $x^x=e^{x\ln x}$.
-- $\lim x\ln x=\lim\dfrac{\ln x}{1/x}=\lim\dfrac{1/x}{-1/x^2}=\lim(-x)=0$.
-- Regresa a la exponencial: $e^0$.
-> $1$
 @P v1 :: 1 :: tvm
 Q Halla el $c$ del teorema del valor medio para $f(x)=x^3-x$ en $[0,2]$.
 A $\dfrac{2\sqrt3}{3}$
@@ -1153,15 +1043,6 @@ Por Weierstrass, si $f$ es continua en $[a,b]$ alcanza máximo y mínimo. Evalú
 @T opt :: Optimización
 Escribe la cantidad a optimizar, usa la restricción para dejarla en una sola variable, indica el dominio, deriva, iguala a cero y justifica que es máximo o mínimo.
 ! Lee qué piden: el valor de $x$, las dimensiones o el valor óptimo.
-@E Halla los extremos relativos de $f(x)=x^4-2x^2$.
-- $f'(x)=4x^3-4x=4x(x-1)(x+1)$. Críticos: $-1,0,1$.
-- $f''(x)=12x^2-4$: $f''(\pm1)=8>0$ y $f''(0)=-4<0$.
-> Mínimos relativos en $(\pm1,-1)$ y máximo relativo en $(0,0)$
-@E Con $200$ m de malla se cerca un terreno rectangular apoyado en un río (ese lado no lleva malla). ¿Cuál es el área máxima?
-- Lados perpendiculares al río: $x$. Paralelo: $200-2x$, con $0<x<100$.
-- $A(x)=x(200-2x)=200x-2x^2$.
-- $A'(x)=200-4x=0\Rightarrow x=50$. $A''=-4<0$: máximo.
-> $A=50\cdot100=5000\text{ m}^2$
 @P x1 :: 1 :: cre
 Q Sea $f(x)=x^3-3x^2-9x+5$. ¿Dónde alcanza su máximo y mínimo relativos?
 A Máximo en $x=-1$, mínimo en $x=3$
