@@ -9,8 +9,8 @@ window.RAW = String.raw`
 @U def :: Definición y derivabilidad :: Definición
 @T base :: Antes de empezar: función, punto y pendiente
 = \text{pendiente}=\frac{\text{lo que sube}}{\text{lo que avanza}}=\frac{y_2-y_1}{x_2-x_1}
-$a$ es el número del eje $x$ donde miras. $f(a)$ es la altura de la curva en ese lugar. El punto se escribe $(a,\,f(a))$.
-! No confundas $a$ (dónde miras) con $f(a)$ (qué tan alto está).
+$a$ es el valor de $x$ donde calculas la pendiente. $f(a)$ es la altura de la curva en ese valor. El punto se escribe $(a,\,f(a))$.
+! No confundas $a$ (el valor de $x$ que eliges) con $f(a)$ (la altura de la curva en ese valor).
 @T def :: La derivada es un límite
 La derivada mide qué tan rápido cambia $f$ en un punto. Geométricamente es la pendiente de la recta tangente: el valor al que tienden las pendientes de las secantes.
 = f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}

@@ -28,7 +28,7 @@ const U = [], T = {}, P = {}, F = {}, RP = [], C = [];
 
 for (const b of window.LEC.split('\n@G ').slice(1)) {
   const [id, ...l] = b.split('\n'), f = c => l.filter(x => x[0] === c).map(x => x.slice(2).split(' :: '));
-  T[id].g = f('+'); T[id].m = f('!');
+  let rg = ''; T[id].g = l.filter(x => x[0] === '+' || x[0] === '*').flatMap(x => { if (x[0] === '*') { rg = x.slice(2); return []; } const p = x.slice(2).split(' :: '); return [[p[0], p[1], p[2], rg]]; }); T[id].m = f('!');
 }
 const EJ = {}, PI = {};
 {
@@ -131,7 +131,7 @@ const KD = { T: 'Teoría', E: 'Ejemplos', R: 'Ejercicios resueltos', M: 'Para me
 const LVN = ['Desde cero', 'Básico', 'Intermedio', 'Avanzado', 'Nivel práctica'];
 const memo1 = (g, t, m) => ({ g, tp: t.id, c: 'mem', tag: 'Apréndelo de memoria', h: t.t, mem: m[0], t: m[1] });
 const topic = (id, n = '') => {
-  const t = T[id], g = n + t.t, l = t.g.map(([h, x, f], i) => ({ g, tp: id, tag: `Paso ${i + 1} de ${t.g.length}`, h, t: x, v: f }));
+  const t = T[id], g = n + t.t, l = t.g.map(([h, x, f, rg], i) => ({ g, rg, tp: id, tag: `Paso ${i + 1} de ${t.g.length}`, h, t: x, v: f }));
   if (id === 'def') l.push({ g, tp: id, lab: 1, tag: 'Muévelo tú', h: 'Acerca Q a P' });
   l.push(...t.m.map(m => memo1(g, t, m)));
   const w = t.b.filter(x => x[0] === '!');
@@ -153,7 +153,7 @@ const slides = (uid, k) => SL[uid + k] ??= (() => {
 const slide = s => {
   if (s.lab) return `<div class="sl"><div class="tx"><span class="tag">${s.tag}</span><h2>${s.h}</h2></div>${lab()}</div>`;
   const v = s.pz ? `<div class="brd pz">${s.pz.map((x, i) => row(x, '', i === s.pz.length - 1 && !s.ans ? 'now' : '')).join('')}</div>` : s.mem ? `<button class="memo ${V.tap ? 'tap' : ''}" data-a="tapar"><span class="x">${M(s.mem)}</span><small>${V.tap ? 'Dilo de memoria y toca para comprobar' : 'Toca para taparlo y probarte'}</small></button>` : vis(s.v);
-  return `<div class="sl ${s.c || ''} ${v ? 'dos' : 'uno'}">${s.q ? `<div class="enu x">${M(s.q)}</div>` : ''}<div class="tx"><span class="tag">${s.tag}</span><h2>${M(s.h)}</h2>${s.t ? `<p>${s.mem ? '<b>Cómo recordarlo. </b>' : ''}${M(s.t)}</p>` : ''}${(s.ps || []).map(p => `<p>${M(p)}</p>`).join('')}${s.ans ? `<div class="ans">${M(s.ans)}</div>` : ''}</div>${v ? `<div class="vs">${v}</div>` : ''}</div>`;
+  return `<div class="sl ${s.c || ''} ${v ? 'dos' : 'uno'}">${s.q ? `<div class="enu x">${M(s.q)}</div>` : ''}${s.rg ? `<div class="enu rg x"><b>Regla</b>${M(s.rg)}</div>` : ''}<div class="tx"><span class="tag">${s.tag}</span><h2>${M(s.h)}</h2>${s.t ? `<p>${s.mem ? '<b>Cómo recordarlo. </b>' : ''}${M(s.t)}</p>` : ''}${(s.ps || []).map(p => `<p>${M(p)}</p>`).join('')}${s.ans ? `<div class="ans">${M(s.ans)}</div>` : ''}</div>${v ? `<div class="vs">${v}</div>` : ''}</div>`;
 };
 const frame = (hd, p, body, foot) => `<div class="pl"><div class="ph">${hd}</div><div class="bar"><i style="width:${p}%"></i></div><div class="ps">${body}</div><div class="pf">${foot}</div></div>`;
 const NX = { T: ['play:', ':E', 'Ver los ejemplos'], E: ['play:', ':R', 'Ver ejercicios resueltos'], R: ['go:', '', 'Practiquemos'], M: ['flash:', '', 'Probarme con flashcards'] };
@@ -219,7 +219,7 @@ const tlist = () => { const s = norm(V.s || ''); return U.map((u, i) => { const 
 /* ---------- laboratorio ---------- */
 const FN = [['x²', x => x * x, [-3, 3.4], [-2, 10], 2], ['x³ − 3x', x => x ** 3 - 3 * x, [-3, 3], [-6, 6], 2], ['sen x', Math.sin, [-3.5, 3.5], [-2, 2], 1], ['eˣ', Math.exp, [-3, 3], [-2, 9], 2], ['|x|', Math.abs, [-3, 3], [-1.5, 4], 1], ['x·|x|', x => x * Math.abs(x), [-3, 3], [-6, 6], 2]];
 let L = { f: 0, a: 1, h: 1 };
-const lab = () => `<div class="lc"><div class="lab"><div class="l1"><p class="lh">Elige una curva y mueve los dos controles.</p><label for="lf">Curva f(x)<select id="lf">${FN.map((f, i) => `<option value="${i}" ${i === L.f ? 'selected' : ''}>${f[0]}</option>`).join('')}</select></label></div><div id="lsvg"></div><div class="l2"><label for="la"><span><b class="k1">a</b>: dónde miras</span><input type="range" id="la" min="-2" max="2" step="0.1" value="${L.a}"></label><label for="lh"><span><b class="k2">h</b>: cuánto avanzas</span><input type="range" id="lh" min="-2" max="2" step="0.05" value="${L.h}"></label><div class="row" style="margin-top:8px">${btn('acerca', 'Acercar Q a P', 'p')}</div><div id="lout" aria-live="off"></div></div></div></div>`;
+const lab = () => `<div class="lc"><div class="lab"><div class="l1"><p class="lh">Elige una curva y mueve los dos controles.</p><label for="lf">Curva f(x)<select id="lf">${FN.map((f, i) => `<option value="${i}" ${i === L.f ? 'selected' : ''}>${f[0]}</option>`).join('')}</select></label></div><div id="lsvg"></div><div class="l2"><label for="la"><span><b class="k1">a</b>: valor de x donde calculas la pendiente</span><input type="range" id="la" min="-2" max="2" step="0.1" value="${L.a}"></label><label for="lh"><span><b class="k2">h</b>: cuánto avanzas</span><input type="range" id="lh" min="-2" max="2" step="0.05" value="${L.h}"></label><div class="row" style="margin-top:8px">${btn('acerca', 'Acercar Q a P', 'p')}</div><div id="lout" aria-live="off"></div></div></div></div>`;
 const drawLab = () => {
   const s = document.getElementById('lsvg'); if (!s) return;
   const [name, f, xr, yr, py] = FN[L.f], n = numero, z = v => Math.abs(v) < 1e-9 ? 0 : v, a = z(L.a), h = z(L.h), e = 1e-5;
