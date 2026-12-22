@@ -129,7 +129,7 @@ ${U.map((u, i) => { const e = est(u), on = i === si, X = x(i), Y = y(X); return 
 /* ---------- pantallas de una sola idea ---------- */
 const KD = { T: 'Teoría', E: 'Ejemplos', R: 'Ejercicios resueltos', M: 'Para memorizar' };
 const LVN = ['Desde cero', 'Básico', 'Intermedio', 'Avanzado', 'Nivel práctica'];
-const memo1 = (g, t, m) => ({ g, tp: t.id, c: 'mem', tag: 'Apréndelo de memoria', h: t.t, mem: m[0], t: m[1] });
+const memo1 = (g, t, m) => ({ voz: t.id + '.' + (t.m.indexOf(m) + 1), g, tp: t.id, c: 'mem', tag: 'Apréndelo de memoria', h: t.t, mem: m[0], t: m[1] });
 const topic = (id, n = '') => {
   const t = T[id], g = n + t.t, l = t.g.map(([h, x, f, rg], i) => ({ g, rg, tp: id, tag: `Paso ${i + 1} de ${t.g.length}`, h, t: x, v: f }));
   if (id === 'def') l.push({ g, tp: id, lab: 1, tag: 'Muévelo tú', h: 'Acerca Q a P' });
@@ -152,7 +152,7 @@ const slides = (uid, k) => SL[uid + k] ??= (() => {
 })();
 const slide = s => {
   if (s.lab) return `<div class="sl"><div class="tx"><span class="tag">${s.tag}</span><h2>${s.h}</h2></div>${lab()}</div>`;
-  const v = s.pz ? `<div class="brd pz">${s.pz.map((x, i) => row(x, '', i === s.pz.length - 1 && !s.ans ? 'now' : '')).join('')}</div>` : s.mem ? `<button class="memo ${V.tap ? 'tap' : ''}" data-a="tapar"><span class="x">${M(s.mem)}</span><small>${V.tap ? 'Dilo de memoria y toca para comprobar' : 'Toca para taparlo y probarte'}</small></button>` : vis(s.v);
+  const v = s.pz ? `<div class="brd pz">${s.pz.map((x, i) => row(x, '', i === s.pz.length - 1 && !s.ans ? 'now' : '')).join('')}</div>` : s.mem ? `<button class="memo ${V.tap ? 'tap' : ''}" aria-pressed="${!!V.tap}" data-a="tapar"><span class="x">${M(s.mem)}</span><small>${V.tap ? 'Dilo de memoria y toca para comprobar' : 'Toca para taparlo y probarte'}</small></button>${vozHTML(s.voz)}` : vis(s.v);
   return `<div class="sl ${s.c || ''} ${v ? 'dos' : 'uno'}">${s.q ? `<div class="enu x">${M(s.q)}</div>` : ''}${s.rg ? `<div class="enu rg x"><b>Regla</b>${M(s.rg)}</div>` : ''}<div class="tx"><span class="tag">${s.tag}</span><h2>${M(s.h)}</h2>${s.t ? `<p>${s.mem ? '<b>Cómo recordarlo. </b>' : ''}${M(s.t)}</p>` : ''}${(s.ps || []).map(p => `<p>${M(p)}</p>`).join('')}${s.ans ? `<div class="ans">${M(s.ans)}</div>` : ''}</div>${v ? `<div class="vs">${v}</div>` : ''}</div>`;
 };
 const frame = (hd, p, body, foot) => `<div class="pl"><div class="ph">${hd}</div><div class="bar"><i style="width:${p}%"></i></div><div class="ps">${body}</div><div class="pf">${foot}</div></div>`;
@@ -166,7 +166,7 @@ const player = () => {
 };
 
 /* ---------- vistas ---------- */
-const top = () => `<div class="w top"><span>${logo}</span><span>Mate1</span><span>Racha <b>${streak()}</b></span><span>Puntos <b>${S.xp}</b></span></div>`;
+const top = () => `<div class="w top"><span>${logo}</span><span>Mate1 <small>by CCG</small></span><span>Racha <b>${streak()}</b></span><span>Puntos <b>${S.xp}</b></span></div>`;
 const views = {
   play: player,
   home() {
@@ -356,6 +356,7 @@ const fit = () => {
 };
 let seen;
 const paint = topv => {
+  vozCalla();
   const mx = document.getElementById('map')?.scrollLeft, full = !!G || V.v === 'play' || V.v === 'lab', tab = V.v === 'unit' || (G ? G.u : V.v === 'play') ? 'home' : G || /lab|simset/.test(V.v) ? 'train' : V.v;
   document.body.className = full ? 'ses' : '';
   app.innerHTML = G ? ses[G.k]() : views[V.v]();
@@ -363,7 +364,7 @@ const paint = topv => {
   nav.innerHTML = Object.entries(IC).map(([k, [t, d]]) => `<button data-a="tab:${k}" class="${tab === k ? 'on' : ''}" ${tab === k ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t}</button>`).join('');
   const m = document.getElementById('map');
   if (m) { if (mx !== undefined) m.scrollLeft = mx; const i = U.findIndex(u => u.id === V.u), x = (62 + i * 1056 / (U.length - 1)) / 1180 * m.scrollWidth - m.clientWidth / 2; seen ? m.scrollTo({ left: x, behavior: 'smooth' }) : m.scrollLeft = x; seen = 1; }
-  drawLab(); fit();
+  drawLab(); vozLista(); fit();
   if (topv) scrollTo(0, 0);
   window.pintaInstalar?.();
 };

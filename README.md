@@ -24,6 +24,7 @@ Para probarla en tu equipo: `python3 -m http.server` y abre `http://localhost:80
 | `ejemplos.js` | 60 ejemplos y 60 ejercicios resueltos, de cero a nivel práctica |
 | `pistas.js` | Objetivo y porqué de cada ejercicio |
 | `figuras.js` | Gráficos con ejes y puntos rotulados |
+| `lecturas.js`, `voz.js` | Cómo se lee cada fórmula y el audio en 4 velocidades |
 | `pwa.js`, `sw.js`, `manifest.webmanifest` | Instalación y modo sin conexión |
 | `vendor/`, `icons/` | KaTeX, tipografía e íconos |
 

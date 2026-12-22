@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 </style></head><body>
 <style>
 .hero{background:var(--field);color:#fff}
-.top{display:flex;align-items:center;gap:14px;padding-block:14px;font-weight:800}.top svg{width:30px;height:30px}.top span:nth-child(2){flex:1;font-size:19px}.top b{color:var(--sun)}
+.top{display:flex;align-items:center;gap:14px;padding-block:14px;font-weight:800}.top svg{width:30px;height:30px}.top span:nth-child(2){flex:1;font-size:19px}.top b{color:var(--sun)}.top small{font-weight:300;font-size:15px;margin-inline-start:4px;white-space:nowrap}
 .map{overflow-x:auto;scrollbar-width:none;margin-top:6px}.map>svg{display:block;width:100%;min-width:1180px;height:auto}.map g[data-a]{cursor:pointer}
 .sel{background:var(--deep);padding-block:16px 24px}.sel p{margin:4px 0 0;color:#ffdfe7}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -64,6 +64,9 @@ dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:m
 .brd{background:var(--soft);border-radius:16px;padding:8px 18px}.rw{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;padding:.450em 0}.rw+.rw{border-top:1px solid var(--line)}.rw .katex{font-size:1.180em}.rw small{font-size:max(13px,.800em);color:var(--mut)}
 .pz .rw{opacity:.62}.pz .rw.now,.pz .rw:only-child{opacity:1}.pz .now{border-top:0;background:var(--bg);border-radius:12px;margin-inline:-10px;padding-inline:10px;box-shadow:inset 0 0 0 2px var(--link)}
 .memo{width:100%;background:var(--sun);color:#2b0713;border-radius:20px;padding:24px 18px;text-align:center;display:grid;gap:14px;font-weight:600;font-size:1.150em;line-height:1.7}.memo small{font-size:14px}.memo.tap .x{visibility:hidden}.memo .x,.card .x{max-width:100%;padding-block:6px}
+.voz{margin-top:14px;font-size:.900em}.voz .b{gap:8px;font-size:16px;padding-inline:16px}.voz svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.vel{display:flex;flex:1 1 250px;background:var(--soft);border-radius:12px;padding:3px}.vel button{flex:1;min-height:44px;border-radius:10px;font-size:14px;font-weight:600;text-align:center;line-height:1.1;padding:2px}.vel [aria-pressed=true]{background:var(--bg);color:var(--link);font-weight:800;box-shadow:inset 0 0 0 2px var(--link)}
+.sl .lee{margin:10px 0 2px;line-height:1.45}.lee .ya{background:var(--sun);color:#2b0713;border-radius:5px;box-shadow:0 0 0 3px var(--sun)}.memo.tap+.voz .lee{display:none}.voz small{font-size:13px}
 .cui .tx{background:var(--badbg);border-radius:18px;padding:22px}.cui .tag{color:var(--bad)}
 .ans{background:var(--okbg);border-radius:12px;padding:12px 14px;font-weight:600;margin-top:8px}
 .ask{font-size:1.120em;line-height:1.5;font-weight:600;margin-bottom:10px}.hint{background:var(--soft);border-radius:14px;padding:12px 16px}
@@ -102,6 +105,8 @@ nav{inset:0 auto 0 0;width:var(--rail);padding:0 0 0 env(safe-area-inset-left,0p
 <script src="ejemplos.js"></script>
 <script src="pistas.js"></script>
 <script src="figuras.js"></script>
+<script src="lecturas.js"></script>
+<script src="voz.js"></script>
 <script src="app.js"></script>
 <script src="pwa.js"></script>
 </body></html>
