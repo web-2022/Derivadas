@@ -1,4 +1,4 @@
-/* Ejemplos (E) y ejercicios resueltos (R): cinco por unidad, de cero a nivel práctica.
+/* Ejemplos (E), que aparecen dentro de la teoría según ET (abajo), y ejercicios resueltos (R).
    @X unidad E|R
    ? enunciado :: objetivo y por qué este camino
    - qué hago :: tex de la pizarra :: por qué
@@ -35,6 +35,22 @@ window.EJ = String.raw`
 - Divide entre $h$ :: 2x+h-4 :: Todos los términos tienen $h$, por eso se puede dividir.
 - Toma el límite :: f'(x)=2x-4 :: Con $h=0$ desaparece ese término.
 > $f'(x)=2x-4$
+? Si $f(x)=x^2$, calcula $\displaystyle\lim_{h\to0}\frac{f(3+2h)-f(3)}{h}$. :: Es una derivada con disfraz. El objetivo es que lo que avanzas dentro de $f$ sea igual a lo que está abajo.
+- Compara arriba y abajo :: \text{arriba: }2h\qquad\text{abajo: }h :: Dentro de $f$ avanzas $2h$, pero divides solo entre $h$. No coinciden.
+- Arregla el denominador :: 2\cdot\frac{f(3+2h)-f(3)}{2h} :: Multiplicamos por $2$ arriba y abajo. El valor no cambia, y el $2$ de arriba queda afuera.
+- Reconoce la derivada :: 2\cdot f'(3) :: Ahora avanzas $2h$ y divides entre $2h$: esa fracción es la pendiente en $x=3$.
+- Calcula :: 2\cdot(2\cdot3)=12 :: La derivada de $x^2$ es $2x$, así que $f'(3)=6$.
+> El límite es $12$.
+? ¿Existe la derivada de $f(x)=|2x|$ en $x=0$? :: El valor absoluto cambia de regla en $0$. Hay que calcular la pendiente por cada lado y comparar.
+- Por la derecha :: \frac{|2h|-0}{h}=\frac{2h}{h}=2 :: Con $h$ positivo, $2h$ también lo es, y el valor absoluto lo deja igual.
+- Por la izquierda :: \frac{|2h|-0}{h}=\frac{-2h}{h}=-2 :: Con $h$ negativo, $2h$ es negativo. El valor absoluto le cambia el signo: $-2h$.
+- Compara :: -2\ne2 :: Para que exista la derivada, los dos lados deben dar lo mismo.
+> No existe $f'(0)$: la gráfica tiene una esquina en $0$.
+? Halla $a$ y $b$ para que sea derivable en $2$: $f(x)=\begin{cases}x^2, & x\le2\\ ax+b, & x>2\end{cases}$ :: Buscamos dos números, así que necesitamos dos ecuaciones: que las piezas se junten y que tengan la misma pendiente.
+- Misma altura en 2 :: 2^2=2a+b\ \Rightarrow\ 2a+b=4 :: Ponemos $x=2$ en las dos piezas y las igualamos.
+- Misma pendiente en 2 :: 2\cdot2=a\ \Rightarrow\ a=4 :: La pendiente de $x^2$ es $2x$, que en $2$ vale $4$. La de la recta $ax+b$ es $a$.
+- Halla $b$ :: 2(4)+b=4\ \Rightarrow\ b=-4 :: Reemplazamos $a=4$ en la primera ecuación: $8+b=4$.
+> $a=4$ y $b=-4$
 @X def R
 ? Por definición, halla $f'(x)$ si $f(x)=5x-2$. :: Es una recta de pendiente 5. La definición debe confirmarlo.
 - Plantea :: \frac{[5(x+h)-2]-[5x-2]}{h} :: Los corchetes evitan perder signos al restar.
@@ -92,6 +108,11 @@ window.EJ = String.raw`
 - Arma $\frac{f'g-fg'}{g^2}$ :: \frac{1\cdot(x+2)-x\cdot1}{(x+2)^2} :: El orden de la resta importa: primero va $f'g$.
 - Simplifica arriba :: \frac{x+2-x}{(x+2)^2}=\frac{2}{(x+2)^2} :: $x-x=0$ y queda el 2. Abajo no se desarrolla: así está más ordenado.
 > $f'(x)=\dfrac{2}{(x+2)^2}$
+? Deriva $f(x)=\dfrac{x^2+5x}{x}$, con $x\ne0$. :: Parece un cociente, pero abajo hay un solo término. Si simplificamos primero, la derivada es inmediata.
+- Reparte la división :: \frac{x^2}{x}+\frac{5x}{x} :: Cada término de arriba se divide entre $x$.
+- Simplifica :: x+5 :: $x^2\div x=x$, y $5x\div x=5$.
+- Deriva :: (x+5)'=1+0=1 :: La derivada de $x$ es $1$ y la de un número solo es $0$.
+> $f'(x)=1$
 @X reg R
 ? Deriva $f(x)=6\sqrt x+\dfrac{2}{x^2}$. :: La receta necesita exponentes. Primero reescribimos la raíz y la fracción.
 - Reescribe :: 6x^{1/2}+2x^{-2} :: La raíz es exponente $\frac12$. Lo que está abajo sube con exponente negativo.
@@ -205,6 +226,11 @@ window.EJ = String.raw`
 - Lo más interno :: -10\cos(5x)\operatorname{sen}(5x) :: La derivada de $5x$ es 5, y $2\times5=10$.
 - Ángulo doble :: -5\operatorname{sen}(10x) :: $2\operatorname{sen}\theta\cos\theta=\operatorname{sen}2\theta$ con $\theta=5x$. Usamos 2 de los 10 y quedan 5.
 > $f'(x)=-5\operatorname{sen}(10x)$
+? Sea $h(x)=f(4x)$ y se sabe que $f'(8)=5$. Halla $h'(2)$. :: No conocemos $f$, pero la cadena solo pide un valor de $f'$. Hay que ver cuál.
+- Escribe la cadena :: h'(x)=f'(4x)\cdot4 :: Afuera está $f$ y adentro $4x$, cuya derivada es $4$.
+- Calcula lo de adentro :: 4\cdot2=8 :: Piden $x=2$. Esto dice que necesitamos $f'(8)$, justo el dato.
+- Reemplaza :: h'(2)=5\cdot4=20 :: Usamos $f'(8)=5$. El error común es buscar $f'(2)$.
+> $h'(2)=20$
 @X cad R
 ? Deriva $f(x)=(x^2-3x)^4$. :: Potencia con algo adentro.
 - Afuera :: 4(x^2-3x)^3 :: Baja el 4 y queda 3 arriba.
@@ -258,6 +284,12 @@ window.EJ = String.raw`
 - Baja el exponente :: 3\ln x+\ln(x+1) :: El 3 sale multiplicando.
 - Deriva cada uno :: \frac3x+\frac{1}{x+1} :: $u'/u$ en cada término.
 > $f'(x)=\dfrac3x+\dfrac{1}{x+1}$
+? Deriva $y=x^{2x}$, con $x>0$. :: La variable está abajo y arriba. El objetivo es bajar el exponente, y eso lo hace el logaritmo.
+- Aplica logaritmo :: \ln y=2x\cdot\ln x :: El exponente $2x$ baja a multiplicar.
+- Deriva los dos lados :: \frac{y'}{y}=2\ln x+2x\cdot\frac1x :: A la izquierda sale $\frac{y'}{y}$. A la derecha hay un producto.
+- Simplifica :: \frac{y'}{y}=2\ln x+2 :: $x$ por $\frac1x$ es $1$.
+- Despeja $y'$ :: y'=x^{2x}(2\ln x+2) :: Multiplicamos por $y$ y escribimos su valor. Es el paso que más se olvida.
+> $y'=2x^{2x}(\ln x+1)$
 @X exp R
 ? Deriva $f(x)=e^{x^2-x}$. :: Exponencial con un exponente que hay que derivar.
 - Copia la exponencial :: e^{x^2-x} :: Queda idéntica.
@@ -311,6 +343,12 @@ window.EJ = String.raw`
 - Evalúa en $a=1$ :: f'(1)=5+2=7 :: En 1, no en 3: el 3 es la salida.
 - Voltea :: (f^{-1})'(3)=\frac17 :: Recíproco de 7.
 > $(f^{-1})'(3)=\dfrac17$
+? Si $f(x)=x^3+2x$, halla $(f^{-1})''(3)$. :: Es la segunda derivada de la inversa. La fórmula pide tres datos: el lugar $a$, $f'(a)$ y $f''(a)$.
+- Busca $a$ :: f(1)=1+2=3\ \Rightarrow\ a=1 :: El $3$ es una salida de $f$. Probamos con $1$ y funciona.
+- Primera derivada :: f'(x)=3x^2+2\ \Rightarrow\ f'(1)=5 :: $3\cdot1+2=5$.
+- Segunda derivada :: f''(x)=6x\ \Rightarrow\ f''(1)=6 :: Derivamos otra vez: el $2$ desaparece.
+- Reemplaza :: -\frac{6}{5^3}=-\frac{6}{125} :: Abajo va al cubo: $5\times5\times5=125$.
+> $(f^{-1})''(3)=-\dfrac{6}{125}$
 @X inv R
 ? Deriva $f(x)=x\arctan x$. :: Es un producto.
 - Arma :: 1\cdot\arctan x+x\cdot\frac{1}{1+x^2} :: $f'g+fg'$ con la derivada del arcotangente.
@@ -364,6 +402,12 @@ window.EJ = String.raw`
 - Divide :: \frac{dy}{dx}=\frac{2t}{2}=t :: La $y$ va arriba.
 - En $t=3$ :: \frac{dy}{dx}=3 :: Reemplazamos $t$.
 > $\dfrac{dy}{dx}=t$; en $t=3$ vale $3$
+? Si $xy=4$, halla $y''$ en el punto $(2;2)$. :: Primero hallamos $y'$. Luego derivamos otra vez la ecuación, sin despejar: es más corto.
+- Primera derivada :: y+x\,y'=0 :: $xy$ es un producto: derivada de $x$ por $y$, más $x$ por $y'$.
+- Halla $y'$ en el punto :: 2+2y'=0\ \Rightarrow\ y'=-1 :: Ponemos $x=2$ y $y=2$.
+- Deriva otra vez :: y'+\big(y'+x\,y''\big)=0 :: La derivada de $y$ es $y'$. Y $x\,y'$ es otro producto.
+- Reemplaza y despeja :: -1-1+2y''=0\ \Rightarrow\ y''=1 :: Usamos $y'=-1$ y $x=2$.
+> $y''=1$
 @X imp R
 ? Halla $y'$ en $(2;1)$ si $x^2+3y^2=7$. :: El punto cumple: $4+3=7$. Derivamos implícitamente.
 - Deriva :: 2x+6y\,y'=0 :: $3y^2$ da $3\cdot2y\cdot y'$.
@@ -424,6 +468,17 @@ window.EJ = String.raw`
 - Rectas :: y-8=12(x-2)\qquad y+8=12(x+2) :: Pendiente 12 en ambas.
 - Despeja :: y=12x-16\qquad y=12x+16 :: $8-24=-16$ y $-8+24=16$.
 > $y=12x-16$ y $y=12x+16$
+? Halla las tangentes a $y=x^2$ que pasan por $(0;-4)$. :: En la curva, con $x=0$ sale $0$, no $-4$: el punto está afuera. No sabemos dónde toca la recta, así que llamamos $a$ a ese lugar.
+- Datos en $a$ :: (a;\,a^2)\qquad m=2a :: El punto de contacto sale de la función y la pendiente, de la derivada.
+- Pasa por $(0;-4)$ :: -4-a^2=2a(0-a) :: Ponemos $x=0$ y $y=-4$ en la ecuación de la tangente.
+- Resuelve :: -4-a^2=-2a^2\ \Rightarrow\ a^2=4 :: Sumamos $2a^2$ y $4$ a los dos lados. Entonces $a=2$ o $a=-2$.
+- Escribe las rectas :: y=4x-4\qquad y=-4x-4 :: Las pendientes son $2(2)=4$ y $2(-2)=-4$. Las dos cruzan el eje $y$ en $-4$.
+> $y=4x-4$ y $y=-4x-4$
+? Halla la tangente del ángulo entre $y=x^2$ y la recta $y=x$ en $(1;1)$. :: El ángulo entre la curva y la recta se mide con sus pendientes en ese punto.
+- Pendiente de la parábola :: m_1=2x\to2 :: Derivamos y ponemos $x=1$.
+- Pendiente de la recta :: m_2=1 :: En $y=x$, por cada paso se sube $1$.
+- Usa la fórmula :: \left|\frac{2-1}{1+2\cdot1}\right|=\frac13 :: Resta arriba; uno más el producto abajo.
+> $\tan\theta=\dfrac13$
 @X tan R
 ? Halla la tangente a $y=\dfrac1x$ en $x=2$. :: Punto con la función y pendiente con la derivada.
 - Punto :: \left(2;\,\frac12\right) :: Reemplazamos $x=2$.
@@ -482,6 +537,18 @@ window.EJ = String.raw`
 - Signo y número :: (-1)^n\qquad n! :: Alterna menos y más. 1, 2, 6 son factoriales.
 - Exponente :: (x+2)^{n+1} :: Siempre es uno más que el número de derivadas.
 > $f^{(n)}(x)=\dfrac{(-1)^nn!}{(x+2)^{n+1}}$
+? Halla la derivada $n$-ésima de $f(x)=\dfrac{1}{x^2-4}$. :: Así no se ve ningún patrón. El plan es partirla en dos fracciones simples.
+- Factoriza abajo :: x^2-4=(x-2)(x+2) :: $4=2^2$: es una diferencia de cuadrados.
+- Parte la fracción :: \frac14\left[\frac{1}{x-2}-\frac{1}{x+2}\right] :: Al restar las dos, arriba queda $(x+2)-(x-2)=4$. Por eso se multiplica por $\frac14$.
+- Usa el patrón en cada una :: \frac{(-1)^nn!}{(x-2)^{n+1}}\qquad\frac{(-1)^nn!}{(x+2)^{n+1}} :: Las dos son del tipo $\frac{1}{x+a}$.
+- Junta :: \frac{(-1)^nn!}{4}\left[\frac{1}{(x-2)^{n+1}}-\frac{1}{(x+2)^{n+1}}\right] :: Lo que se repite sale como factor.
+> $f^{(n)}(x)=\dfrac{(-1)^nn!}{4}\left[\dfrac{1}{(x-2)^{n+1}}-\dfrac{1}{(x+2)^{n+1}}\right]$
+? Halla la tercera derivada de $f(x)=xe^{2x}$. :: Es un producto derivado tres veces. Con Leibniz es corto, porque las derivadas de $x$ se acaban enseguida.
+- Derivadas de $x$ :: x,\quad1,\quad0 :: Desde la segunda ya son $0$: solo quedarán dos sumandos.
+- Derivadas de $e^{2x}$ :: 2e^{2x},\quad4e^{2x},\quad8e^{2x} :: Cada derivada saca otro $2$.
+- Arma los dos sumandos :: x\cdot8e^{2x}+3\cdot1\cdot4e^{2x} :: Los números de adelante son $\binom30=1$ y $\binom31=3$. Las derivadas suman $3$ en cada término.
+- Factoriza :: e^{2x}(8x+12) :: $3\times4=12$.
+> $f^{(3)}(x)=e^{2x}(8x+12)$
 @X sup R
 ? Halla $f''(x)$ si $f(x)=xe^x$. :: Dos veces la regla del producto.
 - Primera :: e^x+xe^x=(x+1)e^x :: Factorizamos para que la siguiente sea más fácil.
@@ -600,6 +667,13 @@ window.EJ = String.raw`
 - Deriva arriba y abajo :: \frac{1/x}{1}=\frac1x :: Derivada del logaritmo entre 1.
 - Mira qué pasa :: \frac1x\to0 :: Uno dividido entre un número enorme es casi 0.
 > El límite es $0$: $x$ crece mucho más rápido que $\ln x$.
+? Calcula $\displaystyle\lim_{x\to0^+}\sqrt x\,\ln x$. :: Primero vemos la forma. Si no es una fracción, hay que convertirla antes de usar L'Hospital.
+- Mira la forma :: 0\cdot(-\infty) :: La raíz se hace $0$ y el logaritmo baja sin fin. L'Hospital no acepta productos.
+- Conviértela en fracción :: \frac{\ln x}{x^{-1/2}} :: Multiplicar por $\sqrt x$ es dividir entre $x^{-1/2}$. Ahora la forma es $\frac{-\infty}{\infty}$.
+- Deriva arriba y abajo :: \frac{\frac1x}{-\frac12x^{-3/2}} :: Cada uno por su lado.
+- Simplifica :: -2x^{-1+3/2}=-2\sqrt x :: Al dividir potencias se restan exponentes: $-1-(-\frac32)=\frac12$.
+- Toma el límite :: -2\cdot0=0 :: Con $x$ casi cero, la raíz también lo es.
+> El límite es $0$.
 @X teo R
 ? Calcula $\displaystyle\lim_{x\to0}\frac{e^{3x}-1}{2x}$. :: Vemos la forma y aplicamos L'Hospital.
 - Forma :: \frac{e^0-1}{0}=\frac00 :: $e^0=1$, y $1-1=0$.
@@ -696,3 +770,10 @@ window.EJ = String.raw`
 - Resuelve :: x=4\qquad h=\frac{32}{16}=2 :: $4\times4\times4=64$. Además $S''>0$: es mínimo.
 > Base de $4$ cm por $4$ cm y altura de $2$ cm
 `;
+
+/* a qué idea de la teoría pertenece cada ejemplo, en orden */
+window.ET = {
+  def: 'base base def def def disf lat cont', reg: 'pot pot pot prod coc simp', trig: 'tri tri tri tri iden', cad: 'cad cad cad cad capas cadf',
+  exp: 'expo expo log expo log dlog', inv: 'arc arc arc finv finv finv2', imp: 'impl impl impl impl para impl2', tan: 'rtan rtan rtan rtan rtan rext rang',
+  sup: 'dsup dsup dsup dsup dsup dfrac leib', raz: 'rmet rgeo rmet rgeo rmet', teo: 'rol tvm lh lh lh lhi', ext: 'cre cre conc abso opt'
+};

@@ -19,13 +19,13 @@ window.FO = {
   cri: ['Punto crítico', "$f'(x)=0$: la pendiente es cero"], sig: ['Signo de la derivada', "$f'>0$: sube. $f'<0$: baja"], cnc: ['Signo de la segunda derivada', "$f''>0$: taza (mínimo). $f''<0$: paraguas (máximo)"], inf: ['Punto de inflexión', "$f''=0$ y cambia de signo"], abo: ['Extremos en un tramo', 'Compara la altura en los críticos y en los dos extremos'], vca: ['Volumen de la caja', '$V=x^2h$']
 };
 window.FP = {
-  defE: 'fun fun fun|pen pen pen|fun fun pen pen|def fun cua - def|fun cua def def def', defR: 'def - - def|cub def def def|def - - - def|va va lat|con pot lat con',
-  regE: 'pot pot|pot num|pot pot cte sum|pot pro -|pot coc -', regR: 'neg pot pot neg|pot pro fun -|res res pot -|pot coc - -|dcb - pot',
-  trigE: 'sen num|pot cos sum|cos pro -|tdf coc - pit|pro - dob', trigR: 'tan sec|pro fun -|sc coc pit dcu -|sc coc pit -|dis dis fun', cadE: 'cp cp cp -|cs cs|cr cr -|cc cc -|cp cc cc dbs',
-  cadR: 'cp cp|neg cp cp neg|cr pro - -|cp cs cs dbs|cad pro fun -', expE: 'eu eu|au au|lu lu|eu pro -|lp lr lu', expR: 'eu eu|pro - -|lp lr lu|lr ly - -|lr ly -',
-  invE: 'at fun|at at at|as as -|inv inv inv|inv pot fun inv', invR: 'pro -|at at -|ac - fun|inv pot inv|inv eu eu in2', impE: 'yn yn|yn - fun|xy - fun|yn - fun|par par par fun',
-  impR: 'yn - fun|xy cs - - -|xy fun -|cp cp par tdf|par pot pa2', tanE: 'rec - -|fun pot rtg -|pot nor rec -|pot hor fun|prl - fun rec -', tanR: 'fun neg rtg -|fun eu rtg|pot rtg - -|xy - nor rec -|pot neg ang -',
-  supE: 'pot sup|pot sup sup|eu eu -|sc - -|neg cp nen nen', supR: 'pro pro -|lu cp nen nen|pot lei lei -|fr nen -|eu - - -', razE: '- acu dt -|aci dt -|- are pro -|esf dt - -|pig pig dt - -',
-  razR: 'cbo dt -|- sem - dt|cno - dt -|- pig dt -|tgo tan - -', teoE: 'rol fun rol|fun tvm tvm|lh lh -|lh lh -|lh lh -', teoR: 'lh lh -|lh lh lh lh|el - lh el|tvm tvm - cb|bol sig rol', extE: 'pot cri sig sig fun|cri sig fun|sup inf cnc fun|cri abo abo|- - cri cnc -',
+  defE: 'fun fun fun|pen pen pen|fun fun pen pen|def fun cua - def|fun cua def def def|dis dis dis pot|va va lat|con pot con', defR: 'def - - def|cub def def def|def - - - def|va va lat|con pot lat con',
+  regE: 'pot pot|pot num|pot pot cte sum|pot pro -|pot coc -|- res sum', regR: 'neg pot pot neg|pot pro fun -|res res pot -|pot coc - -|dcb - pot',
+  trigE: 'sen num|pot cos sum|cos pro -|tdf coc - pit|pro - dob', trigR: 'tan sec|pro fun -|sc coc pit dcu -|sc coc pit -|dis dis fun', cadE: 'cp cp cp -|cs cs|cr cr -|cc cc -|cp cc cc dbs|cad fun -',
+  cadR: 'cp cp|neg cp cp neg|cr pro - -|cp cs cs dbs|cad pro fun -', expE: 'eu eu|au au|lu lu|eu pro -|lp lr lu|lr ly - -', expR: 'eu eu|pro - -|lp lr lu|lr ly - -|lr ly -',
+  invE: 'at fun|at at at|as as -|inv inv inv|inv pot fun inv|inv pot sup in2', invR: 'pro -|at at -|ac - fun|inv pot inv|inv eu eu in2', impE: 'yn yn|yn - fun|xy - fun|yn - fun|par par par fun|xy fun xy -',
+  impR: 'yn - fun|xy cs - - -|xy fun -|cp cp par tdf|par pot pa2', tanE: 'rec - -|fun pot rtg -|pot nor rec -|pot hor fun|prl - fun rec -|pot rtg - rtg|pot pen ang', tanR: 'fun neg rtg -|fun eu rtg|pot rtg - -|xy - nor rec -|pot neg ang -',
+  supE: 'pot sup|pot sup sup|eu eu -|sc - -|neg cp nen nen|dcu - nen -|pot eu lei -', supR: 'pro pro -|lu cp nen nen|pot lei lei -|fr nen -|eu - - -', razE: '- acu dt -|aci dt -|- are pro -|esf dt - -|pig pig dt - -',
+  razR: 'cbo dt -|- sem - dt|cno - dt -|- pig dt -|tgo tan - -', teoE: 'rol fun rol|fun tvm tvm|lh lh -|lh lh -|lh lh -|lh neg lh res -', teoR: 'lh lh -|lh lh lh lh|el - lh el|tvm tvm - cb|bol sig rol', extE: 'pot cri sig sig fun|cri sig fun|sup inf cnc fun|cri abo abo|- - cri cnc -',
   extR: 'pot cri sup cnc fun|pro cri pro inf fun|- are cri -|neg cri cnc fun|are vca - cri -'
 };
