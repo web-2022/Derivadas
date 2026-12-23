@@ -173,15 +173,19 @@ const slide = s => {
   return `<div class="sl ${s.c || ''} ${v ? 'dos' : 'uno'}">${s.q ? `<div class="enu x">${M(s.q)}</div>` : ''}${s.rg ? `<div class="enu rg x"><b>Regla</b>${M(s.rg)}</div>` : ''}${formula(s.fo)}<div class="tx"><span class="tag">${s.tag}</span><h2>${M(s.h)}</h2>${s.t ? `<p>${s.mem ? '<b>Cómo recordarlo. </b>' : ''}${M(s.t)}</p>` : ''}${s.us ? `<p class="us1"><b>Para qué te sirve aquí. </b>${M(s.us)}</p>` : ''}${(s.ps || []).map(p => `<p>${M(p)}</p>`).join('')}${s.ans ? `<div class="ans">${M(s.ans)}</div>` : ''}${s.sig ? `<p class="sig">${M(s.sig)}</p>` : ''}${prima(s.q, s.t, s.mem, s.ans, s.sig, s.fo?.[1], s.rg, s.h, s.v?.[0] === '=' ? s.v : '', ...(s.pz || []), ...(s.ps || []))}</div>${v ? `<div class="vs">${v}</div>` : ''}</div>`;
 };
 const frame = (hd, p, body, foot) => `<div class="pl"><div class="ph">${hd}</div><div class="bar"><i style="width:${p}%"></i></div><div class="ps">${body}</div><div class="pf">${foot}</div></div>`;
-const NX = { T: ['play:', ':R', 'Ver ejercicios resueltos'], R: ['go:', '', 'Practiquemos'], M: ['flash:', '', 'Probarme con flashcards'], B: ['play:', ':T', 'Ir a la teoría'] };
 const player = () => {
   const l = slides(V.u, V.k), u = $u(V.u), s = l[V.i], n = l.length - 1, gs = [...new Set(l.filter(x => x.g).map(x => x.g))];
   const bk = V.k === 'B' && V.bk;
   const hd = `<button class="ic" data-a="${bk ? 'volver' : 'unit:' + u.id}" aria-label="${bk ? 'Volver a donde estabas' : 'Volver al tema'}">‹</button><div class="pn"><b>${u.t}</b><span class="mut sm">${KD[V.k]}</span></div>${gs.length > 1 ? `<select id="jump" aria-label="Ir a">${gs.map(g => `<option ${s.g === g ? 'selected' : ''} ${s.end ? '' : ''}>${esc(g.replace(/\$/g, ''))}</option>`).join('')}</select>` : ''}${V.k === 'B' ? '' : `<button class="b res" data-a="res" aria-label="Resumen: lo que debes saber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg><span>Resumen</span></button>`}<span class="mut sm cnt">${Math.min(V.i + 1, n)} de ${n}</span>`;
-  const [a, b, t] = NX[V.k];
-  const body = s.end ? `<div class="sl uno"><div class="tx"><span class="tag">Completado</span><h2>Terminaste: ${KD[V.k].toLowerCase()}</h2><p>${{ T: 'Ya viste todas las ideas con sus ejemplos. Siguen cinco ejercicios resueltos, un poco más exigentes.', R: 'Es tu turno. Si te trabas, tienes pistas, solución y teoría.', M: 'Repítelo mañana: así se queda en la memoria.', B: 'Vuelve aquí cuando algo de la teoría te suene desconocido.' }[V.k]}</p></div></div>` : slide(s);
-  return frame(hd, 100 * V.i / n, body, `${V.i ? btn('mv:-1', 'Anterior') : bk ? btn('volver', 'Volver') : ''}${s.end ? bk ? btn('volver', 'Volver a donde estaba', 'p') : btn(a + u.id + b, t, 'p') : btn('mv:1', V.i === n - 1 ? 'Terminar' : 'Siguiente', 'p')}`);
+  const fin = V.i >= n - 1;
+  return frame(hd, 100 * V.i / n, slide(s), `${V.i ? btn('mv:-1', 'Anterior') : bk ? btn('volver', 'Volver') : ''}${btn('mv:1', !fin ? 'Siguiente' : bk ? 'Volver a donde estaba' : 'Terminar', 'p')}`);
 };
+
+/* ---------- orden recomendado dentro de un tema ---------- */
+const PASOS = [['B', 'Resumen: lo que debes saber', u => 'play:' + u + ':B'], ['T', 'Aprende la teoría', u => 'play:' + u + ':T'], ['M', 'Para memorizar', u => 'play:' + u + ':M'], ['F', 'Flashcards', u => 'flash:' + u], ['R', 'Ejercicios resueltos', u => 'play:' + u + ':R'], ['P', 'Practiquemos', u => 'go:' + u]];
+const hecho = (u, k) => k === 'P' ? est(u) === 3 : k === 'F' ? u.F.every(i => S.f[i]) : !!S.r['f:' + u.id + ':' + k];
+/* el que sigue: el primero sin terminar después del que se acaba de terminar; si no hay, el primero pendiente */
+const sigue = (u, fin) => { const n = PASOS.findIndex(p => p[0] === fin), l = PASOS.filter(p => !hecho(u, p[0])); return (l.find(p => PASOS.indexOf(p) > n) || l[0])?.[0]; };
 
 /* ---------- vistas ---------- */
 const top = () => `<div class="w top"><span>${logo}</span><span>Mate1 <small>by CCG</small></span><span>Racha <b>${streak()}</b></span><span>Puntos <b>${S.xp}</b></span></div>`;
@@ -196,16 +200,13 @@ const views = {
 <section class="sec"><h2>Cómo vas en cada tema</h2><div class="us">${U.map((u, i) => `<button class="li" data-a="unit:${u.id}"><i>${i + 1}</i><b>${u.t}</b>${chip(est(u))}<span class="bar"><i style="width:${pct(u)}%"></i></span></button>`).join('')}</div><p class="mut sm" style="margin-top:16px">Un tema queda dominado cuando resuelves bien al menos 8 de cada 10 ejercicios.</p></section></div>`;
   },
   unit() {
-    const u = $u(V.u), i = U.indexOf(u), fin = k => S.r['f:' + u.id + ':' + k], pos = k => S.r['p:' + u.id + ':' + k];
-    const c = (a, n, t, d, s) => `<button class="mode ${a.startsWith('go') ? 'k' : ''}" data-a="${a}"><b>${n}${t}</b><span>${d}</span><small>${s}</small></button>`;
-    const st = k => fin(k) ? 'Completado' : pos(k) ? `Vas en ${pos(k) + 1} de ${slides(u.id, k).length - 1}` : 'Sin empezar';
-    return `<div class="w sec"><div class="row"><button class="b" data-a="tab:home">‹ Ruta</button>${chip(est(u))}</div><h1 style="margin:18px 0 20px">${i + 1}. ${u.t}</h1><div class="modes m3">
-${c('play:' + u.id + ':B', '', 'Resumen: lo que debes saber', RE[u.id].slice(0, 3).map(x => M(x[0])).join(', ') + ' y más, con sus gráficas.', st('B'))}
-${c('play:' + u.id + ':T', '1. ', 'Aprende la teoría', `${u.T.length} ideas desde cero. Después de cada una, sus ejemplos: ${EJ[u.id + 'E'].length} en total.`, st('T'))}
-${c('play:' + u.id + ':R', '2. ', '5 ejercicios resueltos', 'Problemas completos hasta nivel de práctica.', st('R'))}
-${c('go:' + u.id, '3. ', 'Practiquemos', 'Resuélvelo tú, con pistas y solución si te trabas.', `${done(u)} de ${u.P.length} dominados`)}
-${c('play:' + u.id + ':M', '', 'Para memorizar', 'Lo que debes saber sin mirar, sí o sí.', st('M'))}
-${c('flash:' + u.id, '', 'Flashcards', 'Comprueba si ya lo sabes de memoria.', due(u.id).length + ' por repasar')}</div></div>`;
+    const u = $u(V.u), i = U.indexOf(u), pos = k => S.r['p:' + u.id + ':' + k], sg = sigue(u, V.fin), nx = PASOS.find(p => p[0] === sg), nu = U[i + 1];
+    const st = k => k === 'P' ? `${done(u)} de ${u.P.length} dominados` : k === 'F' ? due(u.id).length + ' por repasar' : hecho(u, k) ? 'Completado' : pos(k) ? `Vas en ${pos(k) + 1} de ${slides(u.id, k).length - 1}` : 'Sin empezar';
+    const ds = { B: RE[u.id].slice(0, 3).map(x => M(x[0])).join(', ') + ' y más, con sus gráficas.', T: `${u.T.length} ideas desde cero. Después de cada una, sus ejemplos: ${EJ[u.id + 'E'].length} en total.`, M: 'Lo que debes saber sin mirar, sí o sí.', F: 'Comprueba si ya lo sabes de memoria.', R: '5 problemas completos, hasta nivel de práctica.', P: 'Resuélvelo tú, con pistas y solución si te trabas.' };
+    const c = ([k, t, a], n) => { const ok = hecho(u, k), on = k === sg; return `<button class="mode ${on ? 'k sig' + (V.fin ? ' late' : '') : ''} ${ok ? 'ok' : ''}" data-a="${a(u.id)}" ${on ? 'aria-current="step"' : ''}><i class="num">${n + 1}</i>${on ? '<em>Sigue este</em>' : ''}<b>${t}</b><span>${ds[k]}</span><small>${ok ? '✓ ' : ''}${st(k)}</small></button>`; };
+    const av = V.fin === 'P' && nx?.[0] === 'P' ? `<p class="hecho" role="status"><b>Terminaste una ronda.</b> Llevas ${done(u)} de ${u.P.length} ejercicios bien resueltos. Con ${Math.ceil(u.P.length * .8)} dominas el tema.</p>` : V.fin ? `<p class="hecho" role="status"><b>Terminaste: ${PASOS.find(p => p[0] === V.fin)[1]}.</b> ${nx ? `Ahora sigue: ${PASOS.indexOf(nx) + 1}. ${nx[1]}.` : 'Completaste todo el tema.'}</p>` : '';
+    return `<div class="w sec"><div class="row"><button class="b" data-a="tab:home">‹ Ruta</button>${chip(est(u))}</div><h1 style="margin:18px 0 20px">${i + 1}. ${u.t}</h1>${av}<div class="modes m3">
+${PASOS.map(c).join('\n')}</div>${!nx && nu ? `<div class="row" style="margin-top:20px">${btn('unit:' + nu.id, `Siguiente tema: ${i + 2}. ${nu.t}`, 'p')}</div>` : ''}</div>`;
   },
   train() {
     const b = S.best, e = missed().length, md = (a, t, d, s, k = '') => `<button class="mode ${k}" data-a="${a}"><b>${t}</b><span>${d}</span><small>${s}</small></button>`;
@@ -275,12 +276,12 @@ const answered = (id, a) => {
   if (tb === 3) return tabs + `<div class="sl dos"><div class="tx">${ask}<div class="ans">Respuesta: ${M(p.o[0][0])}</div><p class="sig">${M(GX[id].c)}</p>${prima(p.q, p.o[0][0], GX[id].c)}</div><div class="vs">${grafico({ g: GX[id].g })}</div></div>`;
   return tabs + `<div class="sl dos"><div class="tx">${ask}<div class="fb ${ok ? 'g' : 'r'}"><h2>${ok ? 'Correcto' : 'Todavía no'}</h2><p>${ok ? 'Por qué funciona: ' + M(PI[id][1]) : a > 0 ? M(p.o[a][1]) : 'Está bien no saberlo aún. Mira la solución y la teoría.'}</p>${ok ? '' : `<div class="row">${btn('tb:1', 'Ver solución', 'p')}${btn('tb:2', 'Ver teoría')}</div>`}</div>${GX[id] && !GX[id].g ? `<p class="sig">${M(GX[id].c)}</p>` : ''}</div><div class="vs">${opts(id, a, 1)}</div></div>`;
 };
-const end = (t, sub, extra = '', b = '') => frame(hdr('Resultado', G.t || ''), 100, `<div class="sl uno"><div class="tx"><h1>${t}</h1><p>${sub}</p>${extra}</div></div>`, `${b}${btn('quit', 'Terminar', 'p')}`);
+const end = (t, sub, extra = '', b = '', sal = '') => frame(hdr('Resultado', G.t || ''), 100, `<div class="sl uno"><div class="tx"><h1>${t}</h1><p>${sub}</p>${extra}</div></div>`, `${b}${sal || btn('quit', 'Terminar', 'p')}`);
 const ses = {
   prac() {
     if (G.i >= G.q.length) {
       const w = [...new Set((G.bad || []).map(i => P[i].t[0]))];
-      return end(G.bad?.length ? 'Sesión terminada' : 'Sesión perfecta', `Acertaste ${G.ok} de ${G.n} al primer intento.`, w.length ? `<p><b>Repasa esto:</b></p><div class="row">${w.map(t => btn('topic:' + t, T[t].t)).join('')}</div>` : '<p>Sube la exigencia: prueba un simulacro o la siguiente unidad.</p>', G.u ? btn('go:' + G.u, 'Otra ronda') : '');
+      return end(G.bad?.length ? 'Sesión terminada' : 'Sesión perfecta', `Acertaste ${G.ok} de ${G.n} al primer intento.`, w.length ? `<p><b>Repasa esto:</b></p><div class="row">${w.map(t => btn('topic:' + t, T[t].t)).join('')}</div>` : '<p>Sube la exigencia: prueba un simulacro o la siguiente unidad.</p>', G.u ? btn('go:' + G.u, 'Otra ronda') : '', G.u && btn('fin:P', 'Volver al tema', 'p'));
     }
     const id = G.q[G.i], p = P[id], h = hdr(p.u.t, `Practiquemos. ${LV[p.n]}${G.re?.includes(G.i) ? '. Segundo intento' : ''}`, `<span class="mut sm cnt">${G.i + 1} de ${G.q.length}</span>`), pc = 100 * G.i / G.q.length;
     if (G.rev) return frame(h, pc, answered(id, G.a), btn('next', 'Continuar', 'p'));
@@ -348,10 +349,11 @@ const busySim = f => { if (G?.k === 'sim' && !G.fin) { A._f = f; sheet(`<h2>¿Sa
 const A = {
   tab: v => { if (busySim(() => A.tab(v))) return; V = { v, u: next().id }; G = null; paint(1); },
   unit: u => { if (busySim(() => A.unit(u))) return; V = { v: 'unit', u }; G = null; paint(1); },
-  play: v => { const [u, k] = v.split(':'); show(u, k, Math.min(S.r['p:' + u + ':' + k] || 0, slides(u, k).length - 1)); },
+  play: v => { const [u, k] = v.split(':'); show(u, k, Math.min(S.r['p:' + u + ':' + k] || 0, slides(u, k).length - 2)); },
+  fin: k => { V = { v: 'unit', u: G?.u || V.u, fin: k }; G = null; paint(1); },
   res: () => { V.bk = [V.k, V.i]; show(V.u, 'B', 0); }, volver: () => { const [k, i] = V.bk; show(V.u, k, i); },
   topic: t => { const u = T[t].u.id; show(u, 'T', slides(u, 'T').findIndex(s => s.tp === t)); },
-  mv: d => { const n = slides(V.u, V.k).length - 1; V.i = Math.max(0, Math.min(n, V.i + +d)); V.tap = 0; clearInterval(L.t); save1(); paint(1); },
+  mv: d => { const n = slides(V.u, V.k).length - 1; V.i = Math.max(0, Math.min(n, V.i + +d)); V.tap = 0; clearInterval(L.t); save1(); if (V.i < n) paint(1); else if (V.k === 'B' && V.bk) A.volver(); else A.fin(V.k); },
   tapar: () => { V.tap = !V.tap; paint(); },
   go: u => practice($u(u)), mix: () => { const l = shuf(U).slice(0, 8).map(u => shuf(u.P).sort((a, b) => (S.q[a]?.[2] || 0) - (S.q[b]?.[2] || 0))[0]); start({ k: 'prac', t: 'Mezcla', q: l }); },
   miss: () => { const m = missed(); if (m.length) start({ k: 'prac', t: 'Mis errores', q: shuf(m).slice(0, 8) }); else sheet(`<h2>Sin errores pendientes</h2><p>Cuando falles un ejercicio quedará guardado aquí hasta que lo resuelvas bien.</p><div class="row">${btn('shut', 'Entendido', 'p')}</div>`); },
@@ -367,7 +369,7 @@ const A = {
   step: () => { G.st = (G.st || 1) + 1; paint(); }, stepall: () => { G.st = 99; paint(); },
   next: () => { G.i++; G.a = undefined; G.rev = G.hint = G.st = G.tb = G.ti = 0; if (G.q[G.i]) G.o[G.q[G.i]] = order(G.q[G.i]); paint(1); },
   flash: u => start({ k: 'flash', u, q: shuf(due(u)).slice(0, 15), o: {} }), flashall: u => start({ k: 'flash', u, q: shuf(Object.keys(F).filter(i => !u || F[i].u.id === u)).slice(0, 15), o: {} }),
-  flip: () => { G.v = !G.v; paint(); }, fc: k => { const id = G.q[G.i], b = +k ? Math.min((S.f[id]?.[0] || 0) + 1, 6) : 0; S.f[id] = [b, day(b ? 2 ** (b - 1) : 0)]; if (+k) S.xp += 2; tick(); G.i++; G.v = false; paint(1); },
+  flip: () => { G.v = !G.v; paint(); }, fc: k => { const id = G.q[G.i], b = +k ? Math.min((S.f[id]?.[0] || 0) + 1, 6) : 0; S.f[id] = [b, day(b ? 2 ** (b - 1) : 0)]; if (+k) S.xp += 2; tick(); G.i++; G.v = false; if (G.u && G.i >= G.q.length) A.fin('F'); else paint(1); },
   bolt: () => { G = { k: 'bolt', ok: 0, end: Date.now() + 6e4, w: [] }; draw4(); paint(1); },
   bp: j => { if (left() <= 0) return; if (+j === G.c) { G.ok++; S.xp += 3; draw4(); } else { G.x = +j; if (!G.w.includes(G.c)) G.w.push(G.c); G.end -= 3000; } paint(); },
   pair: () => { const l = shuf([...RP.keys()]).slice(0, 5); G = { k: 'pair', l: shuf(l), r: shuf(l), m: [], t0: Date.now() }; paint(1); },
@@ -400,6 +402,7 @@ const paint = topv => {
   if (m) { if (mx !== undefined) m.scrollLeft = mx; const i = U.findIndex(u => u.id === V.u), x = (62 + i * 1056 / (U.length - 1)) / 1180 * m.scrollWidth - m.clientWidth / 2; seen ? m.scrollTo({ left: x, behavior: 'smooth' }) : m.scrollLeft = x; seen = 1; }
   drawLab(); vozLista(); fit();
   if (topv) scrollTo(0, 0);
+  if (V.fin && !G) document.querySelector('.sig')?.scrollIntoView({ block: 'nearest' });
   window.pintaInstalar?.();
 };
 const act = s => { const i = s.indexOf(':'); i < 0 ? A[s]() : A[s.slice(0, i)](s.slice(i + 1)); };
@@ -408,7 +411,7 @@ document.addEventListener('keydown', e => {
   if (e.target.matches('input,select') || dlg.open) return;
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[data-a]')) { e.preventDefault(); return act(e.target.dataset.a); }
   const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-  if (d && !G && V.v === 'play') return A.mv(d);
+  if (d && !G && V.v === 'play') return d > 0 && V.i >= slides(V.u, V.k).length - 2 ? undefined : A.mv(d);
   if (d && G?.tb === 2) return A.ti(d);
   if (!G) return;
   const n = 'abcd'.indexOf(e.key.toLowerCase()), k = n >= 0 && e.key.length === 1 ? n : '1234'.indexOf(e.key);
