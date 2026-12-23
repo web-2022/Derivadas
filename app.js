@@ -105,7 +105,12 @@ const btn = (a, t, c = '', x = '') => `<button class="b ${c}" data-a="${a}" ${x}
 const logo = `<svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-width="3" aria-hidden="true"><path d="M3 27C14 27 11 7 29 6" stroke="#fff"/><path d="M5 28 22 3" stroke="#ffd02e"/><circle cx="13" cy="16.300" r="3" fill="#ffd02e"/></svg>`;
 const steps = (s, n) => `<ol class="steps">${s.slice(0, n).map((x, i) => `<li><i>${i + 1}</i><div class="x">${M(x)}</div></li>`).join('')}</ol>`;
 const row = (t, n, c = '') => `<div class="rw ${c}"><div class="x">${K('\\displaystyle ' + t)}</div>${n ? `<small>${M(n)}</small>` : ''}</div>`;
-const board = s => `<div class="brd">${s.split(' ;; ').map(x => row(...x.split(' ~ '))).join('')}</div>`;
+/* fila "tex ~ nota ~ ej tex": el ejemplo va debajo de la fórmula, con su rótulo */
+const board = s => {
+  const l = s.split(' ;; ').map(x => { const [t, ...n] = x.split(' ~ '), e = n.find(y => y.startsWith('ej ')); return [t, n.find(y => y !== e), e?.slice(3)]; });
+  if (!l.some(x => x[2])) return `<div class="brd">${l.map(x => row(x[0], x[1])).join('')}</div>`;
+  return `<div class="brd cej">${l.map(([t, n, e]) => `<div class="rw"><div class="fo"><div class="x">${K('\\displaystyle ' + t)}</div>${n ? `<small>${M(n)}</small>` : ''}</div>${e ? `<div class="ej"><b>Ejemplo:</b><div class="x">${K('\\displaystyle ' + e)}</div></div>` : ''}</div>`).join('')}</div>`;
+};
 const vis = f => !f ? '' : f[0] === '=' ? board(f.slice(2)) : fig(f);
 
 /* estado de cada tema */
