@@ -330,8 +330,18 @@ const sheet = h => { dlg.innerHTML = h; dlg.showModal(); };
 
 /* ---------- acciones ---------- */
 /* la teoría creció con los ejemplos: ajusta la posición que ya estaba guardada */
-const NV = ['Cómo es la gráfica de una recta', 'Cómo dibujar una recta', '$f(x)=mx+b$'], N4 = 'Ejemplo: la recta $f(x)=2x+1$', nuevo = s => NV.includes(s.h) || NV.includes(s.mem);
-const migra = o => { const r = o.r || (o.r = {}); if (r.v4) return o; for (const u of U) { const b = 'p:' + u.id + ':B'; if (r[b]) r[b] = Math.max(0, slides(u.id, 'B').findIndex(s => s.g?.startsWith(r[b] + 1 + '. '))); for (const q of 'TM') { const k = 'p:' + u.id + ':' + q, n = r[k]; if (n) { const l = slides(u.id, q), v = l.filter(s => s.h !== N4 && (r.v3 || !nuevo(s)) && (r.v2 || !s.ej)); r[k] = Math.max(0, l.indexOf(v[Math.min(n, v.length - 1)])); } } } r.v2 = r.v3 = r.v4 = 1; return o; };
+const N3 = ['Cómo es la gráfica de una recta', 'Cómo dibujar una recta', '$f(x)=mx+b$'], N4 = ['Ejemplo: la recta $f(x)=2x+1$'], N5 = ['Qué significa "$h$ tiende a cero"', 'Cómo se escribe un límite'];
+/* versión en la que apareció cada pantalla: así se corrige la posición guardada cuando se insertan pantallas */
+const ver = s => N5.includes(s.h) ? 5 : N4.includes(s.h) ? 4 : N3.includes(s.h) || N3.includes(s.mem) ? 3 : s.ej ? 2 : 0;
+const migra = o => {
+  const r = o.r || (o.r = {}); if (r.v5) return o;
+  const cur = r.v4 ? 4 : r.v3 ? 3 : r.v2 ? 2 : 1;
+  for (const u of U) {
+    const b = 'p:' + u.id + ':B'; if (cur < 4 && r[b]) r[b] = Math.max(0, slides(u.id, 'B').findIndex(s => s.g?.startsWith(r[b] + 1 + '. ')));
+    for (const q of 'TM') { const k = 'p:' + u.id + ':' + q, n = r[k]; if (n) { const l = slides(u.id, q), v = l.filter(s => ver(s) <= cur); r[k] = Math.max(0, l.indexOf(v[Math.min(n, v.length - 1)])); } }
+  }
+  r.v2 = r.v3 = r.v4 = r.v5 = 1; return o;
+};
 const save1 = () => { const k = V.u + ':' + V.k, n = slides(V.u, V.k).length - 1; if (V.i >= n) { S.r['f:' + k] = 1; S.r['p:' + k] = 0; } else S.r['p:' + k] = V.i; save(); };
 const show = (u, k, i) => { G = null; V = { v: 'play', u, k, i, bk: k === 'B' && V.bk }; save1(); paint(1); };
 const busySim = f => { if (G?.k === 'sim' && !G.fin) { A._f = f; sheet(`<h2>¿Salir del simulacro?</h2><p>Perderás lo que respondiste y no habrá nota.</p><div class="row">${btn('shut', 'Seguir resolviendo', 'p')}${btn('leave', 'Salir')}</div>`); return true; } };
