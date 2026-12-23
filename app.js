@@ -138,7 +138,7 @@ const desa = (key, e, i, g, tag, x = {}) => {
   const c = { g, q: e.q, ...x }, gx = GX[key + (i + 1)], fk = FP[key].split('|')[i].split(' '), t0 = tag.split('.')[0];
   return [
     { ...c, tag, h: 'Qué buscamos y cómo', t: e.o, gr: gx?.p },
-    ...e.s.map((s, j) => ({ ...c, tag: `${t0}. Paso ${j + 1} de ${e.s.length}`, h: s[0], t: s[2], fo: FO[fk[j]], pz: e.s.slice(0, j + 1).map(x => x[1]) })),
+    ...e.s.map((s, j) => ({ ...c, tag: `${t0}. Paso ${j + 1} de ${e.s.length}`, h: s[0], t: s[2], fo: FO[fk[j]], pz: e.s.slice(0, j + 1).map(x => x[1]), gp: gx?.gs?.[j] })),
     { ...c, tag: `${t0}. Respuesta`, h: 'Respuesta y qué significa', ans: e.a, sig: gx?.c, gr: gx?.g && { g: gx.g }, pz: gx?.g ? null : e.s.map(x => x[1]) }];
 };
 /* ejemplos de una idea de la teoría */
@@ -164,7 +164,7 @@ const grafico = o => `<figure>${graf(o.g, 340, o.g.h ? 220 : 300)}${o.c ? `<figc
 const formula = f => f ? `<div class="enu rg x"><b>Fórmula. ${M(f[0])}</b>${M(f[1])}</div>` : '';
 const slide = s => {
   if (s.lab) return `<div class="sl"><div class="tx"><span class="tag">${s.tag}</span><h2>${s.h}</h2></div>${lab()}</div>`;
-  const v = s.gr ? grafico(s.gr) : s.pz ? `<div class="brd pz">${s.pz.map((x, i) => row(x, '', i === s.pz.length - 1 && !s.ans ? 'now' : '')).join('')}</div>` : s.mem ? `<button class="memo ${V.tap ? 'tap' : ''}" aria-pressed="${!!V.tap}" data-a="tapar"><span class="x">${M(s.mem)}</span><small>${V.tap ? 'Dilo de memoria y toca para comprobar' : 'Toca para taparlo y probarte'}</small></button>${vozHTML(s.voz)}` : vis(s.v);
+  const v = s.gr ? grafico(s.gr) : s.pz ? `<div class="brd pz">${s.pz.map((x, i) => row(x, '', i === s.pz.length - 1 && !s.ans ? 'now' : '')).join('')}</div>${s.gp ? grafico(s.gp) : ''}` : s.mem ? `<button class="memo ${V.tap ? 'tap' : ''}" aria-pressed="${!!V.tap}" data-a="tapar"><span class="x">${M(s.mem)}</span><small>${V.tap ? 'Dilo de memoria y toca para comprobar' : 'Toca para taparlo y probarte'}</small></button>${vozHTML(s.voz)}` : vis(s.v);
   return `<div class="sl ${s.c || ''} ${v ? 'dos' : 'uno'}">${s.q ? `<div class="enu x">${M(s.q)}</div>` : ''}${s.rg ? `<div class="enu rg x"><b>Regla</b>${M(s.rg)}</div>` : ''}${formula(s.fo)}<div class="tx"><span class="tag">${s.tag}</span><h2>${M(s.h)}</h2>${s.t ? `<p>${s.mem ? '<b>Cómo recordarlo. </b>' : ''}${M(s.t)}</p>` : ''}${(s.ps || []).map(p => `<p>${M(p)}</p>`).join('')}${s.ans ? `<div class="ans">${M(s.ans)}</div>` : ''}${s.sig ? `<p class="sig">${M(s.sig)}</p>` : ''}${prima(s.q, s.t, s.mem, s.ans, s.sig, s.fo?.[1], s.rg, s.h, s.v?.[0] === '=' ? s.v : '', ...(s.pz || []), ...(s.ps || []))}</div>${v ? `<div class="vs">${v}</div>` : ''}</div>`;
 };
 const frame = (hd, p, body, foot) => `<div class="pl"><div class="ph">${hd}</div><div class="bar"><i style="width:${p}%"></i></div><div class="ps">${body}</div><div class="pf">${foot}</div></div>`;

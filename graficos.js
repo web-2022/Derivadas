@@ -1,5 +1,6 @@
 /* Gráfico y comentario de cada ejemplo (defE1), ejercicio resuelto (defR1) y ejercicio de práctica (d1).
-   g: gráfico (graf de figuras.js), c: qué significa, p: versión sin la respuesta para la pregunta */
+   g: gráfico (graf de figuras.js), c: qué significa, p: versión sin la respuesta para la pregunta,
+   gs: gráfico de cada paso, debajo de la pizarra (opcional) */
 {
 const G = 'var(--link)', T = 'var(--ink)', V = 'var(--ok)', N = 'var(--bad)', M = 'var(--mut)', Z = 'var(--az)', PI = Math.PI;
 const { sin, cos, tan, exp, log, sqrt, atan, asin, acos, abs } = Math;
@@ -47,11 +48,18 @@ const cruce = (x, y, a, b) => ({ x: [-1.5, 12], y: [-1.6, 10], s: [[-.8, 0, 11.5
 const sube = (b, h, L, q) => ({ x: [-1.8, 11], y: [-1.6, 8.600], s: [[0, 0, 9.500, 0, M], [0, 0, 7, 0, V, b, 3.5, -.9], [7, 0, 7, 6.500, Z, h, 8.6, 3.4], [0, 0, 7, 6.500, G, L, 2.3, 4.3]], p: [[7, 6.500, q, 0, -14, Z], [0, 0, '', 0, 0]], t: [[1.7, .45, 'θ', N]] });
 const bola = (r) => ({ x: [-6.8, 6.8], y: [-4.4, 4.4], c: [[t => [3.6 * cos(t), 3.6 * sin(t)], 0, 2 * PI], [t => [4.2 * cos(t), 4.2 * sin(t)], 0, 2 * PI, V], [t => [3.6 * cos(t), .9 * sin(t)], PI, 2 * PI, M]], s: [[0, 0, 3.6, 0, G, r, 1.8, .4]], p: [[0, 0, '']], t: [[5.600, 1.700, 'crece', V]] });
 
+/* pendiente por dos puntos: quién es (x₁; y₁) y quién es (x₂; y₂) */
+const dosP = (x1, y1, x2, y2, o, s, c) => { const m = (y2 - y1) / (x2 - x1); return { g: { ...o, f: [[x => y1 + m * (x - x1)]], b: [[x1, y1, 'x₁ = ' + n2(x1), 'y₁ = ' + n2(y1)], [x2, y2, 'x₂ = ' + n2(x2), 'y₂ = ' + n2(y2)]], s, p: [[x1, y1, '(x₁; y₁) = ' + co(x1, y1), 12, 20, V], [x2, y2, '(x₂; y₂) = ' + co(x2, y2), -12, -10, N]], d: `Recta por el primer punto ${co(x1, y1)} y el segundo punto ${co(x2, y2)}` }, c }; };
+const E2 = { x: [-2, 6.4], y: [-1.8, 12], py: 2 }, E2s = [4, 3, 4, 9, Z, 'sube 6', 4.9, 5.8], E2a = [1, 3, 4, 3, G, 'avanza 3', 3, 3.5];
+
 const X2 = x => x * x, nop = c => ({ c });
 window.GX = {
 /* 1 definición */
 defE1: cv([[x => 2 * x + 1, T]], -1.5, 6, 'El punto $(4;9)$ se lee: camina $4$ a la derecha y sube $9$. Como cumple la regla, cae justo sobre la recta $y=2x+1$.', { p: [[4, 9, '(4; 9)', -12, -6]], b: [[4, 9, 'entra 4', 'sale 9']], y: [-2, 13], p0: { g: { ...eje([x => 2 * x + 1], -1.5, 6, { y: [-2, 13] }), f: [[x => 2 * x + 1]], b: [[4, 0, 'x = 4']] }, c: 'Esta es la gráfica de $f(x)=2x+1$. ¿A qué altura está cuando $x=4$?' } }),
-defE2: cv([[x => 2 * x + 1, T]], -1, 6, 'Para ir de un punto al otro avanzas $3$ y subes $6$. Por cada paso a la derecha la recta sube $2$: esa es la pendiente.', { y: [-1.5, 12], p: [[1, 3, '(1; 3)', -12, -6], [4, 9, '(4; 9)', -12, -6]], s: [[1, 3, 4, 3, V, 'avanza 3', 2.700, 2.050], [4, 3, 4, 9, Z, 'sube 6', 4.750, 5.800]] }),
+defE2: { ...cv([[x => 2 * x + 1, T]], -1, 6, 'Para ir de un punto al otro avanzas $3$ y subes $6$. Por cada paso a la derecha la recta sube $2$: esa es la pendiente.', { y: [-1.5, 12], p: [[1, 3, '(1; 3)', -12, -6], [4, 9, '(4; 9)', -12, -6]], s: [[1, 3, 4, 3, V, 'avanza 3', 2.700, 2.050], [4, 3, 4, 9, Z, 'sube 6', 4.750, 5.800]] }), gs: [
+  dosP(1, 3, 4, 9, E2, [E2s], 'El primer punto es $(x_1;y_1)=(1;3)$ y el segundo es $(x_2;y_2)=(4;9)$. Lo que sube es $y_2-y_1=9-3$.'),
+  dosP(1, 3, 4, 9, E2, [E2s, E2a], 'Lo que avanza es $x_2-x_1=4-1$. Resta en el mismo orden que arriba: segundo punto menos primero.'),
+  dosP(1, 3, 4, 9, E2, [E2s, E2a], 'Sube $6$ y avanza $3$: por cada paso a la derecha, la recta sube $2$.')] },
 defE3: cv([[X2, T]], -1, 6.4, 'La recta punteada une los dos puntos. Avanzas $3$ y subes $21$, así que su pendiente es $21\\div3=7$.', { y: [-5, 32], p: [[2, 4, '(2; 4)', -12, -4], [5, 25, '(5; 25)', -12, -4]], r: [[7, 2, 4, N, '', 0, 0, 1]], s: [[2, 4, 5, 4, V, 'avanza 3', 3.700, 1], [5, 4, 5, 25, Z, 'sube 21', 5.700, 13]] }),
 defE4: tg(X2, 3, -1.5, 4.6), defE5: tg(x => x * x - 4 * x, 3, -1, 5.4),
 defR1: cv([[x => 5 * x - 2, T]], -1, 2.6, 'Es una recta: avanza $1$ y sube $5$ en cualquier parte. Por eso la derivada es el mismo número, $5$, en todos los puntos.', { s: [[1, 3, 2, 3, V, 'avanza 1', 1.500, 1.900], [2, 3, 2, 8, Z, 'sube 5', 2.320, 5]], p: [[1, 3, '(1; 3)', -12, -4], [2, 8, '(2; 8)', -12, -4]] }),
