@@ -82,7 +82,7 @@ const push = async () => {
   try { await ref.set(JSON.parse(JSON.stringify(S))); } catch { /* queda guardado en este equipo */ }
   busy = false; if (again) { again = false; push(); }
 };
-const save = () => { ls(KEY, S); clearTimeout(tm); tm = setTimeout(push, 1500); };
+const save = () => { ls(KEY, S); clearTimeout(tm); tm = setTimeout(push, 1500); window.claseCambio?.(); };
 const mark = (id, ok) => {
   const r = S.q[id] || [0, 0, 0]; S.q[id] = [r[0] + (ok ? 1 : 0), r[1] + (ok ? 0 : 1), ok ? 1 : 0];
   if (ok) S.xp += 10 * P[id].n; tick();
@@ -232,7 +232,7 @@ ${md('lab', 'Laboratorio', 'Mueve el punto y mira la secante volverse tangente.'
     return `<div class="w sec"><h1 style="margin-bottom:20px">Tu avance</h1><div class="pg"><div><div class="day"><div><div class="big">${dom}/${Object.keys(P).length}</div><p class="mut">ejercicios dominados</p></div><div><div class="big">${all ? Math.round(100 * ok / all) + '%' : 'Sin datos'}</div><p class="mut">de aciertos en ${all} respuestas</p></div></div>
 <h2 style="margin:20px 0 12px">Respuestas en 14 días</h2><div class="wk" role="img" aria-label="Respuestas por día: ${D.join(', ')}">${D.map(x => `<i style="height:${100 * x / mx}%;${x ? '' : 'background:var(--line)'}"></i>`).join('')}</div><p class="mut sm" style="display:flex;justify-content:space-between;max-width:none"><span>hace 13 días</span><span>hoy: ${D[13]}</span></p></div>
 <div><h2 style="margin:0 0 6px">Simulacros</h2>${S.sim.length ? S.sim.slice(-8).reverse().map(s => `<div class="li"><i>${s.n}</i><b>${s.t}</b><span class="mut sm">${new Date(s.ts).toLocaleDateString('es-PE', { day: 'numeric', month: 'short' })}</span></div>`).join('') : '<p class="mut">Tu primera nota aparecerá aquí.</p>' + btn('simset', 'Hacer un simulacro', 'p')}
-<div id="inst"></div><h2 style="margin:28px 0 8px">Empezar de cero</h2><p class="mut">${ref ? 'Tu avance se guarda en tu cuenta y te sigue en otros equipos.' : 'Tu avance se guarda en este navegador.'}</p>${V.rs ? `<div class="row">${btn('reset', 'Sí, borrar todo mi avance', 'p')}${btn('tab:prog', 'Cancelar')}</div>` : btn('askreset', 'Borrar avance')}</div></div></div>`;
+<div id="clase"></div><div id="inst"></div><h2 style="margin:28px 0 8px">Empezar de cero</h2><p class="mut">${ref ? 'Tu avance se guarda en tu cuenta y te sigue en otros equipos.' : 'Tu avance se guarda en este navegador.'}</p>${V.rs ? `<div class="row">${btn('reset', 'Sí, borrar todo mi avance', 'p')}${btn('tab:prog', 'Cancelar')}</div>` : btn('askreset', 'Borrar avance')}</div></div></div>`;
   },
   simset: () => `<div class="w n sec"><button class="b" data-a="tab:train">‹ Entrenar</button><h1 style="margin:18px 0 10px">Simulacro de práctica</h1><p>Resuelve en papel, como en la práctica calificada, y luego marca. Verás la nota y las soluciones al entregar.</p>${SC.map((s, i) => `<button class="li" data-a="sim:${i}"><i>${i + 1}</i><span><b>${s[0]}</b><br><span class="mut sm">Unidades ${s[1] + 1} a ${s[2]}</span></span><span class="b p">Empezar</span></button>`).join('')}</div>`
 };
@@ -408,7 +408,7 @@ const paint = topv => {
   drawLab(); vozLista(); fit();
   if (topv) scrollTo(0, 0);
   if (V.fin && !G) document.querySelector('.sig')?.scrollIntoView({ block: 'nearest' });
-  window.pintaInstalar?.();
+  window.pintaInstalar?.(); window.pintaClase?.();
 };
 const act = s => { const i = s.indexOf(':'); i < 0 ? A[s]() : A[s.slice(0, i)](s.slice(i + 1)); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) act(b.dataset.a); });
@@ -432,6 +432,15 @@ document.addEventListener('input', e => {
 });
 addEventListener('resize', fit); document.fonts?.ready.then(fit);
 if (G && (!ses[G.k] || (G.k !== 'pair' && !G.q) || G.k === 'bolt')) G = null;
+/* resumen del avance para el modo clase (clase.js) */
+window.MATE = {
+  ir: v => A.tab(v),
+  avance: () => {
+    const q = Object.entries(S.q).filter(([i]) => P[i]), ok = q.reduce((a, [, x]) => a + x[0], 0), no = q.reduce((a, [, x]) => a + x[1], 0), c = {};
+    for (const [i, x] of q) if (x[1]) c[P[i].t[0]] = (c[P[i].t[0]] || 0) + x[1];
+    return { temas: U.map(pct), total: Math.round(100 * q.filter(([, x]) => x[2]).length / Object.keys(P).length), aciertos: ok + no ? Math.round(100 * ok / (ok + no)) : 0, respuestas: ok + no, fallas: Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t, n]) => `${T[t].t} (${n})`).join(', ') };
+  }
+};
 migra(S); save();
 paint();
 

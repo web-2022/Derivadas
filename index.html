@@ -3,7 +3,7 @@
 <title>Mate1</title>
 <meta name="claude:search" content="App para aprender derivadas de Cálculo Diferencial (Mate 1) de nivel universitario. Tiene una ruta de doce unidades sobre una curva guinda con el estado de cada tema, lecciones de una idea por pantalla, ejemplos resueltos, ejercicios con alternativas y solución paso a paso, flashcards, simulacro cronometrado y juegos. Similar a Duolingo o Anki, para cálculo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#7a1230">
 <meta name="apple-mobile-web-app-title" content="Mate1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -43,6 +43,7 @@ nav button{flex:1;max-width:170px;min-height:62px;text-align:center;font-size:14
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
 .mode{display:flex;flex-direction:column;gap:6px;border-radius:16px;padding:20px;background:var(--soft);min-height:124px}.mode.k{background:var(--field);color:#fff}.mode b{font-size:19px;line-height:1.2}.mode small{margin-top:auto;font-size:14px;font-weight:600;opacity:.85}
 .m3 .mode{position:relative;scroll-margin:16px 0 96px}.num{font:800 16px/34px Figtree,system-ui,sans-serif;width:34px;height:34px;border-radius:50%;text-align:center;background:var(--bg);color:var(--link)}.ok .num{background:var(--ok);color:var(--bg)}.ok small{color:var(--ok);opacity:1}.ok.k small{color:inherit}.mode em{position:absolute;top:22px;right:18px;font-style:normal;font-size:14px;font-weight:800;line-height:1.2;padding:5px 10px;border-radius:9px;background:var(--sun);color:#2b0713}.sig .num{background:var(--sun);color:#2b0713}.sig{box-shadow:0 0 0 4px var(--sun),0 14px 30px -8px light-dark(#7a123099,#000)}.late{animation:late 1.1s ease-in-out 3}@keyframes late{50%{box-shadow:0 0 0 9px var(--sun),0 18px 40px -6px light-dark(#7a1230cc,#000)}}.hecho{background:var(--okbg);border-radius:14px;padding:12px 18px;margin:0 0 20px;max-width:none}.hecho b{color:var(--ok)}
+#fclase{display:grid;gap:14px;max-width:560px}#fclase label{display:grid;gap:5px;font-weight:600}#fclase input:not([type=checkbox]){font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:46px;padding:8px 12px;width:100%}#fclase .acepto{grid-template-columns:24px minmax(0,1fr);gap:10px;font-weight:400;font-size:15px;line-height:1.45}#fclase [type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--link)}.err{color:var(--bad);font-weight:600;margin:0}
 .steps{list-style:none;margin:0;padding:0}.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:7px 0}.steps li>i{font:800 14px/28px Figtree,system-ui,sans-serif;width:28px;height:28px;border-radius:50%;background:var(--field);color:#fff;text-align:center}
 .tg{margin-bottom:22px}.tg h2{font-size:19px;margin-bottom:6px}.ti{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:46px;border-top:1px solid var(--line)}
 .wk{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:90px}.wk i{background:var(--field);border-radius:4px 4px 0 0;min-height:3px}
@@ -118,5 +119,6 @@ nav{inset:0 auto 0 0;width:var(--rail);padding:0 0 0 env(safe-area-inset-left,0p
 <script src="lecturas.js"></script>
 <script src="voz.js"></script>
 <script src="app.js"></script>
+<script src="clase.js"></script>
 <script src="pwa.js"></script>
 </body></html>

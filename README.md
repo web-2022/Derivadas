@@ -9,7 +9,7 @@ App web para aprender derivadas a nivel de primer ciclo de ingeniería.
 
 ## Cómo usarla
 
-Es HTML, CSS y JavaScript sin compilación. Es una PWA: publicada con HTTPS (por ejemplo, GitHub Pages) se instala en el celular y funciona sin internet después de la primera visita. No carga nada de servidores externos; KaTeX y la tipografía Figtree están en `vendor/` con sus licencias.
+Es HTML, CSS y JavaScript sin compilación. Es una PWA: publicada con HTTPS (por ejemplo, GitHub Pages) se instala en el celular y funciona sin internet después de la primera visita. No carga código ni fuentes de servidores externos; KaTeX y la tipografía Figtree están en `vendor/` con sus licencias.
 
 Para probarla en tu equipo: `python3 -m http.server` y abre `http://localhost:8000`.
 
@@ -29,6 +29,7 @@ Para probarla en tu equipo: `python3 -m http.server` y abre `http://localhost:80
 | `practica1.js` | Más ejercicios de Definición, Reglas y Cadena, con su pista y su gráfico |
 | `repaso.js` | Resumen de lo que hay que saber en cada tema, con sus gráficas base |
 | `lecturas.js`, `voz.js` | Cómo se lee cada fórmula y el audio en 4 velocidades |
+| `clase.js`, `profesor/hoja-de-clase.gs` | Modo clase: el alumno acepta compartir su avance con la hoja de Google de su profesor |
 | `pwa.js`, `sw.js`, `manifest.webmanifest` | Instalación y modo sin conexión |
 | `vendor/`, `icons/` | KaTeX, tipografía e íconos |
 
@@ -37,3 +38,14 @@ Para agregar ejercicios edita `contenido.js`; el formato está explicado al inic
 ## Avance
 
 Fuera de Claude, el avance se guarda solo en el navegador (`localStorage`) y no se comparte entre equipos.
+
+## Modo clase
+
+Está apagado mientras `HOJA` esté vacío en `clase.js`. Para activarlo:
+
+1. Crea una hoja de cálculo de Google y abre Extensiones, Apps Script.
+2. Pega `profesor/hoja-de-clase.gs`, cambia `CODIGOS` por tu código y ejecuta `preparar` una vez. No subas tu código a este repositorio.
+3. Implementa como aplicación web: ejecutar como tú, acceso para cualquier usuario.
+4. Copia la dirección que termina en `/exec` en `HOJA` y sube el número de `VERSION` en `sw.js`.
+
+El alumno se une en Avance o con el enlace `?clase=CODIGO`. Solo se envía el avance de quien acepta, y puede borrar su fila cuando quiera.
