@@ -46,7 +46,7 @@ const EJ = {}, PI = {};
 
 /* resumen de lo que hay que saber en cada tema */
 const RE = {};
-for (const b of window.RE.split('\n@B ').slice(1)) { const [id, ...l] = b.split('\n'); RE[id] = l.filter(x => x[0] === '+').map(x => x.slice(2).split(' :: ')); }
+for (const b of window.RE.split('\n@B ').slice(1)) { const [id, ...l] = b.split('\n'); RE[id] = []; for (const x of l) { const f = x.slice(2).split(' :: '); if (x[0] === '+') RE[id].push(f); else if (x[0] === '-') RE[id].at(-1).ej = f; } }
 
 /* ---------- fórmulas ---------- */
 const memo = {};
@@ -159,14 +159,14 @@ const topic = (id, n = '') => {
 const SL = {};
 const slides = (uid, k) => SL[uid + k] ??= (() => {
   const u = $u(uid);
-  if (k === 'B') return [...RE[uid].map(([h, t, v, f, w], i, a) => ({ g: (i + 1) + '. ' + h, tag: `Resumen ${i + 1} de ${a.length}`, h, t, v, fo: f && ['', f], us: w })), { end: 1 }];
+  if (k === 'B') return [...RE[uid].flatMap((r, i, a) => { const [h, t, v, f, us] = r, e = r.ej, c = { g: (i + 1) + '. ' + h, h }, n = `Idea ${i + 1} de ${a.length}`; return [{ ...c, tag: n + (e ? '. En general' : ''), t, v, fo: f && ['', f], us }, ...(e ? [{ ...c, tag: n + '. Ejemplo con números', t: e[0], v: e[1], fo: ['Con números', e[2]] }] : [])]; }), { end: 1 }];
   if (k === 'M') return [...u.T.flatMap(t => T[t].m.map(m => memo1(T[t].t, T[t], m))), { end: 1 }];
   if (k === 'T') return [...u.T.flatMap((t, i) => topic(t, (i + 1) + '. ')),
     ...u.T.map((t, i) => ({ g: 'Resumen final', tag: `Resumen ${i + 1} de ${u.T.length}`, h: T[t].t, ps: T[t].b.filter(x => !/^[=!]/.test(x)), v: '= ' + T[t].b.filter(x => x[0] === '=').map(x => x.slice(2)).join(' ;; ') })).map(s => s.v === '= ' ? { ...s, v: '' } : s), { end: 1 }];
   return [...EJ[uid + k].flatMap((e, i) => desa(uid + k, e, i, `Ejercicio ${i + 1}: ${LVN[i].toLowerCase()}`, `Ejercicio ${i + 1} de 5. ${LVN[i]}`)), { end: 1 }];
 })();
 const grafico = o => `<figure>${graf(o.g, 340, o.g.h ? 220 : 300)}${o.c ? `<figcaption>${M(o.c)}</figcaption>` : ''}</figure>`;
-const formula = f => f ? `<div class="enu rg x"><b>Fórmula${f[0] ? '. ' + M(f[0]) : ''}</b>${M(f[1])}</div>` : '';
+const formula = f => f ? `<div class="enu rg x"><b>${f[0] === 'Con números' ? f[0] : 'Fórmula' + (f[0] ? '. ' + M(f[0]) : '')}</b>${M(f[1])}</div>` : '';
 const slide = s => {
   if (s.lab) return `<div class="sl"><div class="tx"><span class="tag">${s.tag}</span><h2>${s.h}</h2></div>${lab()}</div>`;
   const v = s.gr ? grafico(s.gr) : s.pz ? `<div class="brd pz">${s.pz.map((x, i) => row(x, '', i === s.pz.length - 1 && !s.ans ? 'now' : '')).join('')}</div>${s.gp ? grafico(s.gp) : ''}` : s.mem ? `<button class="memo ${V.tap ? 'tap' : ''}" aria-pressed="${!!V.tap}" data-a="tapar"><span class="x">${M(s.mem)}</span><small>${V.tap ? 'Dilo de memoria y toca para comprobar' : 'Toca para taparlo y probarte'}</small></button>${vozHTML(s.voz)}` : vis(s.v);
@@ -330,8 +330,8 @@ const sheet = h => { dlg.innerHTML = h; dlg.showModal(); };
 
 /* ---------- acciones ---------- */
 /* la teoría creció con los ejemplos: ajusta la posición que ya estaba guardada */
-const NV = ['Cómo es la gráfica de una recta', 'Cómo dibujar una recta', '$f(x)=mx+b$'], nuevo = s => NV.includes(s.h) || NV.includes(s.mem);
-const migra = o => { const r = o.r || (o.r = {}); if (r.v3) return o; for (const u of U) for (const q of 'TM') { const k = 'p:' + u.id + ':' + q, n = r[k]; if (n) { const l = slides(u.id, q), v = l.filter(s => !nuevo(s) && (r.v2 || !s.ej)); r[k] = Math.max(0, l.indexOf(v[Math.min(n, v.length - 1)])); } } r.v2 = r.v3 = 1; return o; };
+const NV = ['Cómo es la gráfica de una recta', 'Cómo dibujar una recta', '$f(x)=mx+b$'], N4 = 'Ejemplo: la recta $f(x)=2x+1$', nuevo = s => NV.includes(s.h) || NV.includes(s.mem);
+const migra = o => { const r = o.r || (o.r = {}); if (r.v4) return o; for (const u of U) { const b = 'p:' + u.id + ':B'; if (r[b]) r[b] = Math.max(0, slides(u.id, 'B').findIndex(s => s.g?.startsWith(r[b] + 1 + '. '))); for (const q of 'TM') { const k = 'p:' + u.id + ':' + q, n = r[k]; if (n) { const l = slides(u.id, q), v = l.filter(s => s.h !== N4 && (r.v3 || !nuevo(s)) && (r.v2 || !s.ej)); r[k] = Math.max(0, l.indexOf(v[Math.min(n, v.length - 1)])); } } } r.v2 = r.v3 = r.v4 = 1; return o; };
 const save1 = () => { const k = V.u + ':' + V.k, n = slides(V.u, V.k).length - 1; if (V.i >= n) { S.r['f:' + k] = 1; S.r['p:' + k] = 0; } else S.r['p:' + k] = V.i; save(); };
 const show = (u, k, i) => { G = null; V = { v: 'play', u, k, i, bk: k === 'B' && V.bk }; save1(); paint(1); };
 const busySim = f => { if (G?.k === 'sim' && !G.fin) { A._f = f; sheet(`<h2>¿Salir del simulacro?</h2><p>Perderás lo que respondiste y no habrá nota.</p><div class="row">${btn('shut', 'Seguir resolviendo', 'p')}${btn('leave', 'Salir')}</div>`); return true; } };

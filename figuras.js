@@ -1,5 +1,5 @@
 /* Gráficos con ejes numerados y puntos rotulados.
-   graf({x:[min,max], y:[min,max], px, py: separación de números, f:[[función,color,desde,hasta]],
+   graf({x:[min,max], y:[min,max], px, py: separación de números, sn: ejes sin números, f:[[función,color,desde,hasta]],
          r:[[pendiente,x,y,color,rótulo,rx,ry]] rectas, s:[[x1,y1,x2,y2,color,rótulo,rx,ry,punteado]] segmentos,
          p:[[x,y,rótulo,dx,dy,color,hueco]] puntos, b:[[x,y,rótuloX,rótuloY]] bajadas a los ejes, t:[[x,y,texto,color]]}) */
 {
@@ -12,7 +12,7 @@ window.graf = (o, W = 340, H = 300, id = '') => {
   let g = '', t = '', d = '';
   const ox = Math.max(0, Math.min(W, X(0))), oy = Math.max(0, Math.min(H, Y(0)));
   if (!o.libre) {
-    const px = o.px || 1, py = o.py || 1, usx = (o.b || []).map(b => b[0]), usy = (o.b || []).filter(b => b[3]).map(b => b[1]);
+    const px = o.sn ? 1e9 : o.px || 1, py = o.sn ? 1e9 : o.py || 1, usx = (o.b || []).map(b => b[0]), usy = (o.b || []).filter(b => b[3]).map(b => b[1]);
     for (let v = Math.ceil(x0 / px) * px; v < x1; v += px) { g += `<path d="M${X(v)} 0V${H}" stroke="var(--line)"/>`; if (Math.abs(v) > 1e-9 && !usx.some(u => Math.abs(X(u) - X(v)) < 34)) t += tx(X(v), oy + 17, o.nx ? o.nx(v) : num(v), M, 'middle', 500); }
     for (let v = Math.ceil(y0 / py) * py; v < y1; v += py) { g += `<path d="M0 ${Y(v)}H${W}" stroke="var(--line)"/>`; if (Math.abs(v) > 1e-9 && !usy.some(u => Math.abs(Y(u) - Y(v)) < 16)) t += ox < 40 ? tx(ox + 6, Y(v) + 5, num(v), M, 'start', 500) : tx(ox - 6, Y(v) + 5, num(v), M, 'end', 500); }
     g += `<path d="M0 ${oy}H${W}M${ox} 0V${H}" stroke="${M}" stroke-width="2"/>`;
