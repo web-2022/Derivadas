@@ -2,6 +2,7 @@
    tema.número  frase | frase | frase     cada | es una pausa */
 window.VOZ = String.raw`
 base.1 pendiente es igual a | ye dos menos ye uno | entre | equis dos menos equis uno
+base.2 efe de equis | es igual a | eme por equis | más be
 def.1 efe prima de a | es igual al límite | cuando hache tiende a cero | de efe de a más hache | menos efe de a | todo entre hache
 def.2 efe prima de a | es igual al límite | cuando equis tiende a a | de efe de equis | menos efe de a | todo entre equis menos a
 def.3 efe prima de equis | es igual a ye prima | es igual a la derivada de ye | respecto de equis

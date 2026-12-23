@@ -16,8 +16,13 @@ window.LEC = String.raw`
 * $\text{pendiente}=\dfrac{\text{lo que sube}}{\text{lo que avanza}}$
 + Qué es la pendiente :: Mide qué tan inclinada está una recta: cuánto sube por cada paso que avanza. Para ir de $(0;1)$ a $(2;5)$ avanzas $2-0=2$ y subes $5-1=4$. La pendiente es $4\div2=2$. :: pend
 + Cómo se lee una pendiente :: Positiva: la recta sube. Negativa: la recta baja. Cero: la recta es horizontal. Siempre se mira de izquierda a derecha. :: tipos
+* $f(x)=mx+b$. $m$: pendiente. $b$: altura donde corta al eje $y$.
++ Cómo es la gráfica de una recta :: Toda recta que no es vertical tiene una función de la forma $f(x)=mx+b$. El número solo, $b$, dice dónde corta al eje $y$. El que multiplica a $x$, $m$, es la pendiente. En $f(x)=2x+1$, corta en $1$ y sube $2$ por cada paso. :: rrecta
++ Cómo dibujar una recta :: Bastan dos puntos. Elige dos valores de $x$, calcula sus alturas y une los puntos con una regla. Con $x=0$ sale $2\times0+1=1$: punto $(0;1)$. Con $x=2$ sale $2\times2+1=5$: punto $(2;5)$. :: rrecta2
+* $\text{pendiente}=\dfrac{\text{lo que sube}}{\text{lo que avanza}}$
 + Para qué sirve la derivada :: En una recta la inclinación es siempre la misma. En una curva cambia en cada lugar. La derivada te dice la inclinación exacta en el lugar que elijas. :: varia
 ! $\text{pendiente}=\dfrac{y_2-y_1}{x_2-x_1}$ :: Lo que sube entre lo que avanza. Las $y$ van arriba porque la altura es "subir". Resta en el mismo orden arriba y abajo.
+! $f(x)=mx+b$ :: Es la función de una recta. $m$ es la pendiente y $b$ es la altura donde corta al eje $y$: ahí $x=0$.
 @G def
 * Curva: $f(x)=x\times x$. Pendiente: lo que sube entre lo que avanza.
 + El objetivo :: Queremos saber qué tan inclinada está la curva $f(x)=x^2$ justo en $a=1$. La altura ahí es $f(1)=1\times1=1$, así que el punto es $P(1;1)$. Problema: para una pendiente se necesitan dos puntos y solo tenemos uno. :: punto

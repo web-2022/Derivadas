@@ -44,6 +44,10 @@ const EJ = {}, PI = {};
   for (const x of window.PI.split('\n')) if (x) { const [id, o, w] = x.split(' :: '); PI[id] = [o, w]; }
 }
 
+/* resumen de lo que hay que saber en cada tema */
+const RE = {};
+for (const b of window.RE.split('\n@B ').slice(1)) { const [id, ...l] = b.split('\n'); RE[id] = l.filter(x => x[0] === '+').map(x => x.slice(2).split(' :: ')); }
+
 /* ---------- fórmulas ---------- */
 const memo = {};
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -130,7 +134,7 @@ ${U.map((u, i) => { const e = est(u), on = i === si, X = x(i), Y = y(X); return 
 };
 
 /* ---------- pantallas de una sola idea ---------- */
-const KD = { T: 'Teoría con ejemplos', R: 'Ejercicios resueltos', M: 'Para memorizar' };
+const KD = { T: 'Teoría con ejemplos', R: 'Ejercicios resueltos', M: 'Para memorizar', B: 'Resumen: lo que debes saber' };
 const LVN = ['Desde cero', 'Básico', 'Intermedio', 'Avanzado', 'Nivel práctica'];
 const memo1 = (g, t, m) => ({ voz: t.id + '.' + (t.m.indexOf(m) + 1), g, tp: t.id, c: 'mem', tag: 'Apréndelo de memoria', h: t.t, mem: m[0], t: m[1] });
 /* pantallas de un desarrollo: enunciado, pasos y respuesta */
@@ -155,26 +159,28 @@ const topic = (id, n = '') => {
 const SL = {};
 const slides = (uid, k) => SL[uid + k] ??= (() => {
   const u = $u(uid);
+  if (k === 'B') return [...RE[uid].map(([h, t, v, f, w], i, a) => ({ g: (i + 1) + '. ' + h, tag: `Resumen ${i + 1} de ${a.length}`, h, t, v, fo: f && ['', f], us: w })), { end: 1 }];
   if (k === 'M') return [...u.T.flatMap(t => T[t].m.map(m => memo1(T[t].t, T[t], m))), { end: 1 }];
   if (k === 'T') return [...u.T.flatMap((t, i) => topic(t, (i + 1) + '. ')),
     ...u.T.map((t, i) => ({ g: 'Resumen final', tag: `Resumen ${i + 1} de ${u.T.length}`, h: T[t].t, ps: T[t].b.filter(x => !/^[=!]/.test(x)), v: '= ' + T[t].b.filter(x => x[0] === '=').map(x => x.slice(2)).join(' ;; ') })).map(s => s.v === '= ' ? { ...s, v: '' } : s), { end: 1 }];
   return [...EJ[uid + k].flatMap((e, i) => desa(uid + k, e, i, `Ejercicio ${i + 1}: ${LVN[i].toLowerCase()}`, `Ejercicio ${i + 1} de 5. ${LVN[i]}`)), { end: 1 }];
 })();
 const grafico = o => `<figure>${graf(o.g, 340, o.g.h ? 220 : 300)}${o.c ? `<figcaption>${M(o.c)}</figcaption>` : ''}</figure>`;
-const formula = f => f ? `<div class="enu rg x"><b>Fórmula. ${M(f[0])}</b>${M(f[1])}</div>` : '';
+const formula = f => f ? `<div class="enu rg x"><b>Fórmula${f[0] ? '. ' + M(f[0]) : ''}</b>${M(f[1])}</div>` : '';
 const slide = s => {
   if (s.lab) return `<div class="sl"><div class="tx"><span class="tag">${s.tag}</span><h2>${s.h}</h2></div>${lab()}</div>`;
   const v = s.gr ? grafico(s.gr) : s.pz ? `<div class="brd pz">${s.pz.map((x, i) => row(x, '', i === s.pz.length - 1 && !s.ans ? 'now' : '')).join('')}</div>${s.gp ? grafico(s.gp) : ''}` : s.mem ? `<button class="memo ${V.tap ? 'tap' : ''}" aria-pressed="${!!V.tap}" data-a="tapar"><span class="x">${M(s.mem)}</span><small>${V.tap ? 'Dilo de memoria y toca para comprobar' : 'Toca para taparlo y probarte'}</small></button>${vozHTML(s.voz)}` : vis(s.v);
-  return `<div class="sl ${s.c || ''} ${v ? 'dos' : 'uno'}">${s.q ? `<div class="enu x">${M(s.q)}</div>` : ''}${s.rg ? `<div class="enu rg x"><b>Regla</b>${M(s.rg)}</div>` : ''}${formula(s.fo)}<div class="tx"><span class="tag">${s.tag}</span><h2>${M(s.h)}</h2>${s.t ? `<p>${s.mem ? '<b>Cómo recordarlo. </b>' : ''}${M(s.t)}</p>` : ''}${(s.ps || []).map(p => `<p>${M(p)}</p>`).join('')}${s.ans ? `<div class="ans">${M(s.ans)}</div>` : ''}${s.sig ? `<p class="sig">${M(s.sig)}</p>` : ''}${prima(s.q, s.t, s.mem, s.ans, s.sig, s.fo?.[1], s.rg, s.h, s.v?.[0] === '=' ? s.v : '', ...(s.pz || []), ...(s.ps || []))}</div>${v ? `<div class="vs">${v}</div>` : ''}</div>`;
+  return `<div class="sl ${s.c || ''} ${v ? 'dos' : 'uno'}">${s.q ? `<div class="enu x">${M(s.q)}</div>` : ''}${s.rg ? `<div class="enu rg x"><b>Regla</b>${M(s.rg)}</div>` : ''}${formula(s.fo)}<div class="tx"><span class="tag">${s.tag}</span><h2>${M(s.h)}</h2>${s.t ? `<p>${s.mem ? '<b>Cómo recordarlo. </b>' : ''}${M(s.t)}</p>` : ''}${s.us ? `<p class="us1"><b>Para qué te sirve aquí. </b>${M(s.us)}</p>` : ''}${(s.ps || []).map(p => `<p>${M(p)}</p>`).join('')}${s.ans ? `<div class="ans">${M(s.ans)}</div>` : ''}${s.sig ? `<p class="sig">${M(s.sig)}</p>` : ''}${prima(s.q, s.t, s.mem, s.ans, s.sig, s.fo?.[1], s.rg, s.h, s.v?.[0] === '=' ? s.v : '', ...(s.pz || []), ...(s.ps || []))}</div>${v ? `<div class="vs">${v}</div>` : ''}</div>`;
 };
 const frame = (hd, p, body, foot) => `<div class="pl"><div class="ph">${hd}</div><div class="bar"><i style="width:${p}%"></i></div><div class="ps">${body}</div><div class="pf">${foot}</div></div>`;
-const NX = { T: ['play:', ':R', 'Ver ejercicios resueltos'], R: ['go:', '', 'Practiquemos'], M: ['flash:', '', 'Probarme con flashcards'] };
+const NX = { T: ['play:', ':R', 'Ver ejercicios resueltos'], R: ['go:', '', 'Practiquemos'], M: ['flash:', '', 'Probarme con flashcards'], B: ['play:', ':T', 'Ir a la teoría'] };
 const player = () => {
   const l = slides(V.u, V.k), u = $u(V.u), s = l[V.i], n = l.length - 1, gs = [...new Set(l.filter(x => x.g).map(x => x.g))];
-  const hd = `<button class="ic" data-a="unit:${u.id}" aria-label="Volver al tema">‹</button><div class="pn"><b>${u.t}</b><span class="mut sm">${KD[V.k]}</span></div>${gs.length > 1 ? `<select id="jump" aria-label="Ir a">${gs.map(g => `<option ${s.g === g ? 'selected' : ''} ${s.end ? '' : ''}>${esc(g.replace(/\$/g, ''))}</option>`).join('')}</select>` : ''}<span class="mut sm cnt">${Math.min(V.i + 1, n)} de ${n}</span>`;
+  const bk = V.k === 'B' && V.bk;
+  const hd = `<button class="ic" data-a="${bk ? 'volver' : 'unit:' + u.id}" aria-label="${bk ? 'Volver a donde estabas' : 'Volver al tema'}">‹</button><div class="pn"><b>${u.t}</b><span class="mut sm">${KD[V.k]}</span></div>${gs.length > 1 ? `<select id="jump" aria-label="Ir a">${gs.map(g => `<option ${s.g === g ? 'selected' : ''} ${s.end ? '' : ''}>${esc(g.replace(/\$/g, ''))}</option>`).join('')}</select>` : ''}${V.k === 'B' ? '' : `<button class="b res" data-a="res" aria-label="Resumen: lo que debes saber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg><span>Resumen</span></button>`}<span class="mut sm cnt">${Math.min(V.i + 1, n)} de ${n}</span>`;
   const [a, b, t] = NX[V.k];
-  const body = s.end ? `<div class="sl uno"><div class="tx"><span class="tag">Completado</span><h2>Terminaste: ${KD[V.k].toLowerCase()}</h2><p>${{ T: 'Ya viste todas las ideas con sus ejemplos. Siguen cinco ejercicios resueltos, un poco más exigentes.', R: 'Es tu turno. Si te trabas, tienes pistas, solución y teoría.', M: 'Repítelo mañana: así se queda en la memoria.' }[V.k]}</p></div></div>` : slide(s);
-  return frame(hd, 100 * V.i / n, body, `${V.i ? btn('mv:-1', 'Anterior') : ''}${s.end ? btn(a + u.id + b, t, 'p') : btn('mv:1', V.i === n - 1 ? 'Terminar' : 'Siguiente', 'p')}`);
+  const body = s.end ? `<div class="sl uno"><div class="tx"><span class="tag">Completado</span><h2>Terminaste: ${KD[V.k].toLowerCase()}</h2><p>${{ T: 'Ya viste todas las ideas con sus ejemplos. Siguen cinco ejercicios resueltos, un poco más exigentes.', R: 'Es tu turno. Si te trabas, tienes pistas, solución y teoría.', M: 'Repítelo mañana: así se queda en la memoria.', B: 'Vuelve aquí cuando algo de la teoría te suene desconocido.' }[V.k]}</p></div></div>` : slide(s);
+  return frame(hd, 100 * V.i / n, body, `${V.i ? btn('mv:-1', 'Anterior') : bk ? btn('volver', 'Volver') : ''}${s.end ? bk ? btn('volver', 'Volver a donde estaba', 'p') : btn(a + u.id + b, t, 'p') : btn('mv:1', V.i === n - 1 ? 'Terminar' : 'Siguiente', 'p')}`);
 };
 
 /* ---------- vistas ---------- */
@@ -194,6 +200,7 @@ const views = {
     const c = (a, n, t, d, s) => `<button class="mode ${a.startsWith('go') ? 'k' : ''}" data-a="${a}"><b>${n}${t}</b><span>${d}</span><small>${s}</small></button>`;
     const st = k => fin(k) ? 'Completado' : pos(k) ? `Vas en ${pos(k) + 1} de ${slides(u.id, k).length - 1}` : 'Sin empezar';
     return `<div class="w sec"><div class="row"><button class="b" data-a="tab:home">‹ Ruta</button>${chip(est(u))}</div><h1 style="margin:18px 0 20px">${i + 1}. ${u.t}</h1><div class="modes m3">
+${c('play:' + u.id + ':B', '', 'Resumen: lo que debes saber', RE[u.id].slice(0, 3).map(x => M(x[0])).join(', ') + ' y más, con sus gráficas.', st('B'))}
 ${c('play:' + u.id + ':T', '1. ', 'Aprende la teoría', `${u.T.length} ideas desde cero. Después de cada una, sus ejemplos: ${EJ[u.id + 'E'].length} en total.`, st('T'))}
 ${c('play:' + u.id + ':R', '2. ', '5 ejercicios resueltos', 'Problemas completos hasta nivel de práctica.', st('R'))}
 ${c('go:' + u.id, '3. ', 'Practiquemos', 'Resuélvelo tú, con pistas y solución si te trabas.', `${done(u)} de ${u.P.length} dominados`)}
@@ -225,7 +232,7 @@ ${md('lab', 'Laboratorio', 'Mueve el punto y mira la secante volverse tangente.'
 };
 const SC = [['Definición, reglas y cadena', 0, 4], ['Exponencial, inversas e implícita', 4, 7], ['Tangentes, orden superior y razones', 7, 10], ['Teoremas y extremos', 10, 12], ['Todo el tema de derivadas', 0, 12]];
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const tlist = () => { const s = norm(V.s || ''); return U.map((u, i) => { const l = u.T.filter(t => !s || norm(u.t + ' ' + T[t].t + ' ' + T[t].g.join(' ')).includes(s)); return l.length ? `<div class="tg"><h2>${i + 1}. ${u.t}</h2>${l.map(t => `<button class="ti" data-a="topic:${t}">${T[t].t}<span>›</span></button>`).join('')}</div>` : ''; }).join('') || '<p class="mut">No hay fichas con esas palabras.</p>'; };
+const tlist = () => { const s = norm(V.s || ''); return U.map((u, i) => { const l = u.T.filter(t => !s || norm(u.t + ' ' + T[t].t + ' ' + T[t].g.join(' ')).includes(s)); return l.length ? `<div class="tg"><h2>${i + 1}. ${u.t}</h2>${s ? '' : `<button class="ti" data-a="play:${u.id}:B"><b>Resumen: lo que debes saber</b><span>›</span></button>`}${l.map(t => `<button class="ti" data-a="topic:${t}">${T[t].t}<span>›</span></button>`).join('')}</div>` : ''; }).join('') || '<p class="mut">No hay fichas con esas palabras.</p>'; };
 
 /* ---------- laboratorio ---------- */
 const FN = [['x²', x => x * x, [-3, 3.4], [-2, 10], 2], ['x³ − 3x', x => x ** 3 - 3 * x, [-3, 3], [-6, 6], 2], ['sen x', Math.sin, [-3.5, 3.5], [-2, 2], 1], ['eˣ', Math.exp, [-3, 3], [-2, 9], 2], ['|x|', Math.abs, [-3, 3], [-1.5, 4], 1], ['x·|x|', x => x * Math.abs(x), [-3, 3], [-6, 6], 2]];
@@ -323,14 +330,16 @@ const sheet = h => { dlg.innerHTML = h; dlg.showModal(); };
 
 /* ---------- acciones ---------- */
 /* la teoría creció con los ejemplos: ajusta la posición que ya estaba guardada */
-const migra = o => { const r = o.r || (o.r = {}); if (r.v2) return o; for (const u of U) { const k = 'p:' + u.id + ':T', n = r[k]; if (n) { const l = slides(u.id, 'T'), v = l.filter(s => !s.ej); r[k] = Math.max(0, l.indexOf(v[Math.min(n, v.length - 1)])); } } r.v2 = 1; return o; };
+const NV = ['Cómo es la gráfica de una recta', 'Cómo dibujar una recta', '$f(x)=mx+b$'], nuevo = s => NV.includes(s.h) || NV.includes(s.mem);
+const migra = o => { const r = o.r || (o.r = {}); if (r.v3) return o; for (const u of U) for (const q of 'TM') { const k = 'p:' + u.id + ':' + q, n = r[k]; if (n) { const l = slides(u.id, q), v = l.filter(s => !nuevo(s) && (r.v2 || !s.ej)); r[k] = Math.max(0, l.indexOf(v[Math.min(n, v.length - 1)])); } } r.v2 = r.v3 = 1; return o; };
 const save1 = () => { const k = V.u + ':' + V.k, n = slides(V.u, V.k).length - 1; if (V.i >= n) { S.r['f:' + k] = 1; S.r['p:' + k] = 0; } else S.r['p:' + k] = V.i; save(); };
-const show = (u, k, i) => { G = null; V = { v: 'play', u, k, i }; save1(); paint(1); };
+const show = (u, k, i) => { G = null; V = { v: 'play', u, k, i, bk: k === 'B' && V.bk }; save1(); paint(1); };
 const busySim = f => { if (G?.k === 'sim' && !G.fin) { A._f = f; sheet(`<h2>¿Salir del simulacro?</h2><p>Perderás lo que respondiste y no habrá nota.</p><div class="row">${btn('shut', 'Seguir resolviendo', 'p')}${btn('leave', 'Salir')}</div>`); return true; } };
 const A = {
   tab: v => { if (busySim(() => A.tab(v))) return; V = { v, u: next().id }; G = null; paint(1); },
   unit: u => { if (busySim(() => A.unit(u))) return; V = { v: 'unit', u }; G = null; paint(1); },
   play: v => { const [u, k] = v.split(':'); show(u, k, Math.min(S.r['p:' + u + ':' + k] || 0, slides(u, k).length - 1)); },
+  res: () => { V.bk = [V.k, V.i]; show(V.u, 'B', 0); }, volver: () => { const [k, i] = V.bk; show(V.u, k, i); },
   topic: t => { const u = T[t].u.id; show(u, 'T', slides(u, 'T').findIndex(s => s.tp === t)); },
   mv: d => { const n = slides(V.u, V.k).length - 1; V.i = Math.max(0, Math.min(n, V.i + +d)); V.tap = 0; clearInterval(L.t); save1(); paint(1); },
   tapar: () => { V.tap = !V.tap; paint(); },

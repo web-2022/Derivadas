@@ -27,6 +27,7 @@ Para probarla en tu equipo: `python3 -m http.server` y abre `http://localhost:80
 | `formulas.js` | Fórmula que se aplica en cada paso |
 | `graficos.js` | Gráfico y significado de cada ejemplo y ejercicio |
 | `practica1.js` | Más ejercicios de Definición, Reglas y Cadena, con su pista y su gráfico |
+| `repaso.js` | Resumen de lo que hay que saber en cada tema, con sus gráficas base |
 | `lecturas.js`, `voz.js` | Cómo se lee cada fórmula y el audio en 4 velocidades |
 | `pwa.js`, `sw.js`, `manifest.webmanifest` | Instalación y modo sin conexión |
 | `vendor/`, `icons/` | KaTeX, tipografía e íconos |
