@@ -32,7 +32,7 @@ window.LEC = String.raw`
 + La pendiente de esa secante :: Resta alturas para saber cuánto subió, y divide entre lo que avanzó. Esta pendiente todavía no es la que buscamos, porque $Q$ está lejos de $P$. :: = \text{sube: }9-1=8 ~ altura de Q menos altura de P ;; \text{avanza: }3-1=2 ~ es la distancia h ;; \text{pendiente}=\frac82=4
 + Acerca Q :: Ahora $h=1$. Llegamos a $1+1=2$, con altura $2\times2=4$. Sube $4-1=3$ y avanza $1$. Pendiente: $3\div1=3$. La secante ya se parece más a la curva cerca de $P$. :: sec1
 + Acércalo más :: Con $h=0{,}5$ llegamos a $1{,}5$, con altura $1{,}5\times1{,}5=2{,}25$. Sube $2{,}25-1=1{,}25$ y avanza $0{,}5$. Pendiente: $1{,}25\div0{,}5=2{,}5$. :: sec05
-+ Descubre el patrón :: Mira la columna de pendientes. Mientras más pequeño es $h$, más se acercan a un mismo número: el $2$. :: = h=2\ \to\ 4 ;; h=1\ \to\ 3 ;; h=0{,}5\ \to\ 2{,}5 ;; h=0{,}1\ \to\ 2{,}1 ;; h=0{,}01\ \to\ 2{,}01
++ Descubre el patrón :: Debajo de cada gráfico está su cuenta: lo que sube (azul) entre lo que avanza (verde). Mientras más pequeño es $h$, más se acerca $Q$ a $P$ y la pendiente al $2$. :: casos
 * La derivada $f'(a)$ es la pendiente de la recta tangente cuando $x$ vale $a$.
 + Eso es la derivada :: Cuando $Q$ se pega a $P$, la secante se convierte en la recta tangente: la que toca la curva en $P$ con su misma inclinación. Su pendiente es $2$. Escribimos $f'(1)=2$ y se lee "f prima de 1 es 2". :: tang
 * La comilla $'$ se lee "prima" y significa derivada: la pendiente de la curva.

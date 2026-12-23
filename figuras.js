@@ -16,7 +16,7 @@ window.graf = (o, W = 340, H = 300, id = '') => {
     for (let v = Math.ceil(x0 / px) * px; v < x1; v += px) { g += `<path d="M${X(v)} 0V${H}" stroke="var(--line)"/>`; if (Math.abs(v) > 1e-9 && !usx.some(u => Math.abs(X(u) - X(v)) < 34)) t += tx(X(v), oy + 17, o.nx ? o.nx(v) : num(v), M, 'middle', 500); }
     for (let v = Math.ceil(y0 / py) * py; v < y1; v += py) { g += `<path d="M0 ${Y(v)}H${W}" stroke="var(--line)"/>`; if (Math.abs(v) > 1e-9 && !usy.some(u => Math.abs(Y(u) - Y(v)) < 16)) t += ox < 40 ? tx(ox + 6, Y(v) + 5, num(v), M, 'start', 500) : tx(ox - 6, Y(v) + 5, num(v), M, 'end', 500); }
     g += `<path d="M0 ${oy}H${W}M${ox} 0V${H}" stroke="${M}" stroke-width="2"/>`;
-    t += tx(W - 6, oy - 7, 'eje x', M, 'end', 500) + tx(ox + 6, 14, 'eje y', M, 'start', 500);
+    if (!o.mudo) t += tx(W - 6, oy - 7, 'eje x', M, 'end', 500) + tx(ox + 6, 14, 'eje y', M, 'start', 500);
   }
   for (const [f, c = T, a = x0, b = x1] of o.f || []) { let p = ''; for (let i = 0; i <= 160; i++) { const x = a + (b - a) * i / 160, y = f(x); if (isFinite(y)) p += (p ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Math.max(-2000, Math.min(2000, Y(y))).toFixed(1); } d += `<path d="${p}" fill="none" stroke="${c}" stroke-width="3"/>`; }
   for (const [f, a, b, c = T] of o.c || []) { let p = ''; for (let i = 0; i <= 160; i++) { const [x, y] = f(a + (b - a) * i / 160); p += (p ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); } d += `<path d="${p}" fill="none" stroke="${c}" stroke-width="3"/>`; }
@@ -65,6 +65,12 @@ const FG = {
   absol: { d: 'x³ − 3x + 1 entre 0 y 3', x: [-.7, 4], y: [-4, 21], py: 5, f: [[x => cu(x) + 1, T, 0, 3]], p: [[0, 1, 'inicio: 1', 8, -12, M], [1, -1, 'mínimo: −1', 10, 26, N], [3, 19, 'máximo: 19', -12, 4, V]] },
   cerca: { d: 'Terreno junto a un río con lados x y 200 − 2x', libre: 1, x: [0, 10], y: [0, 7], h: 1, s: [[.5, 5.800, 9.500, 5.800, 'var(--az)', 'río (sin malla)', 5, 6.200], [2, 5.700, 2, 1.500, G, 'x', 1.500, 3.500], [8, 5.700, 8, 1.500, G, 'x', 8.500, 3.500], [2, 1.500, 8, 1.500, G, '200 − 2x', 5, .7]], t: [[5, 3.500, 'área = x(200 − 2x)']] }
 };
-window.fig = n => FG[n] ? `<figure>${graf(FG[n], 340, FG[n].h ? 220 : 300)}</figure>` : '';
+/* un gráfico pequeño por cada valor de h; los dos últimos, ampliados */
+const caso = h => {
+  const b = 1 + h, y = b * b, lupa = h < .2, mm = { f: [[q]], r: [[2 + h, 1, 1, N, '', 0, 0, 1]], s: [[1, 1, b, 1, V], [b, 1, b, y, 'var(--az)']], p: [[1, 1, 'P', -10, -4], [b, y, 'Q', -10, -6, N]], d: `Secante con h = ${num(h)}, de pendiente ${num(2 + h)}` };
+  return [`h = ${num(h)}`, graf(lupa ? { ...mm, libre: 1, x: [1 - .9 * h, 1 + 1.9 * h], y: [1 - 1.3 * h, 1 + 3.2 * h], t: [[1 + 1.25 * h, 1 - .85 * h, 'con lupa', M]] } : { ...mm, sn: 1, mudo: 1, x: [-1.1, 4], y: [-2, 10.5], b: [[1, 1, '1'], [b, 1, num(b)]] }, 190, 130), `${(y - 1).toFixed(4).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',')} ÷ ${num(h)} = <b>${num(2 + h)}</b>`];
+};
+const casos = () => `<div class="casos">${[...[2, 1, .5, .1, .01].map(caso), ['h casi 0', graf({ d: 'Tangente de pendiente 2', sn: 1, mudo: 1, x: [-1.1, 4], y: [-2, 10.5], f: [[q]], r: [[2, 1, 1, G]], p: [[1, 1, 'P', -10, -4]], b: [[1, 1, '1']] }, 190, 130), 'se acerca a <b>2</b>']].map(([t, g, c], i) => `<figure class="${i === 5 ? 'fin' : ''}"><b>${t}</b>${g}<figcaption>${c}</figcaption></figure>`).join('')}</div>`;
+window.fig = n => n === 'casos' ? casos() : FG[n] ? `<figure>${graf(FG[n], 340, FG[n].h ? 220 : 300)}</figure>` : '';
 window.FIGS = FG; window.numero = num;
 }
