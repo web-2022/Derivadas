@@ -2,7 +2,7 @@
 
 App web para aprender derivadas a nivel de primer ciclo de ingeniería.
 
-- 12 unidades. Cada una: teoría desde cero (una idea por pantalla) con sus ejemplos dentro, 5 ejercicios resueltos y práctica con alternativas (91 ejercicios en total)
+- 12 unidades. Cada una: teoría desde cero (una idea por pantalla) con sus ejemplos dentro, 5 ejercicios resueltos y práctica con alternativas (157 ejercicios en total)
 - Fórmulas para memorizar marcadas como tales y pistas que explican el porqué
 - Solución paso a paso y teoría recomendada según el error
 - Simulacro con nota sobre 20, flashcards con repetición espaciada, relámpago, parejas, caza del error y laboratorio de secante y tangente
@@ -26,6 +26,7 @@ Para probarla en tu equipo: `python3 -m http.server` y abre `http://localhost:80
 | `figuras.js` | Gráficos con ejes y puntos rotulados |
 | `formulas.js` | Fórmula que se aplica en cada paso |
 | `graficos.js` | Gráfico y significado de cada ejemplo y ejercicio |
+| `practica1.js` | Más ejercicios de Definición, Reglas y Cadena, con su pista y su gráfico |
 | `lecturas.js`, `voz.js` | Cómo se lee cada fórmula y el audio en 4 velocidades |
 | `pwa.js`, `sw.js`, `manifest.webmanifest` | Instalación y modo sin conexión |
 | `vendor/`, `icons/` | KaTeX, tipografía e íconos |

@@ -6,7 +6,8 @@ const U = [], T = {}, P = {}, F = {}, RP = [], C = [];
   for (const l of window.RAW.split('\n')) {
     if (!l) continue;
     const k = l[0] === '@' ? l.slice(0, 2) : l[0], f = l.slice(3).split(' :: ');
-    if (k === '@U') U.push(u = { id: f[0], t: f[1], c: f[2], T: [], E: [], P: [], F: [] });
+    if (k === '@U' && U.some(x => x.id === f[0])) u = U.find(x => x.id === f[0]);
+    else if (k === '@U') U.push(u = { id: f[0], t: f[1], c: f[2], T: [], E: [], P: [], F: [] });
     else if (k === '@T') { o = T[f[0]] = { id: f[0], t: f[1], u, b: [], k: 'T' }; u.T.push(f[0]); }
     else if (k === '@E') { o = { q: f[0], s: [], k: 'E' }; u.E.push(o); }
     else if (k === '@P') { o = P[f[0]] = { id: f[0], n: +f[1], t: f[2].split(','), u, o: [], s: [], k: 'P' }; u.P.push(f[0]); }

@@ -1,8 +1,8 @@
 /* Modo sin conexión. Los archivos de la app se piden primero a la red (así llegan
    las mejoras) y, si no hay, salen de la copia guardada. Si cambias algo en
    vendor/ o icons/, sube el número de VERSION. */
-const PREFIJO = 'tangente-derivadas-', VERSION = PREFIJO + '5';
-const APP = ['./', 'index.html', 'app.js', 'contenido.js', 'lecciones.js', 'ejemplos.js', 'pistas.js', 'figuras.js', 'formulas.js', 'graficos.js', 'lecturas.js', 'voz.js', 'pwa.js', 'manifest.webmanifest'];
+const PREFIJO = 'tangente-derivadas-', VERSION = PREFIJO + '6';
+const APP = ['./', 'index.html', 'app.js', 'contenido.js', 'lecciones.js', 'ejemplos.js', 'pistas.js', 'figuras.js', 'formulas.js', 'graficos.js', 'practica1.js', 'lecturas.js', 'voz.js', 'pwa.js', 'manifest.webmanifest'];
 const FIJOS = [
   "icons/icon-192.png",
   "icons/icon-512.png",
